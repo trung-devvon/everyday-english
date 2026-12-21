@@ -12,8 +12,11 @@ export function buildPath(schedule: ScheduleWeek[]) {
 }
 
 export type Stage = ReturnType<typeof buildPath>[number]
-const pathSchema = z.object({ active: z.string(), finished: z.array(z.string()) })
+export const pathSchema = z.object({ active: z.string(), finished: z.array(z.string()) })
 export type LearningPath = z.infer<typeof pathSchema>
+
+export const sessionPaths = new Map<string, LearningPath>()
+export const pathStorageKey = (topic?: string) => 'everyday-english:path:v2:' + (topic ? 'writing:' + topic : 'lessons')
 
 export function nextStage(stages: Stage[], current: Stage, finished: string[]) {
   const done = new Set(finished)

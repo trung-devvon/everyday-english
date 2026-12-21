@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Check, CheckCheck, CircleAlert, Delete, Eye, EyeOff, Keyboard, Lightbulb, PencilLine, RotateCcw, Space, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, CheckCheck, CircleAlert, Delete, Eye, EyeOff, Keyboard, Lightbulb, PencilLine, RotateCcw, Space } from 'lucide-react'
+import { ListenButton } from '@/features/audio/speech'
+import { useLocalProgress } from '@/lib/local-progress'
+import { BookmarkButton } from '@/features/notebook/bookmark'
 import { Button } from '@/components/ui/button'
 import { topics } from '@/lib/topics'
 import type { StudyDay } from '../lessons/study-day'
@@ -15,37 +18,6 @@ const instructions = {
   word: 'Viết từ tiếng Anh có nghĩa là',
   phrase: 'Viết cụm từ tiếng Anh có nghĩa là',
   sentence: 'Viết câu này bằng tiếng Anh',
-}
-
-function ListenButton({ text }: { text: string }) {
-  const [voice, setVoice] = useState<SpeechSynthesisVoice>()
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return
-    const chooseVoice = () => setVoice(speechSynthesis.getVoices().find(item =>
-      item.localService && /^en(-|$)/i.test(item.lang)))
-    chooseVoice()
-    speechSynthesis.addEventListener('voiceschanged', chooseVoice)
-    return () => {
-      speechSynthesis.removeEventListener('voiceschanged', chooseVoice)
-      if (speechSynthesis.speaking) speechSynthesis.cancel()
-    }
-  }, [])
-  if (!voice) return null
-  if (failed) return <span role="status" className="text-sm">Máy chưa phát được âm thanh.</span>
-  return (
-    <Button variant="outline" className={button} onClick={() => {
-      speechSynthesis.cancel()
-      const line = new SpeechSynthesisUtterance(text)
-      line.lang = voice.lang
-      line.voice = voice
-      line.rate = 0.9
-      line.onerror = event => {
-        if (event.error !== 'interrupted' && event.error !== 'canceled') setFailed(true)
-      }
-      speechSynthesis.speak(line)
-    }}><Volume2 aria-hidden="true" />Nghe</Button>
-  )
 }
 
 function Exercise({ item, record, update, advance, last }: {
@@ -153,6 +125,7 @@ function Exercise({ item, record, update, advance, last }: {
         {solved ? (
           <>
             <ListenButton text={item.answer} />
+            {item.kind !== 'sentence' && <BookmarkButton id={item.id} label={item.answer} />}
             <Button ref={next} className={button + ' ml-auto'} onClick={advance}>
               {last} <ArrowRight aria-hidden="true" />
             </Button>
@@ -197,7 +170,6 @@ export default function WritingPage({ data, stage, next, finish, goNext, topic, 
   const prompts = useMemo(() => makePrompts(data), [data])
   const key = writingKey(data, topic)
   const [session, setSession] = useState(() => resumeWriting(data, prompts, topic))
-  const [saveError, setSaveError] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const { attempts, current, mode, sceneId } = session
   const items = scope(prompts, mode, sceneId)
@@ -214,14 +186,7 @@ export default function WritingPage({ data, stage, next, finish, goNext, topic, 
     if (!nextScene) finish()
   }, [finish, nextScene])
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(session))
-      setSaveError(false)
-    } catch {
-      setSaveError(true)
-    }
-  }, [key, session])
+  const saveError = useLocalProgress(key, session, Boolean(current && attempts[current] && !attempts[current].solved))
 
   function begin(nextMode: Mode, id: string, records = attempts) {
     setSession(openSet(prompts, nextMode, id, records))

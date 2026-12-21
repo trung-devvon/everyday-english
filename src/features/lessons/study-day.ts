@@ -6,11 +6,18 @@ const example = z.looseObject({
   cloze_en: z.optional(text),
   cloze_answer: z.optional(text),
 })
+const quiz = z.object({
+  target: z.enum(['meaning_vi', 'cloze_answer']),
+  example_id: z.optional(text),
+  distractors: z.array(text).check(z.length(3)),
+  hint: z.optional(text),
+})
 const entry = {
   id: text,
   meaning_vi: text,
   examples: z.array(example),
   ipa: z.nullish(z.string()),
+  quiz: z.optional(quiz),
 }
 
 const situation = z.looseObject({
@@ -18,6 +25,7 @@ const situation = z.looseObject({
   title_vi: text,
   domain: z.enum(['daily', 'company', 'client', 'it_interview', 'travel']),
   level: text,
+  transfer_example_id: z.optional(text),
   entries: z.array(z.looseObject({ ...entry, word: text, usage_note_vi: z.optional(z.string()) })).check(z.minLength(1)),
   phrase: z.looseObject({ ...entry, phrase: text, common_mistake: z.optional(z.string()) }),
   turns: z.array(example).check(z.minLength(1)),

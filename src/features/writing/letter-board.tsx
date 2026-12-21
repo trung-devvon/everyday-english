@@ -34,6 +34,14 @@ export function LetterBoard({ input, answer, record, result, onType }: BoardProp
       const top = window.visualViewport?.offsetTop ?? 0
       const height = window.visualViewport?.height ?? window.innerHeight
       const rect = cursor.getBoundingClientRect()
+      const panel = cursor.closest('[data-practice-scroll]')
+      if (panel) {
+        const bounds = panel.getBoundingClientRect()
+        if (rect.top < bounds.top + 8 || rect.bottom > bounds.bottom - 24) {
+          panel.scrollBy(0, rect.top - bounds.top - bounds.height / 2)
+        }
+        return
+      }
       if (rect.top < top + 12 || rect.bottom > top + height - 48) {
         window.scrollBy(0, rect.top - top - height / 2)
       }

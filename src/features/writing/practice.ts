@@ -96,9 +96,13 @@ export function writingKey({ week, day }: Pick<StudyDay, 'week' | 'day'>, topic 
   return `everyday-english:writing:v1:${scope}${week}:${day}`
 }
 
-export function savedCount(value: unknown) {
+export function solvedIds(value: unknown) {
   const saved = session.safeParse(value)
-  return saved.success ? Object.values(saved.data.attempts).filter(item => item.solved).length : 0
+  return saved.success ? Object.keys(saved.data.attempts).filter(id => saved.data.attempts[id].solved) : []
+}
+
+export function savedCount(value: unknown) {
+  return solvedIds(value).length
 }
 
 export function resume(prompts: Prompt[], value: unknown): Session {

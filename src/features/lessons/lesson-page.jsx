@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ArrowUp, BookOpen, Check, Layers, Link2, MessagesSquare } from 'lucide-react'
+import { ArrowRight, ArrowUp, BookOpen, Check, Headphones, Layers, Link2, MessagesSquare, PenLine, Zap } from 'lucide-react'
 import { Tabs } from 'radix-ui'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PathPicker } from './path-bar'
-import { buildPath, complete, nextStage, resolvePath } from './learning-path'
+import { buildPath, complete, nextStage, pathStorageKey, resolvePath, sessionPaths } from './learning-path'
 import { writingKey, savedCount } from '@/features/writing/practice'
 import { Flashcards } from '@/features/flashcards/flashcards'
 import { dueDecks, useFlashcardProgress } from '@/features/flashcards/progress-store'
@@ -14,6 +14,12 @@ import { SiteHeader } from '@/app/site-header'
 import { topics } from '@/lib/topics'
 import study from 'virtual:first-day'
 import { parseStudyDay } from './study-day'
+import { ListenButton } from '@/features/audio/speech'
+import { BookmarkButton } from '@/features/notebook/bookmark'
+import { writeChanged } from '@/lib/local-progress'
+
+const PracticeDialog = lazy(() => import('@/features/practice/practice-dialog'))
+const practiceButton = 'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-sm border-2 border-border bg-card px-2.5 text-sm font-bold shadow-hard-sm hover:bg-accent'
 
 const studyModes = [
   { id: 'words', label: 'Từ vựng', icon: BookOpen },
@@ -26,9 +32,13 @@ function Entry({ card, domain }) {
   const example = card.examples.find(item => item.domain === domain) ?? card.examples[0]
   return (
     <div className="min-w-0 rounded-sm border border-border bg-card p-4">
-      <dt className="flex flex-wrap items-baseline gap-x-3">
+      <dt className="flex flex-wrap items-center gap-x-3">
         <span lang="en" className="text-lg font-black break-words">{card.word ?? card.phrase}</span>
         {card.ipa && <span className="text-xs text-muted-foreground">{card.ipa}</span>}
+        <span className="ml-auto inline-flex items-center gap-1">
+          <ListenButton compact text={card.word ?? card.phrase} />
+          <BookmarkButton id={card.id} label={card.word ?? card.phrase} />
+        </span>
       </dt>
       <dd className="mt-1 text-sm font-semibold">{card.meaning_vi}</dd>
       {example && (
@@ -41,7 +51,7 @@ function Entry({ card, domain }) {
   )
 }
 
-function StudySituation({ lesson, mode }) {
+function StudySituation({ lesson, mode, launch }) {
   const { label, icon: Icon, color } = topics[lesson.domain]
   return (
     <AccordionItem value={lesson.id} className="overflow-hidden rounded-sm border-2 border-border bg-card last:border-b-2 data-[state=open]:shadow-hard-sm">
@@ -65,6 +75,7 @@ function StudySituation({ lesson, mode }) {
                   <p lang="en" className="font-bold">{turn.en}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{turn.vi}</p>
                 </div>
+                <span className="ml-auto"><ListenButton compact text={turn.en} /></span>
               </li>
             ))}
           </ol>
@@ -75,6 +86,11 @@ function StudySituation({ lesson, mode }) {
             ))}
           </dl>
         )}
+        <div className="mt-3 flex justify-end">
+          <button type="button" className={practiceButton} onClick={event => launch('challenge', event)}>
+            <Zap className="size-4" aria-hidden="true" />Thử sức với tình huống này
+          </button>
+        </div>
       </AccordionContent>
     </AccordionItem>
   )
@@ -93,11 +109,26 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
   const [expanded, setExpanded] = useState(bookmark?.scene ?? data.situations[0].id)
   const first = data.situations.find(scene => scene.id === expanded) ?? data.situations[0]
   const sceneIndex = data.situations.indexOf(first)
+  const [activity, setActivity] = useState(null)
+  const launcher = useRef(null)
+
+  function launch(kind, event) {
+    launcher.current = event.currentTarget
+    setActivity(kind)
+  }
+
+  function closePractice() {
+    setActivity(null)
+    requestAnimationFrame(() => {
+      const target = launcher.current?.isConnected ? launcher.current : modesRef.current?.querySelector('[aria-selected="true"]')
+      target?.focus()
+    })
+  }
 
   useEffect(() => {
     if (!expanded) return
     try {
-      localStorage.setItem(bookmarkKey, JSON.stringify({ mode, scene: expanded }))
+      writeChanged(bookmarkKey, JSON.stringify({ mode, scene: expanded }))
     } catch { /* Reading remains available without browser storage. */ }
   }, [bookmarkKey, expanded, mode])
   const counts = {
@@ -125,11 +156,12 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
               <span className="text-xs font-bold">{topics[first.domain].label} · {first.level}</span>
             </div>
             <h1 id="page-title" className="mt-3 text-2xl leading-tight font-black tracking-tight text-balance sm:text-3xl">{first.title_vi}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <button className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-sm border-2 border-border bg-foreground px-3 text-sm font-bold text-card hover:bg-foreground/85"
                 onClick={() => { setExpanded(first.id); openMode(mode) }}>
                 {done ? 'Xem lại' : bookmark ? 'Học tiếp' : 'Vào bài'} <ArrowRight className="size-4" aria-hidden="true" />
               </button>
+              <button className={practiceButton} onClick={event => launch('challenge', event)}><Zap className="size-4" aria-hidden="true" />Thử sức</button>
               {due ? <button className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm font-bold underline underline-offset-4" onClick={() => openReview(due)}>
                 <Layers className="size-4" aria-hidden="true" />Ôn thẻ đến hạn
               </button> : <span className="text-sm font-semibold">Tình huống {sceneIndex + 1}/{data.situations.length}</span>}
@@ -146,7 +178,7 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
           <Tabs.List aria-label="Cách học" className="grid grid-cols-2 gap-2 rounded-sm border-2 border-border bg-card p-2 shadow-hard-sm sm:grid-cols-4">
             {studyModes.map(({ id, label, icon: Icon }) => (
               <Tabs.Trigger key={id} value={id} className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-sm border-2 border-transparent px-2 py-2 text-left text-sm font-bold hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring data-[state=active]:border-border data-[state=active]:bg-secondary sm:px-3">
-                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <Icon className="hidden size-4 shrink-0 min-[360px]:block" aria-hidden="true" />
                 {label}
                 {counts[id] !== undefined && <span className="ml-auto text-xs tabular-nums text-muted-foreground">{counts[id]}</span>}
               </Tabs.Trigger>
@@ -154,9 +186,19 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
           </Tabs.List>
           {studyModes.slice(0, 3).map(({ id, label }) => (
             <Tabs.Content key={id} value={id} className="mt-6 focus-visible:ring-2 focus-visible:ring-ring">
-              <h2 className="mb-3 text-xl font-black tracking-tight sm:text-2xl">{label}</h2>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-black tracking-tight sm:text-2xl">{label}</h2>
+                {id === 'sentences' && <div className="flex flex-wrap gap-2.5">
+                  <button className={practiceButton} onClick={event => launch('listen', event)}>
+                    <Headphones className="size-4" aria-hidden="true" />Nghe liên tục
+                  </button>
+                  <button className={practiceButton} onClick={event => launch('dictation', event)}>
+                    <PenLine className="size-4" aria-hidden="true" />Nghe &amp; viết
+                  </button>
+                </div>}
+              </div>
               <Accordion type="single" collapsible value={expanded} onValueChange={setExpanded} className="space-y-2">
-                {data.situations.map(lesson => <StudySituation key={lesson.id} lesson={lesson} mode={id} />)}
+                {data.situations.map(lesson => <StudySituation key={lesson.id} lesson={lesson} mode={id} launch={launch} />)}
               </Accordion>
             </Tabs.Content>
           ))}
@@ -164,6 +206,11 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
             <Flashcards week={data.week} day={data.day} situations={data.situations} />
           </Tabs.Content>
         </Tabs.Root>
+        {activity && (
+          <Suspense fallback={<p role="status" className="fixed inset-x-0 bottom-0 z-40 bg-secondary p-4 text-center font-bold">Đang mở bài luyện…</p>}>
+            <PracticeDialog activity={activity} day={data} sceneIndex={sceneIndex} onScene={setExpanded} close={closePractice} />
+          </Suspense>
+        )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-border pt-5">
           <p className="max-w-lg text-sm">{next ? <><strong>Chặng kế tiếp</strong> · {next.title}</> : 'Đây là chặng cuối trong lộ trình của bạn.'}</p>
           {(!done || next) && (
@@ -190,7 +237,6 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
 }
 
 const generalStages = buildPath(study.schedule)
-const sessionPaths = new Map()
 
 function readJSON(key) {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') }
@@ -242,7 +288,7 @@ export default function LessonPage() {
 export function StudyTrack({ topic, changeTopic, stages = generalStages, content: Content = DayContent, topicMenu }) {
   const writing = Boolean(topic)
   const subject = writing && topic !== 'mixed'
-  const pathKey = 'everyday-english:path:v2:' + (writing ? 'writing:' + topic : 'lessons')
+  const pathKey = pathStorageKey(topic)
   const [path, setPath] = useState(() => loadPath(stages, pathKey, topic))
   const [selected, setSelected] = useState(() => stages.find(stage => stage.id === path.active))
   const [review, setReview] = useState(null)
@@ -259,7 +305,7 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
   useEffect(() => {
     sessionPaths.set(pathKey, path)
     try {
-      localStorage.setItem(pathKey, JSON.stringify(path))
+      writeChanged(pathKey, JSON.stringify(path))
       setSaveError(false)
     } catch { setSaveError(true) }
   }, [pathKey, path])

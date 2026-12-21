@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildStudyDays } from './lesson-data.mjs'
 import { parseStudyDay } from '../src/features/lessons/study-day.ts'
-import { blank, feedback, makePrompts, normalize, openSet, restore, scope, visibleText } from '../src/features/writing/practice.ts'
+import { blank, feedback, makePrompts, normalize, openSet, restore, savedCount, scope, solvedIds, visibleText } from '../src/features/writing/practice.ts'
 
 const days = buildStudyDays().flatMap(week => week.days)
 const first = days.find(day => day.situations.length)
@@ -82,6 +82,9 @@ test('restores a draft and shares solved prompts between modes without skipping 
     [two.id]: { ...blank, draft: two.answer.slice(0, 1), hint: 1 },
   }
   const saved = openSet(prompts, 'scene', one.scene.id, attempts)
+  assert.deepEqual(solvedIds(saved), [one.id])
+  assert.equal(savedCount(saved), 1)
+  assert.deepEqual(solvedIds({ ...saved, attempts: { [two.id]: { solved: true } } }), [])
   assert.equal(saved.current, two.id)
   assert.deepEqual(restore(prompts, JSON.parse(JSON.stringify(saved))), saved)
   assert.equal(openSet(prompts, 'word', one.scene.id, attempts).current, two.id)

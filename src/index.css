@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@keyframes echo-time {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
 @theme inline {
   --font-sans: "Segoe UI", system-ui, sans-serif;
   --color-background: #fafafa;

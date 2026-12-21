@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useReducedMotion } from 'motion/react'
 import { useFlashcardProgress } from './progress-store'
+import { BookmarkButton } from '@/features/notebook/bookmark'
 import { applyRating, dayMs, getReviewQueue, reviewIntervals } from './review-schedule'
 
 const controlClass = 'cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm motion-reduce:transition-none disabled:pointer-events-auto disabled:cursor-not-allowed disabled:shadow-none'
@@ -113,7 +114,10 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue })
       <Card className="min-w-0 gap-0 rounded-sm border-2 border-border bg-card py-0 shadow-hard-sm">
         <CardContent className="p-3 sm:p-4">
           <div className="flex items-center justify-between gap-3 pb-3">
-            <Badge variant="outline" className="rounded-sm border-border bg-card">{card.word ? 'Từ vựng' : 'Cụm từ'}</Badge>
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="rounded-sm border-border bg-card">{card.word ? 'Từ vựng' : 'Cụm từ'}</Badge>
+              <BookmarkButton id={card.id} label={card.word ?? card.phrase} />
+            </div>
             <span className="text-sm font-bold tabular-nums" aria-live="polite">{mode === 'smart' ? `Còn ${session.length} thẻ trong lượt` : `Thẻ ${position + 1} / ${deck.length}`}</span>
           </div>
           <button ref={flipButton} type="button" aria-expanded={showAnswer} aria-label={showAnswer ? 'Lật về mặt từ tiếng Anh' : 'Lật thẻ xem nghĩa và ví dụ'} onClick={() => setShowAnswer(value => !value)}

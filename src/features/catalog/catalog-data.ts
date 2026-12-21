@@ -15,6 +15,8 @@ const entrySchema = z.object({
 })
 const cardSchema = z.object({
   ipa: z.nullish(z.string()),
+  usage_note_vi: z.nullish(z.string()),
+  common_mistake: z.nullish(z.string()),
   examples: z.array(z.object({
     id: z.string(),
     domain: z.nullish(z.string()),

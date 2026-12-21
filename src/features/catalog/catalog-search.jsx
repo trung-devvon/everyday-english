@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/select'
 import { catalogDetail, catalogIndex, searchCatalog } from './catalog-data'
 import { topics } from '@/lib/topics'
+import { ListenButton } from '@/features/audio/speech'
+import { BookmarkButton } from '@/features/notebook/bookmark'
 
 const pageSize = 12
 const emptyFilters = { query: '', domain: '', kind: '', level: '' }
@@ -28,6 +30,8 @@ function CatalogDetail({ entry, query, domain }) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="rounded-sm border-border bg-card">{kinds[entry.kind]}</Badge>
           {entry.level && <Badge variant="outline" className="rounded-sm border-border bg-primary">{entry.level}</Badge>}
+          <span className="ml-auto"><ListenButton key={entry.id} compact text={entry.label} /></span>
+          <BookmarkButton id={entry.id} label={entry.label} />
         </div>
         <h3 lang="en" className="mt-2 text-3xl leading-tight font-black wrap-break-word sm:text-4xl">{entry.label}</h3>
         {card?.ipa && <p className="mt-1 text-sm text-muted-foreground">{card.ipa}</p>}
@@ -43,12 +47,21 @@ function CatalogDetail({ entry, query, domain }) {
         )}
         {state === 'ready' && (
           <>
+            {(card.usage_note_vi || card.common_mistake) && (
+              <div className="mb-4 border-l-4 border-ring pl-3">
+                <h4 className="font-bold">{card.usage_note_vi ? 'Cách dùng' : 'Điểm dễ nhầm'}</h4>
+                <p className="mt-1 leading-relaxed">{card.usage_note_vi ?? card.common_mistake}</p>
+              </div>
+            )}
             <h4 className="font-bold">Ví dụ song ngữ</h4>
             {orderedExamples.length ? (
               <ul className="mt-3 space-y-2.5">
                 {orderedExamples.map(example => (
                   <li key={example.id} className="rounded-sm border border-border bg-accent px-3 py-2.5">
-                    {topics[example.domain] && <p className="mb-1 text-xs font-semibold text-muted-foreground">{topics[example.domain].label}</p>}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-muted-foreground">{topics[example.domain]?.label}</span>
+                      <ListenButton compact text={example.en} />
+                    </div>
                     <p lang="en" className="leading-relaxed font-semibold">{example.en}</p>
                     <p className="mt-0.5 leading-relaxed text-muted-foreground">{example.vi}</p>
                   </li>

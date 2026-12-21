@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.3",
+  "type": "study_config",
+  "content_version": "1.3.0",
+  "languages": {
+    "source": "en",
+    "translation": "vi",
+    "speech_en": "en-GB",
+    "speech_vi": "vi-VN"
+  },
+  "files": [
+    {
+      "type": "vocabulary",
+      "path": "./vocabulary.json",
+      "collection": "groups[].words[]",
+      "count": 2000
+    },
+    {
+      "type": "collocations",
+      "path": "./collocations.json",
+      "collection": "groups[].collocations[]",
+      "count": 1000
+    },
+    {
+      "type": "lessons",
+      "path": "./lessons.json",
+      "collection": "groups[].lessons[]",
+      "count": 1000
+    },
+    {
+      "type": "study_plan",
+      "path": "./study_plan.json",
+      "collection": "weeks[].days[]",
+      "count": 280
+    }
+  ],
+  "guide_vi": [
+    "Học theo thứ tự trong study_plan.json hoặc tự chọn một trong năm nhóm của lessons.json. Mỗi nhóm có 200 bài. A2, B1 và B2 là mức gợi ý cho tình huống.",
+    "Tra hai từ trong vocabulary_ids và một cụm trong collocation_id theo id. vocabulary_id vẫn chỉ từ chính để tương thích với dữ liệu cũ. transfer_example_id là câu dùng từ thứ hai để ôn chuyển ngữ cảnh hoặc đổi cách hỏi.",
+    "Mỗi thẻ có hai ví dụ. Dùng example_id trong dialogue để lấy câu từ examples của các thẻ theo đúng thứ tự. Lọc câu theo domain nếu muốn chỉ luyện một chủ đề.",
+    "Giữ nguyên id khi cập nhật nội dung để bảo toàn lịch ôn trên máy. Dùng cùng content_version khi lưu bộ tệp vào bộ nhớ đệm của PWA.",
+    "Dùng ipa_locale của thẻ nếu có, nếu thiếu dùng default_ipa_locale. Chọn giọng đọc tương ứng khi thiết bị hỗ trợ.",
+    "Phần mới có câu được tạo theo mẫu để luyện thay từ. Đáp án Cloze khôi phục câu mẫu. Câu trả lời tự do có thể có nhiều cách đúng."
+  ],
+  "lesson_order": [
+    "vocabulary",
+    "collocations",
+    "dialogue"
+  ],
+  "matching": {
+    "trim": true,
+    "collapse_whitespace": true,
+    "ignore_case": true,
+    "normalize_apostrophes": true,
+    "ignore_final_punctuation": true
+  },
+  "progress": {
+    "storage": "localStorage",
+    "key": "my-english.progress.v1",
+    "index_by": "card.id",
+    "fields": [
+      "stage",
+      "due_at",
+      "last_rating",
+      "mistakes"
+    ]
+  },
+  "modes": [
+    {
+      "id": "flashcard",
+      "title_vi": "Flashcard thông minh",
+      "front": {
+        "vocabulary": "word",
+        "collocations": "phrase"
+      },
+      "back": [
+        "ipa",
+        "meaning_vi",
+        "examples",
+        "usage_note_vi",
+        "common_mistake"
+      ],
+      "review": {
+        "order": "due_first",
+        "new_cards_per_day": 15,
+        "initial_stage": 0,
+        "interval_minutes": [
+          10,
+          1440,
+          4320,
+          10080,
+          20160,
+          43200,
+          86400
+        ],
+        "ratings": {
+          "again": {
+            "label_vi": "Quên",
+            "reset_to": 0
+          },
+          "hard": {
+            "label_vi": "Khó",
+            "stage_delta": 0
+          },
+          "good": {
+            "label_vi": "Nhớ",
+            "stage_delta": 1
+          },
+          "easy": {
+            "label_vi": "Dễ",
+            "stage_delta": 2
+          }
+        },
+        "new_cards_on_review_days": 0
+      },
+      "instructions_vi": "Ôn thẻ đến hạn trước. Sau khi tự đánh giá, cập nhật stage trong khoảng 0–6 rồi cộng interval_minutes[stage] vào thời điểm hiện tại để tính due_at. Chỉ hiện các trường có dữ liệu.",
+      "requires_microphone": false
+    },
+    {
+      "id": "cloze",
+      "title_vi": "Điền vào chỗ trống",
+      "prompt": "example.cloze_en",
+      "hint": "example.vi",
+      "answer": "example.cloze_answer",
+      "targets": [
+        "word",
+        "core_word",
+        "phrase"
+      ],
+      "instructions_vi": "Luyện từ, động từ chính hoặc cả cụm. Đáp án là phần bị ẩn đã chia đúng trong câu. Cho xem câu gốc sau khi trả lời.",
+      "requires_microphone": false
+    },
+    {
+      "id": "typing",
+      "title_vi": "Gõ lại câu ví dụ",
+      "prompt": "example.en",
+      "hint": "example.vi",
+      "answer": "example.en",
+      "instructions_vi": "Cho xem câu rồi gõ lại. Có thể ẩn câu tiếng Anh sau lần đọc đầu và tô sáng những từ gõ khác.",
+      "requires_microphone": false
+    },
+    {
+      "id": "lazy",
+      "title_vi": "Nghe tự động",
+      "requires": "speech_synthesis_or_audio",
+      "playlist": [
+        {
+          "lang": "en",
+          "field": "example.en",
+          "rate": 0.85
+        },
+        {
+          "lang": "vi",
+          "field": "example.vi",
+          "rate": 1
+        },
+        {
+          "lang": "en",
+          "field": "example.en",
+          "rate": 1
+        }
+      ],
+      "pause_ms": 1800,
+      "auto_advance": true,
+      "auto_grade": false,
+      "instructions_vi": "Sau khi người học bấm phát, đọc từng câu theo thứ tự Anh – Việt – Anh. Nếu máy thiếu giọng đọc, hiện phụ đề tương ứng. Không tự đánh dấu đã nhớ.",
+      "requires_microphone": false
+    },
+    {
+      "id": "quiz",
+      "title_vi": "Trắc nghiệm nhanh",
+      "vocabulary": {
+        "prompt": "word",
+        "answer": "meaning_vi",
+        "choices": "quiz.distractors"
+      },
+      "collocations": {
+        "example_ref": "quiz.example_id",
+        "prompt": [
+          "example.cloze_en",
+          "example.vi"
+        ],
+        "answer": "example.cloze_answer",
+        "choices": "quiz.distractors"
+      },
+      "shuffle": true,
+      "instructions_vi": "Trộn ba lựa chọn nhiễu với một đáp án đúng. Với cụm từ, chỉ dùng ví dụ có id khớp quiz.example_id và hiển thị cả nghĩa câu. Nếu quiz.hint có giá trị, chỉ bật gợi ý chữ đầu khi người học cần.",
+      "requires_microphone": false
+    },
+    {
+      "id": "role_play",
+      "title_vi": "Gõ lời đáp hội thoại",
+      "source": "lesson.dialogue",
+      "prompt_turn": 0,
+      "model_turn": 1,
+      "auto_grade": false,
+      "instructions_vi": "Đọc câu đầu, gõ một câu trả lời phù hợp rồi so sánh với lời đáp mẫu. Tự đánh giá theo ý nghĩa. Khi phỏng vấn, dùng kinh nghiệm thật của bạn.",
+      "input": "text",
+      "requires_microphone": false
+    },
+    {
+      "id": "word_order",
+      "title_vi": "Xếp từ thành câu",
+      "source": "example.en",
+      "hint": "example.vi",
+      "shuffle": true,
+      "answer": "example.en",
+      "instructions_vi": "Tách câu theo khoảng trắng và xáo trộn các từ. Chạm để xếp lại câu. Giữ nguyên từ có dấu nháy và gạch nối. Cho xem câu mẫu để đối chiếu.",
+      "requires_microphone": false
+    },
+    {
+      "id": "dictation",
+      "title_vi": "Nghe chép chính tả",
+      "prompt_audio": "example.en",
+      "answer": "example.en",
+      "hint": "example.vi",
+      "instructions_vi": "Ẩn câu tiếng Anh, nghe và gõ lại. Cho phép nghe lại từng câu.",
+      "requires": "speech_synthesis_or_audio",
+      "requires_microphone": false
+    }
+  ],
+  "requires_microphone": false
+}

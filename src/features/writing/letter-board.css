@@ -1,0 +1,101 @@
+.letter-board {
+  position: relative;
+  container-type: inline-size;
+  border-block: 1px solid #ddd;
+  padding-block: 1.35rem;
+}
+
+.letter-lines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: .55em;
+  font: 700 clamp(1.6rem, 7cqw, 2.25rem)/1 Consolas, ui-monospace, monospace;
+  user-select: none;
+}
+
+.letter-word {
+  display: inline-flex;
+  align-items: center;
+  font-size: min(1em, calc(100cqw / var(--columns)));
+}
+
+.letter-lines[data-long] {
+  font-size: clamp(1.35rem, 6cqw, 1.875rem);
+  row-gap: .4em;
+}
+
+.letter-cell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: .9em;
+  height: 1.35em;
+  margin-inline: .05em;
+  border-radius: 4px 4px 2px 2px;
+  color: #151515;
+  background: #f2f4f7;
+  box-shadow: inset 0 -3px #69717e;
+}
+
+.letter-lines[data-long] .letter-cell {
+  width: .78em;
+}
+
+.letter-cell[data-state="hint"] {
+  color: #4265a5;
+  background: #e9f3ff;
+  box-shadow: inset 0 -3px #4265a5;
+}
+
+.letter-cell[data-state="correct"] {
+  color: #087342;
+  background: #e4f8ec;
+  box-shadow: inset 0 -3px #15804d;
+}
+
+.word-gap:not([data-state="wrong"]) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.letter-cell[data-state="wrong"] {
+  color: #bd182b;
+  background: #ffebed;
+  box-shadow: inset 0 -3px #cf2338;
+}
+
+.letter-cell[data-cursor]:not([data-state="wrong"], [data-state="correct"]) {
+  color: #205ed2;
+  background: #ffed9b;
+  box-shadow: inset 0 -3px #151515;
+}
+
+.letter-board:focus-within .letter-cell[data-cursor] {
+  outline: 2px solid #205ed2;
+}
+
+.letter-board:focus-within .letter-cell[data-selected] {
+  outline: 2px solid #205ed2;
+  background: #b5d6ff;
+}
+
+.letter-board:focus-within:not(:has([data-cursor], [data-selected])) {
+  border-bottom-color: #205ed2;
+}
+
+.letter-punctuation {
+  align-self: center;
+  width: .6em;
+  color: #4c4c4c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-cell[data-state="correct"]:not(.word-gap) {
+    animation: letter-in 140ms ease-out;
+  }
+  @keyframes letter-in {
+    from { transform: translateY(2px); }
+    to { transform: translateY(0); }
+  }
+}

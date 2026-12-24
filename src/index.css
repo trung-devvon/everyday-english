@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 
 @keyframes echo-time {
   from { transform: scaleX(1); }
@@ -27,10 +27,15 @@
 }
 
 @layer base {
-  body { @apply bg-background font-sans text-foreground antialiased; }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  button, a { touch-action: manipulation; }
   :where(a[href], button, summary, [role="button"]) { @apply cursor-pointer; }
   :where(button:disabled, [aria-disabled="true"]) { @apply cursor-not-allowed; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+  ::selection { @apply bg-secondary text-foreground; }
   * {
     scrollbar-width: thin;
     scrollbar-color: #151515 #e9f3ff;
@@ -40,4 +45,99 @@
   *::-webkit-scrollbar-thumb { background: #151515; border: 2px solid #e9f3ff; }
   *::-webkit-scrollbar-thumb:hover { background: #205ed2; }
   *::-webkit-scrollbar-corner { background: #e9f3ff; }
+}
+
+/* Keep keyboard focus consistent on native controls and Radix triggers. */
+:is(button, a[href], summary, [tabindex="0"], [role="button"], input[type="checkbox"], input[type="range"]):focus-visible {
+  @apply outline-3 outline-offset-2 outline-ring;
+  outline-style: solid;
+  box-shadow: 0 0 0 2px #ffed9b, 3px 3px 0 3px #151515;
+  transition-property: color, background-color;
+}
+
+:is([role="option"], [role="tab"], [data-slot="accordion-trigger"]):focus-visible {
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px #ffed9b;
+}
+
+:where(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+  @apply caret-ring accent-ring;
+}
+
+:where(input, textarea)::placeholder { @apply text-muted-foreground; }
+
+.field-frame,
+:where(input, textarea, [contenteditable]):not(
+  .field-frame > input, .letter-board > input, [contenteditable="false"],
+  [type="hidden"], [type="checkbox"], [type="range"], [type="radio"], [type="button"], [type="submit"]
+) {
+  @apply rounded-sm border-2 border-border bg-card shadow-hard-sm;
+
+  &:focus, &:has(> input:focus) {
+    @apply outline-2 outline-offset-2 outline-ring;
+    outline-style: solid;
+    box-shadow: 0 0 0 2px #ffed9b, 3px 3px 0 3px #151515;
+  }
+}
+
+.field-frame > input {
+  background: transparent;
+  outline: none;
+}
+
+input[type="search"] {
+  appearance: none;
+  cursor: text;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: .25rem;
+  cursor: pointer;
+  background:
+    linear-gradient(45deg, transparent 43%, #151515 43% 57%, transparent 57%) center / 60% 60% no-repeat,
+    linear-gradient(-45deg, transparent 43%, #151515 43% 57%, transparent 57%) center / 60% 60% no-repeat;
+}
+
+input[type="checkbox"] {
+  @apply grid shrink-0 cursor-pointer appearance-none place-items-center rounded-xs border-2 border-border bg-card shadow-hard-sm;
+}
+
+input[type="checkbox"]:checked { @apply bg-primary; }
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: 45%;
+  height: 75%;
+  border: solid #151515;
+  border-width: 0 3px 3px 0;
+  transform: translateY(-10%) rotate(45deg);
+}
+
+input[type="range"] {
+  @apply cursor-pointer appearance-none rounded-sm bg-transparent;
+  --track: linear-gradient(to right, #205ed2 var(--progress, 50%), #e9f3ff var(--progress, 50%));
+}
+
+/* Browsers discard a selector list that includes another engine's slider parts. */
+input[type="range"]::-webkit-slider-runnable-track {
+  @apply h-3 rounded-xs border-2 border-border;
+  background: var(--track);
+}
+input[type="range"]::-moz-range-track {
+  @apply box-border h-3 rounded-xs border-2 border-border;
+  background: var(--track);
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply -mt-2 h-6 w-4 appearance-none rounded-xs border-2 border-border bg-primary shadow-hard-sm;
+}
+input[type="range"]::-moz-range-thumb {
+  @apply box-border h-6 w-4 rounded-xs border-2 border-border bg-primary shadow-hard-sm;
+}
+
+input:disabled { @apply cursor-not-allowed opacity-60; }
+@media (forced-colors: active) {
+  input:is([type="checkbox"], [type="range"]) { appearance: auto; }
+  :focus-visible { outline-color: Highlight; }
 }

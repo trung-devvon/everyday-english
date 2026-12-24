@@ -2,7 +2,7 @@ import { z } from 'zod/mini'
 
 interface ScheduleWeek {
   week: number
-  days: { day: number; goal: string; count: number; exercises: number; title?: string }[]
+  days: { day: number; goal: string; count: number; exercises: number; title?: string; scenes?: string[] }[]
 }
 
 export function buildPath(schedule: ScheduleWeek[]) {

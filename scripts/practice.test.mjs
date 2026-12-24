@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildStudyDays } from './lesson-data.mjs'
 import { parseStudyDay } from '../src/features/lessons/study-day.ts'
-import { challenge, dictation, startRound, restoreRound } from '../src/features/practice/questions.ts'
+import { advanceRound, challenge, dictation, retryRound, startRound, restoreRound } from '../src/features/practice/questions.ts'
 
 const days = buildStudyDays().flatMap(week => week.days)
   .map(day => parseStudyDay(day, day.week, day.day))
@@ -51,6 +51,22 @@ test('resume keeps shuffled choices, incorrect responses, drafts, retries and co
   assert.deepEqual(restoreRound(questions, last), last)
   const done = startRound(questions, first.queue, first.queue.length, first.revisit)
   assert.deepEqual(restoreRound(questions, done), done)
+})
+
+test('the last answer saves a completed score and preserves mistakes on a one-question retry', () => {
+  const id = questions[0].id
+  const retry = retryRound(questions, [id])
+  const wrong = retry.options.find(option => option !== questions[0].answer)
+  const done = advanceRound(questions, { ...retry, draft: wrong, revisit: [id] })
+  assert.equal(done.position, done.queue.length)
+  assert.deepEqual(done.revisit, [id])
+  assert.equal(done.retry, true)
+  assert.deepEqual(restoreRound(questions, done), done)
+  const last = startRound(questions, undefined, questions.length - 1)
+  const perfect = advanceRound(questions, { ...last, draft: questions.at(-1).answer })
+  assert.equal(perfect.position, questions.length)
+  assert.deepEqual(perfect.revisit, [])
+  assert.deepEqual(restoreRound(questions, perfect), perfect)
 })
 
 test('invalid local progress safely starts a new round', () => {

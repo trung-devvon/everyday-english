@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, ChevronLeft, Delete, Eye, EyeOff, Lightbulb, RotateCcw, Volume2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ListenButton, useLocalSpeech, VoicePicker } from '@/features/audio/speech'
+import { ListenButton, useSpeech, VoicePicker } from '@/features/audio/speech'
+import { playEffect } from '@/features/audio/effects'
 import { useLocalProgress } from '@/lib/local-progress'
 import { LetterBoard } from '@/features/writing/letter-board'
 import { blank, feedback } from '@/features/writing/practice'
-import { restoreRound, startRound } from './questions'
+import { advanceRound, restoreRound, retryRound, startRound } from './questions'
 import type { Question, Round } from './questions'
 
 const action = 'h-10 cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm disabled:pointer-events-auto disabled:cursor-not-allowed'
@@ -63,7 +64,7 @@ function read(questions: Question[], key: string) {
 }
 
 function DictationAudio({ item }: { item: Question }) {
-  const { speak, stop, supported, failed } = useLocalSpeech()
+  const { speak, stop, supported, failed } = useSpeech()
   useEffect(() => {
     speak(item.answer)
     return stop
@@ -83,21 +84,44 @@ function DictationAudio({ item }: { item: Question }) {
   )
 }
 
+function AnswerFeedback({ item, correct }: { item: Question; correct: boolean }) {
+  return (
+    <div className="mt-5 border-l-4 border-ring bg-accent p-4" role="status">
+      <p className="font-black">{correct ? 'Chính xác!' : 'Đáp án đúng là “' + item.answer + '”'}</p>
+      {item.example && <>
+        <p className="mt-1 font-bold" lang="en">{item.example.en}</p>
+        <p className="mt-1 text-sm">{item.example.vi}</p>
+      </>}
+      {item.note && <p className="mt-2 text-sm">{item.note}</p>}
+    </div>
+  )
+}
+
 type RoundProps = {
   questions: Question[]
   storageKey: string
+  matchSelection?: boolean
   onNextScene?: () => void
   onReturnToAudio?: () => void
+  fromPlan?: boolean
+  onComplete?: () => void
 }
 
-export default function PracticeRound({ questions, storageKey, onNextScene, onReturnToAudio }: RoundProps) {
+export default function PracticeRound({ questions, storageKey, matchSelection, onNextScene, onReturnToAudio, fromPlan, onComplete }: RoundProps) {
   const [round, setRound] = useState(() => {
     const saved = read(questions, storageKey)
+    if (matchSelection && !saved.retry && saved.queue.length !== questions.length) return startRound(questions)
+    if (fromPlan && saved.position === saved.queue.length) {
+      return saved.revisit.length ? retryRound(questions, saved.revisit) : startRound(questions)
+    }
     if (onReturnToAudio && questions[0] && feedback(saved.draft, questions[0].answer).solved) return startRound(questions)
     return saved
   })
   const [wrongWord, setWrongWord] = useState<number | null>(null)
+  // Keep playback tied to a live answer, never to a restored draft or score.
+  const [submission, setSubmission] = useState<{ item: Question; correct: boolean } | null>(null)
   const area = useRef<HTMLDivElement>(null)
+  const summary = useRef<HTMLHeadingElement>(null)
   const next = useRef<HTMLButtonElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const { position, queue, options, draft, picked, revisit, hint } = round
@@ -111,9 +135,19 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
 
   const saveError = useLocalProgress(storageKey, round, typing && !answered)
 
+  // Older versions could save a submitted challenge on the final question.
+  // Show its score without replaying it or crediting a new practice session.
+  useLayoutEffect(() => {
+    if (item && item.kind !== 'dictation' && answered && position + 1 === queue.length) {
+      setRound(advanceRound(questions, round))
+    }
+  }, [item, answered, position, queue.length, questions, round])
+
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      if (answered && next.current) {
+      if (summary.current) {
+        summary.current.focus()
+      } else if (answered && next.current) {
         next.current.focus()
       } else {
         const root = area.current
@@ -124,7 +158,7 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
       }
     })
     return () => cancelAnimationFrame(frame)
-  }, [item, answered])
+  }, [item?.id, answered])
 
   function update(change: Partial<Round>, assisted = false) {
     setRound(current => ({
@@ -133,16 +167,31 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
     }))
   }
 
+  function submit(change: Partial<Round>, wrong = false) {
+    if (!item) return
+    update(change, wrong)
+    setSubmission({ item, correct: !wrong })
+    if (position + 1 === queue.length) {
+      setRound(current => advanceRound(questions, current))
+      onComplete?.()
+    }
+  }
+
   function reset(ids?: string[]) {
+    setSubmission(null)
     setWrongWord(null)
-    setRound(startRound(questions, ids))
+    setRound(ids ? retryRound(questions, ids) : startRound(questions))
   }
 
   if (!questions.length) return <p role="status" className="p-6">Chưa có câu phù hợp. Thử một tình huống khác nhé.</p>
   if (!item) return (
     <div ref={area} className="p-5 sm:p-7">
-      <h3 className="text-2xl font-black">{revisit.length ? 'Hoàn thành lượt luyện' : 'Trọn vẹn cả lượt!'}</h3>
+      <h3 ref={summary} tabIndex={-1} className="text-2xl font-black">{revisit.length ? 'Hoàn thành lượt luyện' : 'Trọn vẹn cả lượt!'}</h3>
       <p className="mt-2">Bạn tự làm đúng ngay {queue.length - revisit.length}/{queue.length} câu.</p>
+      {submission && <>
+        <AnswerFeedback {...submission} />
+        {submission.item.example && <div className="mt-3"><ListenButton autoPlay text={submission.item.example.en} /></div>}
+      </>}
       {revisit.length > 0 && <p className="mt-2 text-sm">Ôn riêng các câu đã sửa hoặc xem gợi ý để thử lại từ trí nhớ.</p>}
       <div className="mt-5 flex flex-wrap gap-3">
         {revisit.length > 0 && <Button className={action} onClick={() => reset(revisit)}><RotateCcw />Ôn lại {revisit.length} câu</Button>}
@@ -157,16 +206,28 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
     if (!item || answered) return
     if (order) {
       if (options[index] !== words[picked.length]) {
+        if (wrongWord !== index) playEffect('wrong')
         setWrongWord(index)
         update({}, true)
         return
       }
       setWrongWord(null)
-      update({ picked: [...picked, index], hint: 0 })
+      const selection = [...picked, index]
+      if (selection.length === words.length) {
+        playEffect('success')
+        submit({ picked: selection, hint: 0 })
+        return
+      }
+      playEffect('key')
+      update({ picked: selection, hint: 0 })
       requestAnimationFrame(() => {
         if (!next.current) area.current?.querySelector<HTMLButtonElement>('[data-token]:enabled')?.focus({ preventScroll: true })
       })
-    } else update({ draft: options[index] }, options[index] !== item.answer)
+    } else {
+      const wrong = options[index] !== item.answer
+      playEffect(wrong ? 'wrong' : 'success')
+      submit({ draft: options[index] }, wrong)
+    }
   }
 
   return (
@@ -229,10 +290,13 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
           <label htmlFor="writing-input" className="sr-only">{item.prompt}</label>
           <div className="mt-3">
             <LetterBoard answer={item.answer} input={input} record={{ ...blank, draft }} result={result}
-              onType={value => update({ draft: value }, feedback(value, item.answer).wrong)} />
+              onType={(value, state) => {
+                if (item.kind === 'cloze' && state.solved) submit({ draft: value })
+                else update({ draft: value }, state.wrong)
+              }} />
           </div>
           <p role="status" id="writing-help" className="mt-2 text-sm font-semibold">
-            {result.wrong ? 'Sửa từ ký tự thứ ' + (result.matched + 1) + ' nhé.' : result.needsSpace ? 'Nhấn phím cách để viết tiếp.' : ''}
+            {result.wrong ? 'Sửa từ ký tự thứ ' + (result.matched + 1) + '. Nhấn Tab để chọn phần sai.' : result.needsSpace ? 'Nhấn phím cách hoặc Tab để viết tiếp.' : ''}
           </p>
           <TypingHelp key={item.id} item={item} showHint={hint === 1}
             onHelp={show => {
@@ -259,20 +323,15 @@ export default function PracticeRound({ questions, storageKey, onNextScene, onRe
       )}
       {answered && (
         <>
-          <div className="mt-5 border-l-4 border-ring bg-accent p-4" role="status">
-            <p className="font-black">{correct ? 'Chính xác!' : 'Đáp án đúng là “' + item.answer + '”'}</p>
-            {item.example && <>
-              <p className="mt-1 font-bold" lang="en">{item.example.en}</p>
-              <p className="mt-1 text-sm">{item.example.vi}</p>
-            </>}
-            {item.note && <p className="mt-2 text-sm">{item.note}</p>}
-          </div>
+          <AnswerFeedback item={item} correct={correct} />
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            {item.example && <ListenButton text={item.example.en} />}
+            {item.example && <ListenButton autoPlay={submission?.item.id === item.id} text={item.example.en} />}
             <Button ref={next} className={action + ' ml-auto'} onClick={() => {
               if (onReturnToAudio) return onReturnToAudio()
+              setSubmission(null)
               setWrongWord(null)
-              setRound(startRound(questions, queue, position + 1, revisit))
+              if (position + 1 === queue.length) onComplete?.()
+              setRound(advanceRound(questions, round))
             }}>{onReturnToAudio ? 'Quay lại nghe' : position === queue.length - 1 ? 'Xem kết quả' : 'Tiếp theo'} <ArrowRight /></Button>
           </div>
         </>

@@ -2,11 +2,32 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildStudyDays } from './lesson-data.mjs'
 import { parseStudyDay } from '../src/features/lessons/study-day.ts'
-import { blank, feedback, makePrompts, normalize, openSet, restore, savedCount, scope, solvedIds, visibleText } from '../src/features/writing/practice.ts'
+import { blank, feedback, makePrompts, normalize, openSet, restore, savedCount, scope, solvedIds, tabEdit, visibleText } from '../src/features/writing/practice.ts'
 
 const days = buildStudyDays().flatMap(week => week.days)
 const first = days.find(day => day.situations.length)
 const prompts = makePrompts(first)
+
+test('Tab inserts only a required word gap and leaves the next Tab for navigation', () => {
+  const edit = (draft, start = draft.length, end = start) => tabEdit(draft, feedback(draft, 'Hi, Sam!'), start, end)
+  assert.deepEqual(edit('Hi'), { value: 'Hi ' })
+  assert.deepEqual(edit('Hi,'), { value: 'Hi, ' })
+  assert.equal(edit('Hi '), undefined)
+  assert.equal(edit('H'), undefined)
+  assert.equal(edit('Hi', 1), undefined)
+  assert.equal(edit('Hi', 0, 2), undefined)
+  assert.equal(edit('Hi, Sam!'), undefined)
+})
+
+test('Tab selects the wrong suffix using raw offsets, even after normalized punctuation and spaces', () => {
+  const draft = '  Hi,   Sxm'
+  const result = feedback(draft, 'Hi, Sam!')
+  const edit = tabEdit(draft, result, draft.length, draft.length)
+  assert.deepEqual(edit, { selectFrom: draft.indexOf('x') })
+  assert.equal(tabEdit(draft, result, edit.selectFrom, draft.length), undefined)
+  assert.deepEqual(tabEdit('x', feedback('x', 'a'), 1, 1), { selectFrom: 0 })
+  assert.deepEqual(tabEdit('HiSam', feedback('HiSam', 'Hi Sam'), 5, 5), { selectFrom: 2 })
+})
 
 test('every scheduled situation uses its own words, phrase and original dialogue', () => {
   for (const day of days) {

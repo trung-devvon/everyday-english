@@ -8,6 +8,7 @@ import { Select } from '@/components/ui/select'
 import { catalogDetail, catalogIndex, searchCatalog } from './catalog-data'
 import { topics } from '@/lib/topics'
 import { ListenButton } from '@/features/audio/speech'
+import { DictionaryButton } from '@/features/dictionary/dictionary'
 import { BookmarkButton } from '@/features/notebook/bookmark'
 
 const pageSize = 12
@@ -36,6 +37,8 @@ function CatalogDetail({ entry, query, domain }) {
         <h3 lang="en" className="mt-2 text-3xl leading-tight font-black wrap-break-word sm:text-4xl">{entry.label}</h3>
         {card?.ipa && <p className="mt-1 text-sm text-muted-foreground">{card.ipa}</p>}
         <p className="mt-2 font-semibold">{entry.meaning}</p>
+        <DictionaryButton term={entry.label} meaning={entry.meaning} context={card?.usage_context}
+          domain={domain || entry.domains[0]} kind={entry.kind} />
       </div>
       <div className="p-4 text-sm sm:p-5">
         {state === 'loading' && <p role="status">Đang tải ví dụ…</p>}
@@ -113,6 +116,8 @@ export function CatalogSearch() {
   const start = Math.min(page, Math.max(0, pageCount - 1)) * pageSize
   const visible = results.slice(start, start + pageSize)
   const hasFilters = Boolean(query || domain || kind || level)
+  const firstMatch = query === debouncedQuery ? results[0] : undefined
+  const exact = firstMatch?.label.toLowerCase() === query.trim().toLowerCase() ? firstMatch : undefined
 
   function resetResults() {
     setPage(0)
@@ -166,19 +171,23 @@ export function CatalogSearch() {
       <section aria-labelledby="catalog-title" className="rounded-sm border-2 border-border bg-secondary px-4 py-6 shadow-hard sm:px-8 sm:py-8">
         <h1 id="catalog-title" className="text-4xl leading-tight font-black tracking-tight sm:text-6xl">Tra cứu tiếng Anh</h1>
         <p className="mt-2 max-w-prose text-sm leading-relaxed sm:text-base">Tìm từ hoặc cụm từ bằng tiếng Anh hay nghĩa tiếng Việt.</p>
-        <div role="search" aria-label="Tìm trong từ điển" className="mt-5 flex min-h-14 max-w-3xl items-center rounded-sm border-2 border-border bg-card shadow-hard-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
-          <label htmlFor="catalog-query" className="grid min-h-13 w-13 shrink-0 cursor-text place-items-center border-r-2 border-border bg-primary">
-            <Search className="size-5" aria-hidden="true" />
-            <span className="sr-only">Từ tiếng Anh hoặc nghĩa tiếng Việt</span>
-          </label>
-          <input id="catalog-query" type="search" {...register('query', { onChange: () => { setWaiting(true); resetResults() } })}
-            placeholder="Ví dụ: available, đặt vé" autoComplete="off" spellCheck={false}
-            className="min-w-0 flex-1 scroll-mt-4 px-3 py-3.5 text-base outline-none placeholder:text-muted-foreground focus-visible:outline-none sm:px-4 [&::-webkit-search-cancel-button]:appearance-none" />
-          {query && (
-            <button type="button" aria-label="Xóa từ khóa" className="mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-sm hover:bg-accent" onClick={clearQuery}>
-              <X className="size-4" aria-hidden="true" />
-            </button>
-          )}
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div role="search" aria-label="Tìm trong từ điển" className="field-frame flex min-h-14 min-w-0 max-w-3xl grow items-center">
+            <label htmlFor="catalog-query" className="grid min-h-13 w-13 shrink-0 cursor-text place-items-center border-r-2 border-border bg-primary">
+              <Search className="size-5" aria-hidden="true" />
+              <span className="sr-only">Từ tiếng Anh hoặc nghĩa tiếng Việt</span>
+            </label>
+            <input id="catalog-query" type="search" {...register('query', { onChange: () => { setWaiting(true); resetResults() } })}
+              placeholder="Ví dụ: available, đặt vé" autoComplete="off" spellCheck={false}
+              className="min-w-0 flex-1 scroll-mt-4 px-3 py-3.5 text-base sm:px-4 [&::-webkit-search-cancel-button]:hidden" />
+            {query && (
+              <button type="button" aria-label="Xóa từ khóa" className="mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-sm hover:bg-accent" onClick={clearQuery}>
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <DictionaryButton standalone term={query} alternative={approximate ? firstMatch?.label : undefined}
+            meaning={exact?.meaning} domain={exact && (domain || exact.domains[0])} kind={exact?.kind} />
         </div>
       </section>
 

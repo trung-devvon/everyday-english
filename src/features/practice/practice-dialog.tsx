@@ -11,9 +11,11 @@ type Props = {
   sceneIndex: number
   onScene: (id: string) => void
   close: () => void
+  fromPlan?: boolean
+  onComplete?: () => void
 }
 
-export default function PracticeDialog({ activity, day, sceneIndex, onScene, close }: Props) {
+export default function PracticeDialog({ activity, day, sceneIndex, onScene, close, fromPlan, onComplete }: Props) {
   const scene = day.situations[sceneIndex]
   const next = day.situations[sceneIndex + 1]
   const title = { challenge: scene.title_vi, listen: 'Nghe liên tục', dictation: 'Nghe & viết' }[activity]
@@ -35,8 +37,8 @@ export default function PracticeDialog({ activity, day, sceneIndex, onScene, clo
           </div>
           <div data-practice-scroll className="min-h-0 overflow-y-auto overscroll-contain">
             {activity === 'listen' ? <ListeningPlayer day={day} /> :
-              <PracticeRound key={key} questions={questions} storageKey={key}
-                onNextScene={activity === 'challenge' && next ? () => onScene(next.id) : undefined} />}
+              <PracticeRound key={key} questions={questions} storageKey={key} fromPlan={fromPlan} onComplete={onComplete}
+                onNextScene={!fromPlan && activity === 'challenge' && next ? () => onScene(next.id) : undefined} />}
           </div>
         </Dialog.Content>
       </Dialog.Portal>

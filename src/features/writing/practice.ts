@@ -74,6 +74,30 @@ export function feedback(draft: string, answer: string) {
   return { typed, prefix, matched, solved, wrong, word, letter, needsSpace }
 }
 
+type Feedback = ReturnType<typeof feedback>
+
+// Native selection offsets include punctuation, repeated spaces and combining marks.
+export function draftOffset(value: string, cell: number) {
+  let offset = value.length
+  while (offset > 0 && visibleText(value.slice(0, offset)).length > cell) offset--
+  return offset
+}
+
+export function tabEdit(draft: string, result: Feedback, start: number | null, end: number | null) {
+  // A selection or a caret inside the draft always leaves the field on Tab.
+  if (result.solved || start !== end || end !== draft.length) return
+  if (result.wrong) return { selectFrom: draftOffset(draft, result.matched) }
+  if (result.needsSpace && draft.length < 300) return { value: draft + ' ' }
+}
+
+export function typingCue(before: Feedback, after: Feedback, inputType = 'insertText') {
+  if (!/^insert(Text|CompositionText|FromComposition|ReplacementText)$/.test(inputType)) return
+  if (before.solved || before.typed === after.typed || after.typed.length < before.typed.length) return
+  if (after.solved) return 'success'
+  if (after.wrong) return before.wrong ? undefined : 'wrong'
+  if (after.matched > before.matched && !after.typed.endsWith(' ')) return 'key'
+}
+
 const attempt = z.object({
   draft: z.string().check(z.maxLength(300)),
   hint: z.literal([0, 1, 2]),

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "time-for-work",
+    "domain": "daily",
+    "title": "Tới giờ đi làm",
+    "turns": [
+      { "speaker": "Mio", "en": "Are you going to work today?", "vi": "Hôm nay anh có đi làm không?" },
+      { "speaker": "Trung", "en": "Yeah, I overslept.", "vi": "Có, anh ngủ quên mất." },
+      { "speaker": "Mio", "en": "It's already nine. Text your boss and ask if you can come in late.", "vi": "Chín giờ rồi. Anh nhắn cho sếp xin đi trễ đi." },
+      { "speaker": "Trung", "en": "I know. I'll text them now.", "vi": "Anh biết rồi. Để anh nhắn ngay." },
+      { "speaker": "Mio", "en": "Don't skip breakfast, okay?", "vi": "Anh nhớ ăn sáng, đừng nhịn nhé." },
+      { "speaker": "Trung", "en": "I won't. I'll get ready now. I'll text you when I get to work.", "vi": "Anh nhớ rồi. Anh đi chuẩn bị đây. Tới công ty anh nhắn cho em nhé." }
+    ]
+  },
+  {
+    "id": "dinner",
+    "domain": "daily",
+    "title": "Tối nay ăn gì?",
+    "turns": [
+      { "speaker": "Trung", "en": "What do you want for dinner?", "vi": "Tối nay em muốn ăn gì?" },
+      { "speaker": "Mio", "en": "How about fried rice?", "vi": "Cơm chiên thì sao anh?" },
+      { "speaker": "Trung", "en": "Sounds good. Do we have any eggs?", "vi": "Nghe được đấy. Nhà mình còn trứng không?" },
+      { "speaker": "Mio", "en": "Just one. Can you pick up some more?", "vi": "Còn một quả thôi. Anh mua thêm giúp em nhé?" }
+    ]
+  },
+  {
+    "id": "meeting-room",
+    "domain": "company",
+    "title": "Đổi phòng họp",
+    "turns": [
+      { "speaker": "Mio", "en": "Are we still meeting in Room A?", "vi": "Mình vẫn họp ở phòng A à anh?" },
+      { "speaker": "Trung", "en": "No, we moved to Room B.", "vi": "Không, mình chuyển sang phòng B rồi." },
+      { "speaker": "Mio", "en": "Does everyone know?", "vi": "Mọi người biết hết chưa anh?" },
+      { "speaker": "Trung", "en": "Yes, I just told the team.", "vi": "Rồi, anh vừa báo cho cả nhóm." }
+    ]
+  },
+  {
+    "id": "check-report",
+    "domain": "company",
+    "title": "Nhờ xem báo cáo",
+    "turns": [
+      { "speaker": "Trung", "en": "Do you have a minute?", "vi": "Em rảnh một chút không?" },
+      { "speaker": "Mio", "en": "Sure. What's up?", "vi": "Có ạ. Chuyện gì thế anh?" },
+      { "speaker": "Trung", "en": "Can you check these numbers for me?", "vi": "Em kiểm tra giúp anh mấy con số này nhé?" },
+      { "speaker": "Mio", "en": "Of course. Send me the report.", "vi": "Được chứ. Anh gửi báo cáo cho em đi." }
+    ]
+  },
+  {
+    "id": "train-platform",
+    "domain": "travel",
+    "title": "Tìm sân ga",
+    "turns": [
+      { "speaker": "Mio", "en": "Which platform do we need?", "vi": "Mình ra sân ga số mấy anh?" },
+      { "speaker": "Trung", "en": "Platform three. It's over there.", "vi": "Sân ga số ba. Ở đằng kia kìa." },
+      { "speaker": "Mio", "en": "Do we have time for coffee?", "vi": "Mình có kịp uống cà phê không?" },
+      { "speaker": "Trung", "en": "Sure, we've got twenty minutes.", "vi": "Kịp chứ, mình còn hai mươi phút." }
+    ]
+  },
+  {
+    "id": "take-photo",
+    "domain": "travel",
+    "title": "Chụp ảnh bên biển",
+    "turns": [
+      { "speaker": "Trung", "en": "Want a photo by the water?", "vi": "Em muốn chụp ảnh sát mép nước không?" },
+      { "speaker": "Mio", "en": "Yes! Can you get the sunset in the shot?", "vi": "Có, anh lấy cả cảnh hoàng hôn vào ảnh nhé?" },
+      { "speaker": "Trung", "en": "Sure. Take a step to your left.", "vi": "Được. Em bước sang trái một bước đi." },
+      { "speaker": "Mio", "en": "Like this?", "vi": "Như thế này à anh?" },
+      { "speaker": "Trung", "en": "Perfect. Smile!", "vi": "Chuẩn rồi. Cười nào!" },
+      { "speaker": "Mio", "en": "Let me see!", "vi": "Cho em xem với!" }
+    ]
+  }
+]

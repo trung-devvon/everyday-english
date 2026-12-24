@@ -15,8 +15,11 @@ import { topics } from '@/lib/topics'
 import study from 'virtual:first-day'
 import { parseStudyDay } from './study-day'
 import { ListenButton } from '@/features/audio/speech'
+import { DictionaryButton } from '@/features/dictionary/dictionary'
 import { BookmarkButton } from '@/features/notebook/bookmark'
 import { writeChanged } from '@/lib/local-progress'
+import { DailyPlan } from '@/features/today/daily-plan'
+import { useDailyPlan } from '@/features/today/use-daily-plan'
 
 const PracticeDialog = lazy(() => import('@/features/practice/practice-dialog'))
 const practiceButton = 'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-sm border-2 border-border bg-card px-2.5 text-sm font-bold shadow-hard-sm hover:bg-accent'
@@ -28,7 +31,7 @@ const studyModes = [
   { id: 'review', label: 'Ôn thẻ', icon: Layers },
 ]
 
-function Entry({ card, domain }) {
+function Entry({ card, domain, context }) {
   const example = card.examples.find(item => item.domain === domain) ?? card.examples[0]
   return (
     <div className="min-w-0 rounded-sm border border-border bg-card p-4">
@@ -41,10 +44,17 @@ function Entry({ card, domain }) {
         </span>
       </dt>
       <dd className="mt-1 text-sm font-semibold">{card.meaning_vi}</dd>
+      <dd><DictionaryButton term={card.word ?? card.phrase} meaning={card.meaning_vi} context={context}
+        domain={domain} kind={card.word ? 'word' : 'phrase'} /></dd>
       {example && (
-        <dd className="mt-3 border-t border-border/20 pt-2 text-sm leading-relaxed">
-          <p lang="en">{example.en}</p>
-          <p className="text-muted-foreground">{example.vi}</p>
+        <dd className="border-t border-border/20 pt-2 text-sm leading-relaxed">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <p lang="en">{example.en}</p>
+              <p className="text-muted-foreground">{example.vi}</p>
+            </div>
+            <ListenButton compact text={example.en} />
+          </div>
         </dd>
       )}
     </div>
@@ -74,6 +84,7 @@ function StudySituation({ lesson, mode, launch }) {
                 <div className="min-w-0">
                   <p lang="en" className="font-bold">{turn.en}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{turn.vi}</p>
+                  <DictionaryButton sentence={turn} context={lesson.title_vi} domain={lesson.domain} />
                 </div>
                 <span className="ml-auto"><ListenButton compact text={turn.en} /></span>
               </li>
@@ -82,7 +93,7 @@ function StudySituation({ lesson, mode, launch }) {
         ) : (
           <dl className={mode === 'words' ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
             {(mode === 'words' ? lesson.entries : [lesson.phrase]).map(card => (
-              <Entry key={card.id} card={card} domain={lesson.domain} />
+              <Entry key={card.id} card={card} domain={lesson.domain} context={lesson.title_vi} />
             ))}
           </dl>
         )}
@@ -96,7 +107,7 @@ function StudySituation({ lesson, mode, launch }) {
   )
 }
 
-function DayContent({ data, stage, next, done, finish, goNext, due, openReview, picker }) {
+function DayContent({ data, stage, next, done, finish, goNext, due, openReview, picker, today }) {
   const bookmarkKey = 'everyday-english:reading:' + stage.id
   const bookmark = useMemo(() => {
     const saved = readJSON(bookmarkKey)
@@ -111,6 +122,9 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
   const sceneIndex = data.situations.indexOf(first)
   const [activity, setActivity] = useState(null)
   const launcher = useRef(null)
+  const [planned, setPlanned] = useState(null)
+  const retry = planned?.retry
+  const practiceDay = useStudyDay(retry?.stage ?? stage, undefined, !!retry)
 
   function launch(kind, event) {
     launcher.current = event.currentTarget
@@ -119,6 +133,8 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
 
   function closePractice() {
     setActivity(null)
+    setPlanned(null)
+    today.refreshPractice()
     requestAnimationFrame(() => {
       const target = launcher.current?.isConnected ? launcher.current : modesRef.current?.querySelector('[aria-selected="true"]')
       target?.focus()
@@ -149,29 +165,13 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
     <>
       <a href="#study-modes" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-md focus:bg-card focus:p-2">Đến các mục học</a>
       <main className="mx-auto max-w-6xl px-4 pt-5 pb-12 sm:px-8 sm:pt-6">
-        <section className="grid gap-4 rounded-sm border-2 border-border bg-primary px-4 py-4 shadow-hard sm:px-6 sm:py-5 md:grid-cols-[1.2fr_1fr] md:items-center" aria-labelledby="page-title">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              {picker}
-              <span className="text-xs font-bold">{topics[first.domain].label} · {first.level}</span>
-            </div>
-            <h1 id="page-title" className="mt-3 text-2xl leading-tight font-black tracking-tight text-balance sm:text-3xl">{first.title_vi}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-sm border-2 border-border bg-foreground px-3 text-sm font-bold text-card hover:bg-foreground/85"
-                onClick={() => { setExpanded(first.id); openMode(mode) }}>
-                {done ? 'Xem lại' : bookmark ? 'Học tiếp' : 'Vào bài'} <ArrowRight className="size-4" aria-hidden="true" />
-              </button>
-              <button className={practiceButton} onClick={event => launch('challenge', event)}><Zap className="size-4" aria-hidden="true" />Thử sức</button>
-              {due ? <button className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm font-bold underline underline-offset-4" onClick={() => openReview(due)}>
-                <Layers className="size-4" aria-hidden="true" />Ôn thẻ đến hạn
-              </button> : <span className="text-sm font-semibold">Tình huống {sceneIndex + 1}/{data.situations.length}</span>}
-            </div>
-          </div>
-          <div className="hidden border-l-2 border-border pl-6 md:block">
-            <p lang="en" className="text-xl leading-snug font-black">{first.turns[0].en}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{first.turns[0].vi}</p>
-          </div>
-        </section>
+        <DailyPlan today={today} stage={stage} due={due} picker={picker} scene={first} position={sceneIndex + 1} count={data.situations.length}
+          openLesson={() => { setExpanded(first.id); openMode(mode === 'review' ? 'words' : mode) }}
+          openCards={() => due ? openReview(due) : openMode('review')}
+          practice={event => {
+            setPlanned({ retry: today.retry })
+            launch(today.retry?.kind ?? 'challenge', event)
+          }} />
 
         <Tabs.Root id="study-modes" value={mode} onValueChange={setMode} ref={modesRef} className="mt-5 scroll-mt-4">
 
@@ -203,22 +203,32 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
             </Tabs.Content>
           ))}
           <Tabs.Content value="review" className="focus-visible:ring-2 focus-visible:ring-ring">
-            <Flashcards week={data.week} day={data.day} situations={data.situations} />
+            <Flashcards week={data.week} day={data.day} situations={data.situations}
+              onReviewed={id => today.track({ kind: 'card', id })} />
           </Tabs.Content>
         </Tabs.Root>
-        {activity && (
+        {activity && (retry && !practiceDay.data ? (
+          <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center justify-center gap-3 border-t-2 border-border bg-card p-4">
+            <span role="status">{practiceDay.isError ? 'Chưa mở được bài cần ôn. Hãy kiểm tra kết nối.' : 'Đang mở bài cần ôn…'}</span>
+            {practiceDay.isError && <button type="button" className={practiceButton} onClick={() => void practiceDay.refetch()}>Thử lại</button>}
+            <button type="button" className={practiceButton} onClick={closePractice}>Đóng</button>
+          </div>
+        ) : (
           <Suspense fallback={<p role="status" className="fixed inset-x-0 bottom-0 z-40 bg-secondary p-4 text-center font-bold">Đang mở bài luyện…</p>}>
-            <PracticeDialog activity={activity} day={data} sceneIndex={sceneIndex} onScene={setExpanded} close={closePractice} />
+            <PracticeDialog activity={activity} day={retry ? practiceDay.data : data} sceneIndex={retry?.index ?? sceneIndex}
+              fromPlan={!!planned} onComplete={() => today.track({ kind: 'practice' })}
+              onScene={setExpanded} close={closePractice} />
           </Suspense>
-        )}
+        ))}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-border pt-5">
           <p className="max-w-lg text-sm">{next ? <><strong>Chặng kế tiếp</strong> · {next.title}</> : 'Đây là chặng cuối trong lộ trình của bạn.'}</p>
-          {(!done || next) && (
+          {(!done || next || !today.plan.lesson) && (
             <Button variant="secondary" className="h-11 cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm" onClick={() => {
+              today.track({ kind: 'lesson', number: stage.number })
               if (!done) finish()
-              if (next) goNext()
+              if (next && (done || navigator.onLine)) goNext()
             }}>
-              <Check aria-hidden="true" />{done ? 'Học tiếp' : 'Hoàn thành chặng'}{next && <ArrowRight aria-hidden="true" />}
+              <Check aria-hidden="true" />{!done ? 'Hoàn thành chặng' : next ? 'Học tiếp' : 'Hoàn thành ôn lại'}{next && <ArrowRight aria-hidden="true" />}
             </Button>
           )}
           {done && !next && <strong>Đã hoàn thành lộ trình!</strong>}
@@ -256,68 +266,10 @@ function loadPath(stages, key, topic) {
   return resolvePath(stages, saved, resume, stage => savedCount(readJSON(writingKey(stage, topic))))
 }
 
-function useDueReview(enabled) {
-  const decks = useFlashcardProgress(state => state.decks)
-  const { data } = useQuery({ queryKey: ['review-history'], queryFn: dueDecks, enabled })
-  return useMemo(() => {
-    if (!enabled) return null
-    const now = Date.now()
-    let oldest = null
-    for (const stage of generalStages) {
-      const key = `everyday-english:flashcards:${stage.week}:${stage.day}`
-      const history = decks[key] ?? data?.[key]
-      for (const [id, entry] of Object.entries(history?.reviews ?? {})) {
-        if (entry.dueAt <= now && (!oldest || entry.dueAt < oldest.dueAt)) {
-          oldest = { stage, id, dueAt: entry.dueAt }
-        }
-      }
-    }
-    return oldest
-  }, [enabled, decks, data])
-}
-
-export default function LessonPage() {
-  return (
-    <>
-      <SiteHeader current="home" />
-      <StudyTrack />
-    </>
-  )
-}
-
-export function StudyTrack({ topic, changeTopic, stages = generalStages, content: Content = DayContent, topicMenu }) {
-  const writing = Boolean(topic)
-  const subject = writing && topic !== 'mixed'
-  const pathKey = pathStorageKey(topic)
-  const [path, setPath] = useState(() => loadPath(stages, pathKey, topic))
-  const [selected, setSelected] = useState(() => stages.find(stage => stage.id === path.active))
-  const [review, setReview] = useState(null)
-  const [saveError, setSaveError] = useState(false)
-  const due = useDueReview(!writing)
-  const done = path.finished.includes(selected.id)
-  const next = path.finished.length === stages.length ? undefined : selected.id !== path.active
-    ? stages.find(stage => stage.id === path.active)
-    : nextStage(stages, selected, path.finished)
-  const finish = useCallback(() => {
-    setPath(current => complete(stages, current, selected))
-  }, [selected, stages])
-
-  useEffect(() => {
-    sessionPaths.set(pathKey, path)
-    try {
-      writeChanged(pathKey, JSON.stringify(path))
-      setSaveError(false)
-    } catch { setSaveError(true) }
-  }, [pathKey, path])
-
-  function choose(stage) {
-    setReview(null)
-    setSelected(stage)
-    if (!path.finished.includes(stage.id)) setPath(current => ({ ...current, active: stage.id }))
-    window.scrollTo(0, 0)
-  }
-
-  const result = useQuery({
+function useStudyDay(selected, topic, enabled = true) {
+  const subject = !!topic && topic !== 'mixed'
+  return useQuery({
+    enabled,
     queryKey: ['study-day', subject ? topic : 'mixed', selected.week, selected.day],
     initialData: () => {
       if (subject || selected.week !== study.firstDay.week || selected.day !== study.firstDay.day) return
@@ -338,6 +290,75 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
       return day
     },
   })
+}
+
+function useDueReview(enabled, now) {
+  const decks = useFlashcardProgress(state => state.decks)
+  const { data } = useQuery({ queryKey: ['review-history'], queryFn: dueDecks, enabled })
+  return useMemo(() => {
+    if (!enabled) return null
+    let count = 0
+    let oldest = null
+    for (const stage of generalStages) {
+      const key = `everyday-english:flashcards:${stage.week}:${stage.day}`
+      const history = decks[key] ?? data?.[key]
+      for (const [id, entry] of Object.entries(history?.reviews ?? {})) {
+        if (entry.dueAt > now) continue
+        count++
+        if (!oldest || entry.dueAt < oldest.dueAt) {
+          oldest = { stage, id, dueAt: entry.dueAt }
+        }
+      }
+    }
+    return oldest && { ...oldest, count }
+  }, [enabled, decks, data, now])
+}
+
+export default function LessonPage() {
+  return (
+    <>
+      <SiteHeader current="home" />
+      <StudyTrack />
+    </>
+  )
+}
+
+export function StudyTrack({ topic, changeTopic, stages = generalStages, content: Content = DayContent, topicMenu }) {
+  const writing = Boolean(topic)
+  const subject = writing && topic !== 'mixed'
+  const pathKey = pathStorageKey(topic)
+  const [path, setPath] = useState(() => loadPath(stages, pathKey, topic))
+  const [selected, setSelected] = useState(() => stages.find(stage => stage.id === path.active))
+  const [review, setReview] = useState(null)
+  const previous = useRef(stages.find(stage => stage.id === path.finished.at(-1)) ?? stages[0])
+  const [saveError, setSaveError] = useState(false)
+  const today = useDailyPlan(generalStages, !writing)
+  const due = useDueReview(!writing, today.now.getTime())
+  const done = path.finished.includes(selected.id)
+  const next = path.finished.length === stages.length ? undefined : selected.id !== path.active
+    ? stages.find(stage => stage.id === path.active)
+    : nextStage(stages, selected, path.finished)
+  const finish = useCallback(() => {
+    setPath(current => complete(stages, current, selected))
+  }, [selected, stages])
+
+  useEffect(() => {
+    sessionPaths.set(pathKey, path)
+    try {
+      writeChanged(pathKey, JSON.stringify(path))
+      setSaveError(false)
+    } catch { setSaveError(true) }
+  }, [pathKey, path])
+
+  function choose(stage) {
+    if (result.data?.situations.length && !review) previous.current = selected
+    setReview(null)
+    setSelected(stage)
+    if (!path.finished.includes(stage.id)) setPath(current => ({ ...current, active: stage.id }))
+    window.scrollTo(0, 0)
+  }
+
+  const result = useStudyDay(selected, topic)
   const data = result.data
   const picker = <PathPicker stages={stages} path={path} stage={selected} choose={choose}
     title={writing ? 'Luyện viết · ' + (subject ? topics[topic].label : 'Tổng hợp') : 'Lộ trình bài học'} />
@@ -349,6 +370,7 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
           <h1 className="text-3xl font-black">Thẻ đến hạn</h1>
           <Flashcards week={data.week} day={data.day} situations={data.situations}
+            onReviewed={id => today.track({ kind: 'card', id })}
             initialKind={data.situations.some(scene => scene.phrase.id === review.id) ? 'phrase' : 'word'} scheduledOnly />
           <Button variant="secondary" className="mt-4 cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm"
             onClick={() => choose(stages.find(stage => stage.id === path.active))}>
@@ -358,7 +380,7 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
       ) : data?.situations.length ? (
         <Content key={selected.id} data={data} stage={selected} picker={picker} topic={topic} changeTopic={changeTopic}
           done={done} next={next} finish={finish} goNext={() => choose(next)}
-          due={due} openReview={item => {
+          today={today} due={due} openReview={item => {
             setSelected(item.stage)
             setReview(item)
             window.scrollTo(0, 0)
@@ -371,10 +393,13 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
           </div>
           {result.isError || data ? (
             <div role="alert" className="rounded-sm border-2 border-border bg-card p-5">
-              <p>{result.isError ? 'Chưa tải được bài học.' : 'Chặng này chưa có bài học.'}</p>
+              <p>{result.isError ? navigator.onLine ? 'Chưa tải được bài học.' : 'Chặng này chưa được lưu để học ngoại tuyến.' : 'Chặng này chưa có bài học.'}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Button variant="outline" className="cursor-pointer border-2 border-border" onClick={() => void result.refetch()}>Thử tải lại</Button>
-                {next && <Button className="cursor-pointer border-2 border-border" onClick={() => choose(next)}>Mở chặng tiếp theo</Button>}
+                {review ? <Button className="cursor-pointer border-2 border-border" onClick={() => choose(stages.find(stage => stage.id === path.active))}>Quay lại bài đang học</Button>
+                  : !navigator.onLine && previous.current !== selected
+                    ? <Button className="cursor-pointer border-2 border-border" onClick={() => choose(previous.current)}>Quay lại chặng {previous.current.number}</Button>
+                    : next && <Button className="cursor-pointer border-2 border-border" onClick={() => choose(next)}>Mở chặng tiếp theo</Button>}
               </div>
             </div>
           ) : <p role="status">Đang tải bài học…</p>}

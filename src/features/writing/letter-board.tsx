@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
-import { feedback, visibleText } from './practice'
+import { useWritingField } from './use-writing-field'
+import { draftOffset, feedback, visibleText } from './practice'
 import type { Attempt } from './practice'
 import './letter-board.css'
 
@@ -9,17 +10,20 @@ type BoardProps = {
   answer: string
   record: Attempt
   result: ReturnType<typeof feedback>
-  onType: (draft: string) => void
+  onType: (draft: string, result: ReturnType<typeof feedback>) => void
+  onSend?: () => void
 }
 
 // One native input handles selection, paste, mobile keyboards and composition.
 // The tiles project its value onto the word boundaries of the lesson answer.
-export function LetterBoard({ input, answer, record, result, onType }: BoardProps) {
+export function LetterBoard({ input, answer, record, result, onType, onSend }: BoardProps) {
   const { draft, hint, solved } = record
+  const chat = !!onSend
   const [selection, setSelection] = useState([result.typed.length, result.typed.length])
-  const [composing, setComposing] = useState<string | null>(null)
-  const inComposition = useRef(false)
-  const { typed, matched, wrong } = composing === null ? result : feedback(composing, answer)
+  const fieldProps = useWritingField({ input, answer, draft, result, onType, onSend, readCursor,
+    moveCursor: position => setSelection([position, position]) })
+  const savedSelection = useRef<{ value: string; from: number; to: number } | null>(null)
+  const { typed, matched, wrong } = fieldProps.value === draft ? result : feedback(fieldProps.value, answer)
   const words = answer.trim().split(/\s+/)
   const length = visibleText(answer).length
   const [start, end] = selection
@@ -29,7 +33,7 @@ export function LetterBoard({ input, answer, record, result, onType }: BoardProp
     if (!field) return
     function followCursor() {
       if (document.activeElement !== field) return
-      const cursor = field?.parentElement?.querySelector('[data-cursor], [data-selected]')
+      const cursor = field?.parentElement?.querySelector('[data-cursor], [data-selected], [data-tail]')
       if (!cursor) return
       const top = window.visualViewport?.offsetTop ?? 0
       const height = window.visualViewport?.height ?? window.innerHeight
@@ -66,9 +70,10 @@ export function LetterBoard({ input, answer, record, result, onType }: BoardProp
     const suggested = !char && !space && (hint === 2 || (hint === 1 && initial))
     const state = char ? (index < matched ? 'correct' : 'wrong') : suggested ? 'hint' : 'empty'
     const cursor = !solved && start === end && start === index
+    const tail = !solved && start === end && start === index + 1 && start >= length && start === typed.length
     return (
       <span key={index} data-position={index} data-state={state}
-        data-cursor={cursor || undefined} data-selected={index >= start && index < end || undefined}
+        data-cursor={cursor || undefined} data-tail={tail || undefined} data-selected={index >= start && index < end || undefined}
         className={space ? 'letter-cell word-gap' : 'letter-cell'}>
         {char === ' ' ? (space && !cursor ? '' : '␣') : char || (suggested ? expected : space && cursor ? '␣' : '')}
       </span>
@@ -77,25 +82,23 @@ export function LetterBoard({ input, answer, record, result, onType }: BoardProp
 
   let position = 0
   return (
-    <div className="letter-board" data-solved={solved || undefined}>
-      {!solved && (
-        <input ref={input} type="text" id="writing-input" lang="en" spellCheck={false}
+    <div className="letter-board" data-chat={chat || undefined} data-solved={solved || undefined}>
+      {(!solved || chat) && (
+        <input ref={input} type="text" id={chat ? 'chat-input' : 'writing-input'} lang="en" spellCheck={false}
           className="absolute inset-0 z-10 size-full cursor-text text-base opacity-0"
-          autoComplete="off" autoCorrect="off" autoCapitalize="none" enterKeyHint="done"
-          maxLength={300} value={composing ?? draft} aria-invalid={wrong} aria-describedby="writing-help"
+          autoComplete="off" autoCorrect="off" autoCapitalize="none" enterKeyHint={chat ? 'send' : 'done'}
+          maxLength={300} {...fieldProps} aria-invalid={wrong} aria-describedby={chat ? 'reply-help' : 'writing-help'}
           onSelect={event => readCursor(event.currentTarget)}
-          onFocus={event => readCursor(event.currentTarget)}
-          onCompositionStart={() => { inComposition.current = true }}
-          onCompositionEnd={event => {
-            inComposition.current = false
-            setComposing(null)
-            onType(event.currentTarget.value)
-            readCursor(event.currentTarget)
+          onBlur={({ currentTarget: field }) => {
+            savedSelection.current = { value: field.value, from: field.selectionStart ?? 0, to: field.selectionEnd ?? 0 }
           }}
-          onChange={event => {
-            const field = event.currentTarget
-            if (inComposition.current) setComposing(field.value)
-            else onType(field.value)
+          onFocus={({ currentTarget: field }) => {
+            // Tab can select the entire native input before focus fires.
+            const saved = savedSelection.current
+            if (field.value && field.selectionStart === 0 && field.selectionEnd === field.value.length) {
+              if (saved?.value === field.value) field.setSelectionRange(saved.from, saved.to)
+              else field.setSelectionRange(field.value.length, field.value.length)
+            }
             readCursor(field)
           }}
           onClick={event => {
@@ -107,20 +110,12 @@ export function LetterBoard({ input, answer, record, result, onType }: BoardProp
               if (event.clientY >= rect.top && event.clientY <= rect.bottom &&
                   event.clientX >= rect.left && event.clientX <= rect.right) {
                 const at = Number(cell.dataset.position) + Number(event.clientX > rect.left + rect.width / 2)
-                while (offset > 0 && visibleText(draft.slice(0, offset)).length > at) offset--
+                offset = draftOffset(draft, at)
                 break
               }
             }
             field.setSelectionRange(offset, offset)
             readCursor(field)
-          }}
-          onKeyDown={event => {
-            if (event.nativeEvent.isComposing) return
-            if (event.key === 'Escape' && wrong) {
-              event.preventDefault()
-              onType(result.prefix)
-              setSelection([matched, matched])
-            }
           }}
         />
       )}

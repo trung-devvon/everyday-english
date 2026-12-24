@@ -1,4 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, normalizePath } from 'vite'
@@ -18,60 +20,65 @@ function describeDay(day) {
   }
 }
 
-function firstDayData() {
+function studyData() {
+  // The two virtual modules and the day files share one curriculum per build.
+  const paths = sources.map(url => normalizePath(fileURLToPath(url)))
+  let weeks, packs, days
+  function reset() {
+    weeks = packs = days = undefined
+  }
+
+  const getWeeks = () => weeks ??= buildStudyDays()
+  const getPacks = () => packs ??= writingPacks(getWeeks())
+  function getDays() {
+    if (days) return days
+    const entries = new Map()
+    for (const week of getWeeks()) {
+      for (const day of week.days) entries.set(`week-${week.week}-day-${day.day}.json`, day)
+    }
+    for (const [domain, group] of Object.entries(getPacks())) {
+      group.forEach((day, i) => entries.set(`writing-${domain}-${i + 1}.json`, day))
+    }
+    days = entries
+    return days
+  }
+
   return {
-    name: 'first-day-data',
+    name: 'study-data',
+    buildStart: reset,
     resolveId(id) {
       if (id === lessonModule || id === writingModule) return '\0' + id
     },
     load(id) {
       if (id !== '\0' + lessonModule && id !== '\0' + writingModule) return
-      for (const source of sources) this.addWatchFile(fileURLToPath(source))
-      const weeks = buildStudyDays()
+      for (const path of paths) this.addWatchFile(path)
       if (id === '\0' + writingModule) {
-        const subjects = Object.fromEntries(Object.entries(writingPacks(weeks)).map(([domain, days]) =>
+        const subjects = Object.fromEntries(Object.entries(getPacks()).map(([domain, days]) =>
           [domain, days.map(day => ({ week: day.week, days: [describeDay(day)] }))]))
         return `export default ${JSON.stringify(subjects)}`
       }
-      const schedule = weeks.map(week => ({
+      const schedule = getWeeks().map(week => ({
         week: week.week,
-        days: week.days.map(describeDay),
+        days: week.days.map(day => ({ ...describeDay(day), scenes: day.situations.map(scene => scene.id) })),
       }))
-      return `export default ${JSON.stringify({ firstDay: weeks[0].days[0], schedule })}`
+      return `export default ${JSON.stringify({ firstDay: getWeeks()[0].days[0], schedule })}`
     },
-  }
-}
-
-function studyDayAssets() {
-  const files = () => {
-    const weeks = buildStudyDays()
-    const files = weeks.flatMap(week => week.days.map(day => ({
-      name: `week-${week.week}-day-${day.day}.json`,
-      body: JSON.stringify(day),
-    })))
-    for (const [domain, days] of Object.entries(writingPacks(weeks))) {
-      days.forEach((day, i) => files.push({ name: `writing-${domain}-${i + 1}.json`, body: JSON.stringify(day) }))
-    }
-    return files
-  }
-  return {
-    name: 'study-day-assets',
     generateBundle() {
-      for (const file of files()) this.emitFile({ type: 'asset', fileName: `study-days/${file.name}`, source: file.body })
+      for (const [name, day] of getDays()) {
+        this.emitFile({ type: 'asset', fileName: `study-days/${name}`, source: JSON.stringify(day) })
+      }
     },
     configureServer(server) {
-      let cached
-      const paths = sources.map(url => normalizePath(fileURLToPath(url)))
+      server.watcher.add(paths)
       server.watcher.on('change', path => {
-        if (paths.includes(normalizePath(path))) cached = undefined
+        if (paths.includes(normalizePath(path))) reset()
       })
       server.middlewares.use(`${server.config.base}study-days/`, (request, response, next) => {
         if (request.method !== 'GET') return next()
-        cached ??= new Map(files().map(file => [file.name, file.body]))
-        const body = cached.get(request.url.split('?')[0].replace(/^\//, ''))
-        if (!body) { response.statusCode = 404; response.end(); return }
+        const day = getDays().get(request.url.split('?')[0].replace(/^\//, ''))
+        if (!day) { response.statusCode = 404; response.end(); return }
         response.setHeader('Content-Type', 'application/json; charset=utf-8')
-        response.end(body)
+        response.end(JSON.stringify(day))
       })
     },
   }
@@ -108,7 +115,36 @@ function catalogAssets() {
   }
 }
 
+// Static hosts can serve these routes directly without an SPA rewrite.
+function staticRoutes() {
+  return {
+    name: 'static-routes',
+    apply: 'build',
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        for (const route of ['tra-cuu', 'luyen-viet', 'hoi-thoai']) {
+          this.emitFile({ type: 'asset', fileName: `${route}/index.html`, source: bundle['index.html'].source })
+        }
+        const icons = ['manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png']
+        const shell = ['index.html', ...icons, ...Object.keys(bundle).filter(name => name.startsWith('assets/'))]
+        const hash = createHash('sha256')
+        for (const file of Object.values(bundle)) {
+          hash.update(file.fileName).update(file.type === 'chunk' ? file.code : file.source)
+        }
+        for (const file of icons) hash.update(readFileSync(new URL('./public/' + file, import.meta.url)))
+        const worker = readFileSync(new URL('./src/app/service-worker.js', import.meta.url), 'utf8')
+        const version = hash.update(worker).digest('hex').slice(0, 16)
+        this.emitFile({ type: 'asset', fileName: 'sw.js',
+          source: `const version = '${version}', shell = ${JSON.stringify(shell)}\n${worker}` })
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), firstDayData(), studyDayAssets(), catalogAssets()],
+  plugins: [react(), tailwindcss(), studyData(), catalogAssets(), staticRoutes()],
+  server: { host: '0.0.0.0' },
+  preview: { host: '127.0.0.1' },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 })

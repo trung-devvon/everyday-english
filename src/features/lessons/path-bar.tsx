@@ -46,9 +46,9 @@ function StageList({ stages, path, stage, choose, title }: Props) {
         <div className="mt-2 h-1.5 overflow-hidden rounded-xs bg-muted">
           <div className="h-full bg-ring" style={{ width: (finished.size / stages.length) * 100 + '%' }} />
         </div>
-        <label className="mt-3 flex items-center gap-2 rounded-sm border border-border px-2 focus-within:ring-2 focus-within:ring-ring">
+        <label className="field-frame mt-3 flex cursor-text items-center gap-2 px-2">
           <Search aria-hidden="true" className="size-4" />
-          <input type="search" aria-label="Tìm chặng" placeholder="Tìm tên hoặc số chặng" className="h-9 min-w-0 flex-1 text-base outline-none sm:text-sm" value={query} onChange={event => setQuery(event.target.value)} />
+          <input type="search" aria-label="Tìm chặng" placeholder="Tìm tên hoặc số chặng" className="h-9 min-w-0 flex-1 text-base sm:text-sm" value={query} onChange={event => setQuery(event.target.value)} />
         </label>
       </div>
       {stage !== active && !finished.has(active.id) && (
@@ -81,8 +81,8 @@ export function PathPicker(props: Props) {
   return (
     <Popover.Root>
       <Popover.Trigger aria-label={title + ', chặng ' + stage.number + ' trên ' + stages.length}
-        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border-2 border-border bg-card px-2.5 text-sm font-bold tabular-nums shadow-hard-sm hover:bg-accent data-[state=open]:bg-secondary">
-        <Route className="size-4" aria-hidden="true" />
+        className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1 rounded-sm border-2 border-border bg-card px-2 text-sm font-bold tabular-nums shadow-hard-sm hover:bg-accent data-[state=open]:bg-secondary sm:gap-2 sm:px-2.5">
+        <Route className="hidden size-4 min-[420px]:block" aria-hidden="true" />
         Chặng {stage.number}<span className="hidden text-muted-foreground sm:inline">/ {stages.length}</span>
         <ChevronDown className="size-4" aria-hidden="true" />
       </Popover.Trigger>

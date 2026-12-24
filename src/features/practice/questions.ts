@@ -80,6 +80,7 @@ export function shuffle(values: string[]) {
 }
 
 const roundSchema = z.object({
+  retry: z.optional(z.boolean()),
   queue: z.array(z.string()),
   position: z.number().check(z.int(), z.minimum(0)),
   revisit: z.array(z.string()),
@@ -92,6 +93,18 @@ const roundSchema = z.object({
 
 export type Round = z.infer<typeof roundSchema>
 
+export function retryCount(value: unknown) {
+  const parsed = roundSchema.safeParse(value)
+  if (!parsed.success) return 0
+  const { queue, position, revisit, retry } = parsed.data
+  if (position === queue.length) return revisit.filter(id => queue.includes(id)).length
+  return retry && position < queue.length ? queue.length - position : 0
+}
+
+export function retryRound(questions: Question[], ids: string[]) {
+  return { ...startRound(questions, ids), retry: true }
+}
+
 function optionsFor(item: Question) {
   return item.kind === 'order' ? item.answer.trim().split(/\s+/) : item.choices ?? []
 }
@@ -102,6 +115,11 @@ export function startRound(questions: Question[], queue = questions.map(item => 
   const options = shuffle(words)
   if (item?.kind === 'order' && options.join(' ') === words.join(' ')) options.push(options.shift()!)
   return { queue, position, revisit, options, draft: '', hint: 0, picked: [] }
+}
+
+export function advanceRound(questions: Question[], round: Round): Round {
+  const next = startRound(questions, round.queue, round.position + 1, round.revisit)
+  return round.retry ? { ...next, retry: true } : next
 }
 
 export function restoreRound(questions: Question[], value: unknown): Round {

@@ -2,13 +2,18 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { Tabs } from 'radix-ui'
 import { BookMarked, Bookmark, ChartNoAxesColumn, Search, SlidersHorizontal, Volume2 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
+import { AppSettings } from '@/app/pwa'
+import { EffectSettings } from '@/features/audio/effect-settings'
+import { DictionaryButton } from '@/features/dictionary/dictionary'
 import { Button } from '@/components/ui/button'
-import { ListenButton, useLocalSpeech, VoicePicker } from '@/features/audio/speech'
+import { ListenButton, useSpeech, VoicePicker } from '@/features/audio/speech'
 import { catalogIndex } from '@/features/catalog/catalog-data'
 import { filterIndex } from '@/features/catalog/search-index'
 import { parseStudyDay } from '@/features/lessons/study-day'
 import study from 'virtual:first-day'
 import { BookmarkButton, useNotebook } from './bookmark'
+import { usePersonalCards } from './personal-store'
+import { PersonalList } from './personal-list'
 
 const Progress = lazy(() => import('./progress'))
 const tabs = [
@@ -43,13 +48,13 @@ function WordList({ ids, saved = false }) {
 
   return (
     <div className="space-y-3">
-      <label className="flex h-11 items-center gap-2 rounded-sm border-2 border-border px-3 shadow-hard-sm focus-within:ring-2 focus-within:ring-ring">
+      <label className="field-frame flex h-11 cursor-text items-center gap-2 px-3">
         <Search className="size-4 shrink-0" aria-hidden="true" />
-        <input type="search" aria-label="Tìm trong danh sách" placeholder="Tìm từ hoặc nghĩa tiếng Việt" className="min-w-0 grow outline-none"
+        <input type="search" aria-label="Tìm trong danh sách" placeholder="Tìm từ hoặc nghĩa tiếng Việt" className="h-full min-w-0 grow text-base sm:text-sm"
           value={query} onChange={e => { setQuery(e.target.value); setPage(0) }} />
       </label>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Loại từ">
-        {[['', 'Tất cả'], ['word', 'Từ'], ['phrase', 'Cụm từ']].map(([value, label]) => (
+        {[['', 'Tất cả'], ['word', 'Từ vựng'], ['phrase', 'Cụm từ']].map(([value, label]) => (
           <button type="button" key={value} aria-pressed={kind === value} onClick={() => { setKind(value); setPage(0) }}
             className="min-h-9 cursor-pointer rounded-sm border border-border px-2 text-sm font-bold hover:bg-accent aria-pressed:bg-primary">
             {label} <span className="font-normal tabular-nums">{value ? entries.filter(item => item.kind === value).length : entries.length}</span>
@@ -63,6 +68,7 @@ function WordList({ ids, saved = false }) {
             <div className="min-w-0 grow wrap-anywhere">
               <strong lang="en" className="text-lg leading-tight">{entry.label}</strong>
               <p className="mt-0.5 text-sm text-muted-foreground">{entry.meaning}</p>
+              <DictionaryButton term={entry.label} meaning={entry.meaning} domain={entry.domains[0]} kind={entry.kind} />
             </div>
             <ListenButton compact text={entry.label} />
             <BookmarkButton id={entry.id} label={entry.label} />
@@ -81,8 +87,26 @@ function WordList({ ids, saved = false }) {
   )
 }
 
+function Notebook({ ids }) {
+  const { data, error } = usePersonalCards()
+  const [source, setSource] = useState(null)
+  const personal = source ? source === 'personal' : !ids.size || Boolean(data?.length)
+  return <>
+    <h2 className="mb-3 text-xl font-black max-sm:sr-only">Sổ tay từ vựng</h2>
+    <div role="group" aria-label="Nguồn thẻ" className="mb-4 grid grid-cols-2 gap-1 rounded-sm border-2 border-border bg-muted p-1">
+      {[['personal', 'Cá nhân', data?.length], ['course', 'Bài học', ids.size]].map(([value, label, count]) =>
+        <button key={value} type="button" aria-pressed={personal === (value === 'personal')} onClick={() => setSource(value)}
+          className="min-h-10 cursor-pointer rounded-sm border-2 border-transparent text-sm font-bold hover:bg-accent aria-pressed:border-border aria-pressed:bg-secondary">
+          {label} {count !== undefined && <span className="font-normal">({count})</span>}
+        </button>)}
+    </div>
+    {!personal ? <WordList ids={ids} saved /> : error ? <p role="alert">Không đọc được thẻ cá nhân. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt.</p>
+      : data ? <PersonalList cards={data} /> : <p role="status">Đang mở sổ tay…</p>}
+  </>
+}
+
 function VoiceSettings() {
-  const { speak, supported, failed } = useLocalSpeech()
+  const { speak, supported, failed } = useSpeech()
   const sample = useMemo(() => {
     const day = study.firstDay
     try { return parseStudyDay(day, day.week, day.day).situations[0]?.turns[0]?.en }
@@ -97,7 +121,7 @@ function VoiceSettings() {
         <Button className={action} onClick={() => speak(sample)}><Volume2 />Nghe thử</Button>
         {failed && <p role="status" className="mt-3 text-sm">Thiết bị chưa phát được âm thanh.</p>}
       </div>}
-      <p className="text-sm leading-relaxed text-muted-foreground">Giọng bạn chọn áp dụng cho mọi bài học trên trình duyệt này. Danh sách giọng tùy thuộc vào thiết bị.</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">Mặc định, văn bản cần đọc được gửi đến Google Dịch qua <a className="cursor-pointer font-bold underline" href="https://dict.minhqnd.com/" target="_blank" rel="noreferrer">@minhqnd</a>. Khi mất mạng hoặc không phát được, ứng dụng sẽ thử giọng trên thiết bị. Giọng tiếng Anh bạn chọn áp dụng cho mọi bài học.</p>
     </div>
   )
 }
@@ -116,10 +140,7 @@ export default function StudyMenu() {
       {error && <p role="alert" className="bg-primary px-4 py-2 text-sm">Không thể truy cập sổ tay đã lưu. Thay đổi có thể chỉ còn trong thẻ này.</p>}
       {tabs.map(([value]) => (
         <Tabs.Content key={value} value={value} className="min-h-0 grow overflow-y-auto overscroll-contain p-4 pb-10 sm:p-6">
-          {value === 'saved' ? <>
-            <h2 className="mb-4 text-xl font-black">Sổ tay từ vựng</h2>
-            <WordList ids={ids} saved />
-          </> : value === 'settings' ? <VoiceSettings /> :
+          {value === 'saved' ? <Notebook ids={ids} /> : value === 'settings' ? <><EffectSettings /><VoiceSettings /><AppSettings /></> :
             <Suspense fallback={<p role="status">Đang đọc tiến độ…</p>}><Progress>{learned => <WordList ids={learned} />}</Progress></Suspense>}
         </Tabs.Content>
       ))}

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, RotateCw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, RotateCw, Square, Turtle, Volume2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { useReducedMotion } from 'motion/react'
 import { useFlashcardProgress } from './progress-store'
+import { useSpeech } from '@/features/audio/speech'
+import { DictionaryButton } from '@/features/dictionary/dictionary'
+import { playEffect } from '@/features/audio/effects'
 import { BookmarkButton } from '@/features/notebook/bookmark'
 import { applyRating, dayMs, getReviewQueue, reviewIntervals } from './review-schedule'
 
@@ -37,9 +39,75 @@ function makeDeck(situations) {
   return [...deck.values()]
 }
 
-function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue }) {
+const slowKey = 'everyday-english:flashcard-slow'
+const audioClass = `${controlClass} h-11 gap-1 px-1.5 text-xs transition-colors has-[>svg]:px-1.5 min-[400px]:text-sm sm:gap-2 sm:has-[>svg]:px-4`
+
+export function FlashcardAudio({ card, example }) {
+  const { speak, stop, playing, supported, failed } = useSpeech()
+  const [target, setTarget] = useState('term')
+  const [slow, setSlow] = useState(() => {
+    try { return localStorage.getItem(slowKey) === 'true' } catch { return false }
+  })
+
+  if (!supported) return <p className="mt-3 text-sm">Trình duyệt này chưa hỗ trợ đọc văn bản.</p>
+
+  function play(part, slowly = slow) {
+    setTarget(part)
+    speak(part === 'term' ? card.word ?? card.phrase : example.en, 'en', slowly ? 0.65 : 0.9)
+  }
+
+  function toggleSlow() {
+    setSlow(!slow)
+    if (playing) play(target, !slow)
+    try { localStorage.setItem(slowKey, String(!slow)) } catch { /* Storage may be disabled. */ }
+  }
+
+  function listenButton(part, label) {
+    const active = playing && target === part
+    const Icon = active ? Square : Volume2
+    return (
+      <Button type="button" variant={active ? 'default' : part === 'sentence' ? 'secondary' : 'outline'}
+        className={`${audioClass} grow sm:grow-0`}
+        onClick={active ? stop : () => play(part)}>
+        <Icon aria-hidden="true" className="hidden min-[360px]:block" fill={active ? 'currentColor' : 'none'} />
+        {active ? 'Dừng' : 'Nghe'} {label}
+      </Button>
+    )
+  }
+
+  return (
+    <>
+      <div role="group" aria-label="Nghe tiếng Anh" className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+        {listenButton('term', card.word ? 'từ' : card.kind === 'sentence' ? 'câu' : 'cụm từ')}
+        {example && listenButton('sentence', 'câu')}
+        <Button type="button" variant="outline" aria-pressed={slow} onClick={toggleSlow}
+          className={`${audioClass} ml-auto aria-pressed:bg-primary`}>
+          <Turtle aria-hidden="true" className="hidden sm:block" /> Đọc chậm
+        </Button>
+      </div>
+      {failed && <p role="status" className="mt-2 text-sm">Chưa phát được âm thanh. Hãy thử lại hoặc chọn giọng tiếng Anh khác.</p>}
+    </>
+  )
+}
+
+export function RatingButtons({ intervals, rateCard, busy = false }) {
+  return (
+    <div className="mt-4">
+      <p className="mb-2 text-sm font-semibold">Bạn nhớ thẻ này đến đâu?</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {ratings.map(option => (
+          <Button key={option.value} type="button" variant="outline" disabled={busy} className={`${controlClass} ${option.color} h-auto min-h-16 flex-col gap-0.5 whitespace-normal px-2 py-2`} onClick={() => rateCard(option.value)}>
+            <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${option.dot}`} />{option.label}</span>
+            <span className="text-xs font-normal">{intervalLabel(intervals[option.value])}</span>
+          </Button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, onReviewed }) {
   const updateProgress = useFlashcardProgress(state => state.update)
-  const reduceMotion = useReducedMotion()
   const [showAnswer, setShowAnswer] = useState(false)
   const [mode, setMode] = useState('smart')
   const [session, setSession] = useState(() => getReviewQueue(deck, progress, now).session)
@@ -65,6 +133,7 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue })
 
   function rateCard(rating) {
     const id = card.id
+    if (rating !== 'again') onReviewed?.(id)
     const time = Date.now()
     updateProgress(storageKey, previous => {
       const updated = applyRating(previous, id, rating, time)
@@ -120,9 +189,10 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue })
             </div>
             <span className="text-sm font-bold tabular-nums" aria-live="polite">{mode === 'smart' ? `Còn ${session.length} thẻ trong lượt` : `Thẻ ${position + 1} / ${deck.length}`}</span>
           </div>
-          <button ref={flipButton} type="button" aria-expanded={showAnswer} aria-label={showAnswer ? 'Lật về mặt từ tiếng Anh' : 'Lật thẻ xem nghĩa và ví dụ'} onClick={() => setShowAnswer(value => !value)}
+          <button ref={flipButton} type="button" aria-expanded={showAnswer} aria-label={showAnswer ? 'Lật về mặt từ tiếng Anh' : 'Lật thẻ xem nghĩa và ví dụ'}
+            onClick={() => { playEffect('flip'); setShowAnswer(value => !value) }}
             className="block w-full cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" style={{ perspective: '1200px' }}>
-            <span className="grid min-h-64 w-full [transform-style:preserve-3d]" style={{ transform: showAnswer ? 'rotateY(180deg)' : 'rotateY(0deg)', transition: reduceMotion ? 'none' : 'transform 450ms ease' }}>
+            <span className="grid min-h-64 w-full [transform-style:preserve-3d] motion-safe:[transition:transform_450ms_ease]" style={{ transform: showAnswer ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
               <span aria-hidden={showAnswer} className="col-start-1 row-start-1 flex min-h-64 flex-col justify-between gap-6 rounded-sm border-2 border-border bg-primary p-5 shadow-hard-sm [backface-visibility:hidden] sm:p-7">
                 <span className="text-xs font-bold">Tiếng Anh</span>
                 <span>
@@ -145,17 +215,10 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue })
             </span>
           </button>
           <p className="sr-only" aria-live="polite">{showAnswer ? `Nghĩa: ${card.meaning_vi}. ${example?.en ?? ''} ${example?.vi ?? ''}` : card.word ?? card.phrase}</p>
-            <div className="mt-4">
-              <p className="mb-2 text-sm font-semibold">Bạn nhớ thẻ này đến đâu?</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {ratings.map(option => (
-                  <Button key={option.value} type="button" variant="outline" className={`${controlClass} ${option.color} h-auto min-h-16 flex-col gap-0.5 whitespace-normal px-2 py-2`} onClick={() => rateCard(option.value)}>
-                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${option.dot}`} />{option.label}</span>
-                    <span className="text-xs font-normal">{intervalLabel(intervals[option.value])}</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
+          <FlashcardAudio key={`${mode}:${card.id}`} card={card} example={example} />
+          {showAnswer && <DictionaryButton term={card.word ?? card.phrase} meaning={card.meaning_vi}
+            domain={example?.domain} kind={card.word ? 'word' : 'phrase'} />}
+          <RatingButtons intervals={intervals} rateCard={rateCard} />
           {mode === 'browse' && <div className="mt-4 flex items-center justify-between gap-3">
             <Button type="button" variant="outline" className={controlClass} disabled={position === 0} onClick={() => moveCard(-1)}>
               <ArrowLeft aria-hidden="true" /> Thẻ trước
@@ -184,7 +247,7 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue })
   )
 }
 
-export function Flashcards({ week, day, situations, initialKind = 'word', scheduledOnly = false }) {
+export function Flashcards({ week, day, situations, initialKind = 'word', scheduledOnly = false, onReviewed }) {
   const [kind, setKind] = useState(initialKind)
   const [now, setNow] = useState(Date.now)
   const storageKey = `everyday-english:flashcards:${week}:${day}`
@@ -224,7 +287,7 @@ export function Flashcards({ week, day, situations, initialKind = 'word', schedu
           </Button>
         ))}
       </div>
-      {progress ? groups[kind].length ? <FlashcardDeck key={kind} deck={groups[kind]} kind={kind} storageKey={storageKey} progress={progress} now={now} setNow={setNow} queue={queues[kind]} /> : (
+      {progress ? groups[kind].length ? <FlashcardDeck key={kind} deck={groups[kind]} kind={kind} storageKey={storageKey} progress={progress} now={now} setNow={setNow} queue={queues[kind]} onReviewed={onReviewed} /> : (
         <p className="rounded-sm border-2 border-border bg-card p-4">Chặng này chưa có thẻ trong bộ đã chọn.</p>
       ) : (
         <p role="status" className="min-h-52 rounded-sm border-2 border-border bg-card p-4">Đang mở tiến độ ôn tập…</p>

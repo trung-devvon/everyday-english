@@ -4,7 +4,7 @@ import { z } from 'zod/mini'
 import { Button } from '@/components/ui/button'
 import type { StudyDay } from '@/features/lessons/study-day'
 import { modes } from '../../../data/study_modes.json'
-import { useLocalSpeech, VoicePicker } from './speech'
+import { useSpeech, VoicePicker } from './speech'
 import { writeChanged } from '@/lib/local-progress'
 import { initialPlayback, pauseAfter, playback } from './playback'
 import type { Playback } from './playback'
@@ -62,13 +62,13 @@ export default function ListeningPlayer({ day }: { day: StudyDay }) {
   const [peek, setPeek] = useState<number | null>(null)
   const [saveError, setSaveError] = useState(false)
   const practice = useRef<HTMLButtonElement>(null)
-  const { voices, supported, speak, stop, failed } = useLocalSpeech()
+  const { supported, speak, stop, failed } = useSpeech()
   const item = lines[position]
   const { lang, rate } = guide.playlist[step]
   const caption = item?.example?.[lang] ?? ''
   const playing = status === 'playing' && !writing
   const ended = status === 'ended'
-  const silent = !supported || (lang === 'vi' && !voices.vi) || failed
+  const silent = !supported || failed
   const echo = shadow && lang === 'en'
   const delay = gap?.revision === revision ? pauseAfter(gap.spoken, gap.elapsed, caption, echo, guide.pause_ms) : null
 

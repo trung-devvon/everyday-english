@@ -1,8 +1,21 @@
 .letter-board {
   position: relative;
   container-type: inline-size;
-  border-block: 1px solid #ddd;
-  padding-block: 1.35rem;
+  border: 2px solid #151515;
+  border-radius: 4px;
+  padding: 1.1rem clamp(.5rem, 2vw, 1rem);
+  background: #fff;
+  box-shadow: 2px 2px #151515;
+}
+
+.letter-board:focus-within {
+  box-shadow: 4px 4px #151515, inset 0 0 0 3px #b5d6ff;
+}
+
+.letter-board[data-solved] {
+  background: #f5fff8;
+  border-color: #087342;
+  box-shadow: 2px 2px #087342;
 }
 
 .letter-lines {
@@ -42,6 +55,25 @@
   width: .78em;
 }
 
+/* Keep a full-size glyph but trim the tile gutters in the chat composer. */
+.letter-board[data-chat] {
+  padding: .625rem;
+}
+
+.letter-board[data-chat] .letter-lines {
+  font-size: clamp(1.25rem, 4.2cqw, 1.625rem);
+  row-gap: .35em;
+}
+
+.letter-board[data-chat] .letter-cell {
+  width: .73em;
+  height: 1.3em;
+}
+
+.letter-board[data-chat] .word-gap {
+  width: .48em;
+}
+
 .letter-cell[data-state="hint"] {
   color: #4265a5;
   background: #e9f3ff;
@@ -65,23 +97,47 @@
   box-shadow: inset 0 -3px #cf2338;
 }
 
-.letter-cell[data-cursor]:not([data-state="wrong"], [data-state="correct"]) {
+.letter-board:focus-within .letter-cell[data-cursor]:not([data-state="wrong"], [data-state="correct"]) {
   color: #205ed2;
   background: #ffed9b;
-  box-shadow: inset 0 -3px #151515;
 }
 
 .letter-board:focus-within .letter-cell[data-cursor] {
-  outline: 2px solid #205ed2;
+  z-index: 1;
+  outline: 2px solid #151515;
+  box-shadow: 2px 3px #205ed2;
+}
+
+.letter-board:focus-within .letter-cell[data-tail]::after,
+.letter-board:focus-within .letter-cell[data-cursor]:not(.word-gap)::before {
+  position: absolute;
+  content: "";
+  left: .04em;
+  width: 2px;
+  height: 65%;
+  background: #205ed2;
+}
+
+.letter-board:focus-within .letter-cell[data-tail]::after {
+  left: 100%;
+}
+
+.letter-board:focus-within .letter-cell[data-cursor][data-state="empty"]:not(.word-gap)::before {
+  left: calc(50% - 1px);
 }
 
 .letter-board:focus-within .letter-cell[data-selected] {
   outline: 2px solid #205ed2;
+  color: #151515;
   background: #b5d6ff;
 }
 
-.letter-board:focus-within:not(:has([data-cursor], [data-selected])) {
-  border-bottom-color: #205ed2;
+.letter-board:not(:focus-within) .letter-cell[data-cursor] {
+  box-shadow: inset 0 -3px #205ed2;
+}
+
+@media (forced-colors: active) {
+  .letter-board:focus-within .letter-cell:is([data-cursor], [data-selected]) { outline-color: Highlight; }
 }
 
 .letter-punctuation {

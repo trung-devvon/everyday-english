@@ -1,3 +1,5 @@
+import { dictionaryApi } from '../dictionary/api.js'
+
 export type Language = 'en' | 'vi'
 
 // Leave headroom for Translate's short utterances, and keep words together.
@@ -16,7 +18,7 @@ export function speechChunks(text: string) {
 
 export function googleUrl(word: string, lang: Language) {
   // MinhQND proxies Google Translate, which blocks direct cross-site audio in Chrome.
-  return 'https://dict.minhqnd.com/api/v1/tts?' + new URLSearchParams({ word, lang })
+  return dictionaryApi + 'tts?' + new URLSearchParams({ word, lang })
 }
 
 // The endpoint supports cross-origin media playback but not reading a Blob via fetch.

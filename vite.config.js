@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, normalizePath } from 'vite'
+import { defineConfig, loadEnv, normalizePath } from 'vite'
 import { buildStudyDays, sources, writingPacks } from './scripts/lesson-data.mjs'
 import { buildCatalog, catalogSources } from './scripts/catalog.mjs'
+import { dictionaryWorker } from './scripts/dictionary-worker.mjs'
 
 const lessonModule = 'virtual:first-day'
 const writingModule = 'virtual:writing-subjects'
@@ -142,9 +143,18 @@ function staticRoutes() {
   }
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), studyData(), catalogAssets(), staticRoutes()],
-  server: { host: '0.0.0.0' },
-  preview: { host: '127.0.0.1' },
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+export default defineConfig(({ command, mode, isPreview }) => {
+  const workerDev = command === 'serve' && !isPreview && mode === 'dictionary-worker'
+  const workerKey = workerDev
+    ? loadEnv(mode, fileURLToPath(new URL('./', import.meta.url)), 'DICTIONARY_API_KEY').DICTIONARY_API_KEY
+    : undefined
+  return {
+    plugins: [react(), tailwindcss(), studyData(), catalogAssets(), staticRoutes(),
+      workerDev && dictionaryWorker(workerKey)],
+    server: workerDev
+      ? { host: 'localhost', port: 5173, strictPort: true }
+      : { host: '0.0.0.0' },
+    preview: { host: '127.0.0.1' },
+    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  }
 })

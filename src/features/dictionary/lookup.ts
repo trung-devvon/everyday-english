@@ -1,6 +1,6 @@
 import { z } from 'zod/mini'
+import { dictionaryApi } from './api.js'
 
-const api = 'https://dict.minhqnd.com/api/v1/'
 const text = z.string().check(z.trim(), z.minLength(1))
 const meaning = z.object({
   definition: text,
@@ -43,7 +43,7 @@ export function parseLookup(value: unknown, word: string) {
 
 export async function lookup(word: string, signal: AbortSignal) {
   const params = new URLSearchParams({ word, lang: 'en' })
-  const res = await fetch(api + 'lookup?' + params, {
+  const res = await fetch(dictionaryApi + 'lookup?' + params, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
   })
   if (res.status === 404) return null
@@ -52,7 +52,7 @@ export async function lookup(word: string, signal: AbortSignal) {
 }
 
 export async function suggest(prefix: string, signal: AbortSignal) {
-  const res = await fetch(api + 'suggest?' + new URLSearchParams({ q: prefix }), {
+  const res = await fetch(dictionaryApi + 'suggest?' + new URLSearchParams({ q: prefix }), {
     signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
   })
   if (!res.ok) throw new Error('Suggestions unavailable')

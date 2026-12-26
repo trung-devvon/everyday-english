@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, RotateCw, Square, Turtle, Volume2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Square, Turtle, Volume2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useFlashcardProgress } from './progress-store'
 import { useSpeech } from '@/features/audio/speech'
 import { DictionaryButton } from '@/features/dictionary/dictionary'
-import { playEffect } from '@/features/audio/effects'
 import { BookmarkButton } from '@/features/notebook/bookmark'
+import { FlipCard } from './flip-card'
 import { applyRating, dayMs, getReviewQueue, reviewIntervals } from './review-schedule'
 
 const controlClass = 'cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm motion-reduce:transition-none disabled:pointer-events-auto disabled:cursor-not-allowed disabled:shadow-none'
@@ -182,42 +182,18 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, o
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
       <Card className="min-w-0 gap-0 rounded-sm border-2 border-border bg-card py-0 shadow-hard-sm">
         <CardContent className="p-3 sm:p-4">
-          <div className="flex items-center justify-between gap-3 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-3">
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="rounded-sm border-border bg-card">{card.word ? 'Từ vựng' : 'Cụm từ'}</Badge>
               <BookmarkButton id={card.id} label={card.word ?? card.phrase} />
             </div>
             <span className="text-sm font-bold tabular-nums" aria-live="polite">{mode === 'smart' ? `Còn ${session.length} thẻ trong lượt` : `Thẻ ${position + 1} / ${deck.length}`}</span>
           </div>
-          <button ref={flipButton} type="button" aria-expanded={showAnswer} aria-label={showAnswer ? 'Lật về mặt từ tiếng Anh' : 'Lật thẻ xem nghĩa và ví dụ'}
-            onClick={() => { playEffect('flip'); setShowAnswer(value => !value) }}
-            className="block w-full cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" style={{ perspective: '1200px' }}>
-            <span className="grid min-h-64 w-full [transform-style:preserve-3d] motion-safe:[transition:transform_450ms_ease]" style={{ transform: showAnswer ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
-              <span aria-hidden={showAnswer} className="col-start-1 row-start-1 flex min-h-64 flex-col justify-between gap-6 rounded-sm border-2 border-border bg-primary p-5 shadow-hard-sm [backface-visibility:hidden] sm:p-7">
-                <span className="text-xs font-bold">Tiếng Anh</span>
-                <span>
-                  <span lang="en" className="block text-3xl leading-tight font-black wrap-break-word sm:text-5xl">{card.word ?? card.phrase}</span>
-                  {card.ipa && <span className="mt-2 block text-sm text-muted-foreground">{card.ipa}</span>}
-                </span>
-                <span className="flex items-center gap-2 text-sm font-bold"><RotateCw className="size-4" aria-hidden="true" /> Lật thẻ xem nghĩa</span>
-              </span>
-              <span aria-hidden={!showAnswer} className="col-start-1 row-start-1 flex min-h-64 flex-col justify-between gap-5 rounded-sm border-2 border-border bg-secondary p-5 shadow-hard-sm [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-7">
-                <span className="text-xs font-bold">Nghĩa và ví dụ</span>
-                <span className="block">
-                  <span className="block text-2xl font-black wrap-break-word sm:text-3xl">{card.meaning_vi}</span>
-                  {example && <span className="mt-4 block border-t border-border/40 pt-3 text-sm leading-relaxed">
-                    <span lang="en" className="block font-semibold">{example.en}</span>
-                    <span className="mt-1 block text-muted-foreground">{example.vi}</span>
-                  </span>}
-                </span>
-                <span className="flex items-center gap-2 text-sm font-bold"><RotateCw className="size-4" aria-hidden="true" /> Lật lại</span>
-              </span>
-            </span>
-          </button>
-          <p className="sr-only" aria-live="polite">{showAnswer ? `Nghĩa: ${card.meaning_vi}. ${example?.en ?? ''} ${example?.vi ?? ''}` : card.word ?? card.phrase}</p>
+          <FlipCard buttonRef={flipButton} flipped={showAnswer} onFlip={() => setShowAnswer(value => !value)}
+            term={card.word ?? card.phrase} meaning={card.meaning_vi} ipa={card.ipa} example={example} />
           <FlashcardAudio key={`${mode}:${card.id}`} card={card} example={example} />
-          {showAnswer && <DictionaryButton term={card.word ?? card.phrase} meaning={card.meaning_vi}
-            domain={example?.domain} kind={card.word ? 'word' : 'phrase'} />}
+          <DictionaryButton term={card.word ?? card.phrase} meaning={card.meaning_vi}
+            domain={example?.domain} kind={card.word ? 'word' : 'phrase'} />
           <RatingButtons intervals={intervals} rateCard={rateCard} />
           {mode === 'browse' && <div className="mt-4 flex items-center justify-between gap-3">
             <Button type="button" variant="outline" className={controlClass} disabled={position === 0} onClick={() => moveCard(-1)}>

@@ -1,9 +1,9 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Dialog } from 'radix-ui'
-import { Headphones, Layers, PenLine, RotateCw, X } from 'lucide-react'
+import { Headphones, Layers, PenLine, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { playEffect } from '@/features/audio/effects'
 import { FlashcardAudio, RatingButtons } from '@/features/flashcards/flashcards'
+import { FlipCard } from '@/features/flashcards/flip-card'
 import { dayMs, reviewIntervals } from '@/features/flashcards/review-schedule'
 import { practiceQuestions, type PersonalCard } from './personal'
 import { KindBadge } from './collections'
@@ -120,17 +120,9 @@ function PersonalDeck({ cards }: { cards: PersonalCard[] }) {
       <span aria-live="polite">Còn {queue.length} thẻ trong lượt</span>
       {cards.length > queue.length && <button type="button" disabled={busy} className="cursor-pointer text-ring underline disabled:cursor-not-allowed" onClick={() => begin(cards)}>Ôn tất cả</button>}
     </div>
-    <button type="button" ref={flip} aria-expanded={back} onClick={() => { playEffect('flip'); setBack(!back) }}
-      className={'flex min-h-40 w-full cursor-pointer flex-col justify-between gap-3 rounded-sm border-2 border-border p-3 text-left wrap-anywhere shadow-hard-sm sm:min-h-52 sm:p-4 ' + (back ? 'bg-secondary' : 'bg-primary')}>
-      <span className="text-sm font-bold">{back ? 'Nghĩa và ghi chú' : 'Tiếng Anh'}</span>
-      <span className="block">
-        <strong lang={back ? 'vi' : 'en'} className={back || card.label.length > 40 ? 'text-xl' : 'text-2xl sm:text-3xl'}>{back ? card.meaning || 'Chưa thêm nghĩa' : card.label}</strong>
-        {!back && card.ipa && <span className="mt-1 block text-sm">{card.ipa}</span>}
-        {back && card.example && <span className="mt-3 block font-semibold" lang="en">{card.example}</span>}
-        {back && card.note && <span className="mt-2 block whitespace-pre-wrap text-sm">{card.note}</span>}
-      </span>
-      <span className="flex items-center gap-2 text-sm font-bold"><RotateCw className="size-4" />{back ? 'Lật lại' : 'Lật thẻ xem nghĩa'}</span>
-    </button>
+    <FlipCard buttonRef={flip} flipped={back} onFlip={() => setBack(value => !value)}
+      term={card.label} meaning={card.meaning || 'Chưa thêm nghĩa'} ipa={card.ipa}
+      example={card.example ? { en: card.example } : null} note={card.note} />
     <FlashcardAudio key={card.id} card={{ kind: card.kind, word: card.kind === 'word' ? card.label : null, phrase: card.label }}
       example={card.example ? { en: card.example } : null} />
     <RatingButtons intervals={intervals} rateCard={rate} busy={busy} />

@@ -1,5 +1,11 @@
 node_modules/
 dist/
 graphify-out/
+.env.development.local
+.env.dictionary-worker.local
 
 DEPLOY.md
+.env
+.env.*
+!.env.example
+!.env.*.example

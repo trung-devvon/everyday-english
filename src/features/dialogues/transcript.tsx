@@ -28,7 +28,9 @@ function Message({ item, turn, mine }: {
       <Avatar speaker={turn.speaker} mine={mine} />
       <div className={'min-w-0 rounded-lg border-2 border-border px-2.5 pb-2 shadow-hard-sm sm:max-w-[85%] ' + (mine ? 'rounded-tr-none bg-secondary' : 'rounded-tl-none bg-card')}>
         <div className="-mr-1 flex flex-wrap items-center gap-0.5 text-sm">
-          <strong className="mr-auto pr-2">{turn.speaker}{mine && ' (bạn)'}</strong>
+          <strong className="mr-auto pr-1 text-xs min-[440px]:text-sm">
+            {turn.speaker}{mine && ' · Bạn'}
+          </strong>
           <button type="button" aria-label={translateLabel + ' “' + turn.en + '”'} title={translateLabel}
             aria-pressed={translated} onClick={() => setTranslated(!translated)}
             className="grid size-9 cursor-pointer place-items-center rounded-sm border-2 border-transparent hover:bg-accent aria-pressed:border-border aria-pressed:bg-primary">
@@ -69,8 +71,8 @@ export const Transcript = memo(function Transcript({ item, role, history, incomi
 
   return (
     <ol ref={list} aria-label="Tin nhắn" aria-live="polite"
-      className={'space-y-2.5 overflow-y-auto border-b-2 border-border bg-muted p-2.5 sm:px-4 sm:py-3 ' + (complete ? 'max-h-[50dvh]' : 'min-h-24 max-h-56 sm:max-h-64')}>
-      {!history.length && <li className="flex min-h-18 items-center justify-center text-center text-sm text-muted-foreground">Bạn là {role}. Hãy gửi tin nhắn đầu tiên.</li>}
+      className={'space-y-3 overflow-y-auto border-b-2 border-border bg-muted bg-[radial-gradient(#d0d0d0_1px,transparent_1px)] bg-size-[14px_14px] p-3 sm:p-4 ' + (complete ? 'max-h-[50dvh]' : 'min-h-28 max-h-[clamp(9rem,32dvh,18rem)]')}>
+      {!history.length && <li className="flex min-h-18 items-center justify-center text-center text-sm text-muted-foreground">Gửi tin nhắn đầu tiên để bắt đầu cuộc trò chuyện.</li>}
       {history.map((turn, index) => turn === incoming ? (
         <li key="typing" className="flex items-start gap-2 sm:gap-3">
           <Avatar speaker={turn.speaker} mine={false} />

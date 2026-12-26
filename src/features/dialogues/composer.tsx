@@ -6,10 +6,8 @@ import { feedback } from '@/features/writing/practice'
 import { LetterBoard } from '@/features/writing/letter-board'
 import type { Dialogue, Run } from './dialogues'
 
-export function Composer({ line, partner, opening, record, update, send }: {
+export function Composer({ line, record, update, send }: {
   line: Dialogue['turns'][number]
-  partner: string
-  opening: boolean
   record: Run
   update: (value: Run) => void
   send: () => void
@@ -31,9 +29,10 @@ export function Composer({ line, partner, opening, record, update, send }: {
 
   return (
     <div className="space-y-2.5 p-3 sm:px-4">
-      <label htmlFor="chat-input" className="block text-sm leading-snug text-muted-foreground">
-        <strong className="text-foreground">{opening ? 'Hãy nhắn cho' : 'Hãy trả lời'} {partner}: </strong>
-        “{line.vi}”
+      <label htmlFor="chat-input" className="block leading-snug">
+        <span className="text-sm">Bạn hãy nhắn </span>
+        <span className="text-base font-semibold">“{line.vi}”</span>
+        <span className="text-sm"> bằng tiếng Anh.</span>
       </label>
       <LetterBoard input={input} answer={line.en} result={result} onSend={send}
         record={{ draft, hint: shown, solved, missed: false }}
@@ -43,7 +42,7 @@ export function Composer({ line, partner, opening, record, update, send }: {
           {shown === 2 ? line.en : line.en.split(/\s+/).map(w => w[0]).join(' ')}
         </p>
       )}
-      <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex flex-wrap items-center gap-1 sm:gap-2">
         {!solved && <HintButtons hint={hint} hidden={hidden} show={() => {
           if (hidden) setHidden(false)
           else update({ ...record, hint: hint === 0 ? 1 : 2 })
@@ -65,7 +64,7 @@ export function Composer({ line, partner, opening, record, update, send }: {
                 }}><Delete aria-hidden="true" /></Button>
             </span>
           ) : (
-            <span className="max-sm:sr-only">{needsSpace ? 'Dấu cách hoặc Tab' : 'Gõ từng ký tự, nhấn Enter để gửi'}</span>
+            <span className="max-sm:sr-only">{needsSpace ? 'Dấu cách hoặc Tab' : 'Gõ tiếng Anh, nhấn Enter để gửi'}</span>
           )}
         </div>
         <Button onClick={send} disabled={!solved} aria-label="Gửi" title="Gửi (Enter)"

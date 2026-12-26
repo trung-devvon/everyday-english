@@ -27,6 +27,16 @@ export function getReviewQueue(deck, progress, now) {
   return { count: ready.length, session: ready.slice(0, sessionSize).map(card => card.id), nextDueAt }
 }
 
+export function getDailyReviewSession(deck, progress, now, reviewedIds, goal) {
+  const remaining = goal - reviewedIds.length
+  if (remaining <= 0) return []
+
+  const eligible = deck.filter(({ card }) => !reviewedIds.includes(card.id))
+  const { session } = getReviewQueue(eligible, progress, now)
+  const extra = eligible.map(({ card }) => card.id).filter(id => !session.includes(id))
+  return [...session, ...extra].slice(0, remaining)
+}
+
 export function applyRating(progress, id, rating, now) {
   const interval = reviewIntervals(progress.reviews?.[id]?.interval)[rating]
   const remembered = rating === 'good' || rating === 'easy'

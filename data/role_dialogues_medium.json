@@ -1,0 +1,287 @@
+[
+  {
+    "id": "split-chores",
+    "domain": "daily",
+    "level": "medium",
+    "title": "Chia việc nhà",
+    "titleEn": "Splitting the chores",
+    "turns": [
+      { "speaker": "Trung", "en": "Could we tidy up before our friends arrive?", "vi": "Mình dọn nhà trước khi bạn bè đến nhé em?" },
+      { "speaker": "Mio", "en": "Sure, but I still need to finish cooking.", "vi": "Được anh, nhưng em vẫn phải nấu ăn cho xong." },
+      { "speaker": "Trung", "en": "I'll take care of the living room, then.", "vi": "Vậy để anh lo phòng khách." },
+      { "speaker": "Mio", "en": "Could you put the clean towels upstairs too?", "vi": "Anh mang khăn sạch lên lầu luôn được không?" },
+      { "speaker": "Trung", "en": "Of course. Where should I put the old ones?", "vi": "Được chứ. Anh để khăn cũ ở đâu nhỉ?" },
+      { "speaker": "Mio", "en": "Just drop them in the laundry basket.", "vi": "Anh cứ bỏ vào giỏ đồ giặt nhé." },
+      { "speaker": "Trung", "en": "Should I set the table for six?", "vi": "Anh dọn bàn cho sáu người nhé?" },
+      { "speaker": "Mio", "en": "Make it seven. Mai is bringing a friend.", "vi": "Bảy người anh ạ. Mai sẽ dẫn theo một người bạn." },
+      { "speaker": "Trung", "en": "I'll grab another chair from the balcony.", "vi": "Để anh lấy thêm ghế ngoài ban công." },
+      { "speaker": "Mio", "en": "Thanks. I'll do the dishes after dinner.", "vi": "Em cảm ơn anh. Ăn xong em sẽ rửa bát." }
+    ]
+  },
+  {
+    "id": "quiet-neighbor",
+    "domain": "daily",
+    "level": "medium",
+    "title": "Nhờ hàng xóm giảm âm lượng",
+    "titleEn": "Asking a neighbor to turn it down",
+    "turns": [
+      { "speaker": "Nam", "en": "Sorry to bother you. Are you having a party?", "vi": "Em xin lỗi vì làm phiền. Anh đang mở tiệc à?" },
+      { "speaker": "Huy", "en": "Yes, it's my birthday. Is the music too loud?", "vi": "Ừ, hôm nay sinh nhật anh. Nhạc to quá hả em?" },
+      { "speaker": "Nam", "en": "A little. I have an early shift tomorrow.", "vi": "Hơi to ạ. Mai em phải làm ca sớm." },
+      { "speaker": "Huy", "en": "I'll turn it down and close the windows.", "vi": "Anh sẽ vặn nhỏ nhạc và đóng cửa sổ." },
+      { "speaker": "Nam", "en": "Thanks. The bass comes through the wall.", "vi": "Em cảm ơn anh. Tiếng trầm vọng qua tường đấy ạ." },
+      { "speaker": "Huy", "en": "I'll move the speaker away from the wall too.", "vi": "Anh sẽ chuyển loa ra xa tường luôn." },
+      { "speaker": "Nam", "en": "That should help a lot. Happy birthday!", "vi": "Thế thì đỡ nhiều rồi ạ. Chúc anh sinh nhật vui vẻ!" },
+      { "speaker": "Huy", "en": "Thanks! Would you like a slice of cake?", "vi": "Cảm ơn em! Em ăn một miếng bánh nhé?" },
+      { "speaker": "Nam", "en": "I'd love one if there's enough.", "vi": "Nếu còn đủ thì cho em xin một miếng." },
+      { "speaker": "Huy", "en": "I'll bring it over in a minute.", "vi": "Lát nữa anh mang sang cho em." }
+    ]
+  },
+  {
+    "id": "rain-check",
+    "domain": "daily",
+    "level": "medium",
+    "title": "Dời buổi hẹn",
+    "titleEn": "Taking a rain check",
+    "turns": [
+      { "speaker": "Linh", "en": "Could we move our picnic to Sunday?", "vi": "Chị ơi, mình dời buổi dã ngoại sang Chủ nhật được không?" },
+      { "speaker": "An", "en": "I thought you were working this weekend.", "vi": "Chị tưởng cuối tuần này em phải đi làm." },
+      { "speaker": "Linh", "en": "I swapped shifts, so Sunday is free now.", "vi": "Em đổi ca rồi nên Chủ nhật em rảnh." },
+      { "speaker": "An", "en": "Is something wrong with Saturday?", "vi": "Thứ Bảy có chuyện gì à em?" },
+      { "speaker": "Linh", "en": "The forecast says it'll rain all afternoon.", "vi": "Dự báo nói chiều hôm đó mưa suốt chị ạ." },
+      { "speaker": "An", "en": "Good point. Let's meet at the park on Sunday.", "vi": "Cũng đúng. Vậy Chủ nhật mình gặp ở công viên nhé em." },
+      { "speaker": "Linh", "en": "Should we invite the rest of the group?", "vi": "Mình rủ cả nhóm luôn không chị?" },
+      { "speaker": "An", "en": "Yes, could you let them know about the change?", "vi": "Có, em báo cho mọi người biết lịch mới nhé?" },
+      { "speaker": "Linh", "en": "I'll send a message and ask who can come.", "vi": "Em sẽ nhắn hỏi xem ai đi được." },
+      { "speaker": "An", "en": "Great. I'll bring enough food for everyone.", "vi": "Tốt quá. Chị sẽ mang đủ đồ ăn cho cả nhóm." }
+    ]
+  },
+  {
+    "id": "cover-shift",
+    "domain": "company",
+    "level": "medium",
+    "title": "Nhờ đổi ca trực",
+    "titleEn": "Swapping shifts",
+    "turns": [
+      { "speaker": "Nam", "en": "Could you cover my shift on Friday afternoon?", "vi": "Chiều thứ Sáu anh trực thay em được không?" },
+      { "speaker": "Huy", "en": "Possibly. What time does it start?", "vi": "Có thể được. Ca đó bắt đầu lúc mấy giờ em?" },
+      { "speaker": "Nam", "en": "It runs from two until six.", "vi": "Từ hai giờ đến sáu giờ anh ạ." },
+      { "speaker": "Huy", "en": "I have a call until half past two.", "vi": "Anh có cuộc gọi đến hai giờ rưỡi." },
+      { "speaker": "Nam", "en": "I can stay for the first half hour.", "vi": "Nửa tiếng đầu em ở lại được." },
+      { "speaker": "Huy", "en": "In that case, I'll take the rest of it.", "vi": "Vậy thì để anh trực phần còn lại." },
+      { "speaker": "Nam", "en": "Would you like me to take your Monday shift?", "vi": "Anh muốn em trực thay ca thứ Hai của anh không?" },
+      { "speaker": "Huy", "en": "That would be great. I've got an appointment.", "vi": "Thế thì tốt quá. Hôm đó anh có lịch hẹn." },
+      { "speaker": "Nam", "en": "I'll ask our manager to update the schedule.", "vi": "Em sẽ nhờ quản lý cập nhật lịch trực." },
+      { "speaker": "Huy", "en": "Thanks. Please send me a copy once it's approved.", "vi": "Cảm ơn em. Khi nào được duyệt thì gửi anh một bản nhé." }
+    ]
+  },
+  {
+    "id": "feedback-slides",
+    "domain": "company",
+    "level": "medium",
+    "title": "Góp ý cho bài trình bày",
+    "titleEn": "Feedback on the slides",
+    "turns": [
+      { "speaker": "An", "en": "I went through your slides this morning.", "vi": "Sáng nay chị đã xem hết các trang trình chiếu của em." },
+      { "speaker": "Linh", "en": "Thanks! Was the main point clear enough?", "vi": "Em cảm ơn chị! Ý chính đã đủ rõ chưa ạ?" },
+      { "speaker": "An", "en": "Yes, but the first chart was hard to read.", "vi": "Rồi, nhưng biểu đồ đầu tiên hơi khó đọc em ạ." },
+      { "speaker": "Linh", "en": "Would it help if I made the labels bigger?", "vi": "Nếu em phóng to phần nhãn thì có dễ đọc hơn không?" },
+      { "speaker": "An", "en": "It would. I'd also remove the last column.", "vi": "Có đấy. Chị nghĩ em cũng nên bỏ cột cuối." },
+      { "speaker": "Linh", "en": "I can move those figures to the next slide.", "vi": "Em có thể chuyển số liệu đó sang trang tiếp theo." },
+      { "speaker": "An", "en": "That way, people can focus on the trend.", "vi": "Như vậy mọi người sẽ tập trung vào xu hướng hơn." },
+      { "speaker": "Linh", "en": "Should I keep the example at the end?", "vi": "Em có nên giữ ví dụ ở cuối không chị?" },
+      { "speaker": "An", "en": "Definitely. It makes the numbers feel real.", "vi": "Nên giữ chứ. Ví dụ đó giúp người nghe hình dung rõ các con số." },
+      { "speaker": "Linh", "en": "I'll send you the new version after lunch.", "vi": "Ăn trưa xong em sẽ gửi chị bản mới." }
+    ]
+  },
+  {
+    "id": "new-teammate",
+    "domain": "company",
+    "level": "medium",
+    "title": "Đón đồng nghiệp mới",
+    "titleEn": "Welcoming a new teammate",
+    "turns": [
+      { "speaker": "Trung", "en": "Our new designer starts on Monday, right?", "vi": "Bạn thiết kế mới sẽ bắt đầu vào thứ Hai phải không em?" },
+      { "speaker": "Mio", "en": "Yes, and I'm showing her around the office.", "vi": "Vâng, em sẽ dẫn bạn ấy đi xem văn phòng." },
+      { "speaker": "Trung", "en": "Has anyone set up a desk for her yet?", "vi": "Đã có ai chuẩn bị bàn cho bạn ấy chưa em?" },
+      { "speaker": "Mio", "en": "There's a free desk next to mine.", "vi": "Cạnh bàn em còn một bàn trống." },
+      { "speaker": "Trung", "en": "I'll make sure she has a monitor and a chair.", "vi": "Anh sẽ lo màn hình và ghế cho bạn ấy." },
+      { "speaker": "Mio", "en": "Could you also request a building pass?", "vi": "Anh xin thêm thẻ ra vào tòa nhà được không?" },
+      { "speaker": "Trung", "en": "Sure. I just need her full name.", "vi": "Được chứ. Anh chỉ cần họ tên đầy đủ của bạn ấy." },
+      { "speaker": "Mio", "en": "I'll forward you the welcome email.", "vi": "Em sẽ chuyển tiếp email chào mừng cho anh." },
+      { "speaker": "Trung", "en": "Shall we take her out for lunch?", "vi": "Trưa mình dẫn bạn ấy đi ăn nhé em?" },
+      { "speaker": "Mio", "en": "Good idea. I'll book a table for three.", "vi": "Ý hay đấy anh. Em sẽ đặt bàn cho ba người." }
+    ]
+  },
+  {
+    "id": "wrong-stop",
+    "domain": "travel",
+    "level": "medium",
+    "title": "Xuống nhầm trạm",
+    "titleEn": "Getting off at the wrong stop",
+    "turns": [
+      { "speaker": "Mio", "en": "I don't recognize this street at all.", "vi": "Em thấy con phố này lạ quá." },
+      { "speaker": "Trung", "en": "I think we got off one stop too early.", "vi": "Anh nghĩ mình xuống sớm mất một trạm rồi." },
+      { "speaker": "Mio", "en": "How far is the museum from here?", "vi": "Từ đây đến bảo tàng còn bao xa anh?" },
+      { "speaker": "Trung", "en": "It's about a fifteen-minute walk.", "vi": "Đi bộ khoảng mười lăm phút em ạ." },
+      { "speaker": "Mio", "en": "Should we wait for the next bus instead?", "vi": "Hay là mình đợi chuyến xe buýt tiếp theo hả anh?" },
+      { "speaker": "Trung", "en": "It won't be here for another twenty minutes.", "vi": "Hai mươi phút nữa xe mới đến em ạ." },
+      { "speaker": "Mio", "en": "Let's walk, then. Which way do we go?", "vi": "Vậy đi bộ thôi. Mình đi hướng nào anh?" },
+      { "speaker": "Trung", "en": "We need to cross the bridge and turn right.", "vi": "Mình phải qua cầu rồi rẽ phải em nhé." },
+      { "speaker": "Mio", "en": "I can see the museum sign from here!", "vi": "Từ đây em thấy biển chỉ dẫn đến bảo tàng rồi!" },
+      { "speaker": "Trung", "en": "Great. We'll still make it in time for the tour.", "vi": "Tốt quá. Mình vẫn kịp giờ tham quan em ạ." }
+    ]
+  },
+  {
+    "id": "room-change",
+    "domain": "travel",
+    "level": "medium",
+    "title": "Xin đổi phòng yên tĩnh",
+    "titleEn": "Asking for a quieter room",
+    "turns": [
+      { "speaker": "Linh", "en": "Could I move to a room away from the lift?", "vi": "Chị cho em đổi sang phòng xa thang máy được không?" },
+      { "speaker": "An", "en": "Of course. Is the noise keeping you awake?", "vi": "Được em. Tiếng ồn làm em khó ngủ à?" },
+      { "speaker": "Linh", "en": "Yes, especially when people come back late.", "vi": "Vâng, nhất là khi có người về muộn." },
+      { "speaker": "An", "en": "There's a room at the end of the hall.", "vi": "Cuối hành lang còn một phòng đấy em." },
+      { "speaker": "Linh", "en": "Does it have the same view as this one?", "vi": "Phòng đó có cùng hướng nhìn với phòng này không chị?" },
+      { "speaker": "An", "en": "It faces the garden instead of the street.", "vi": "Phòng đó nhìn ra vườn thay vì ra phố em ạ." },
+      { "speaker": "Linh", "en": "That's even better. Is there an extra charge?", "vi": "Thế càng tốt. Em có phải trả thêm phí không?" },
+      { "speaker": "An", "en": "No, the room rate is exactly the same.", "vi": "Không em nhé, giá hai phòng bằng nhau." },
+      { "speaker": "Linh", "en": "How soon can I move my bags over?", "vi": "Bao giờ em có thể chuyển hành lý sang ạ?" },
+      { "speaker": "An", "en": "Right away. I'll bring you the new key.", "vi": "Ngay bây giờ được rồi. Chị mang chìa khóa mới cho em." }
+    ]
+  },
+  {
+    "id": "rent-bike",
+    "domain": "travel",
+    "level": "medium",
+    "title": "Thuê xe đạp",
+    "titleEn": "Renting a bike",
+    "turns": [
+      { "speaker": "Huy", "en": "I'd like to rent a bike for the afternoon.", "vi": "Anh muốn thuê xe đạp đi buổi chiều." },
+      { "speaker": "Nam", "en": "Are you planning to ride along the coast?", "vi": "Anh định đạp xe dọc bờ biển ạ?" },
+      { "speaker": "Huy", "en": "Yes. Is there a path all the way to the lighthouse?", "vi": "Ừ. Có đường xe đạp đến tận hải đăng không em?" },
+      { "speaker": "Nam", "en": "There is, but the last part is quite steep.", "vi": "Dạ có, nhưng đoạn cuối khá dốc." },
+      { "speaker": "Huy", "en": "Could I try a bike with more gears?", "vi": "Anh thử xe có nhiều số hơn được không?" },
+      { "speaker": "Nam", "en": "Sure. This one also comes with a helmet.", "vi": "Dạ được. Chiếc này còn có cả mũ bảo hiểm." },
+      { "speaker": "Huy", "en": "What time do I need to bring it back?", "vi": "Mấy giờ anh phải trả xe?" },
+      { "speaker": "Nam", "en": "Please return it by six, before we close.", "vi": "Anh trả trước khi bên em đóng cửa lúc sáu giờ nhé." },
+      { "speaker": "Huy", "en": "Could you mark the route on this map?", "vi": "Em đánh dấu đường đi trên bản đồ này giúp anh nhé?" },
+      { "speaker": "Nam", "en": "Of course. I'll mark a good rest stop too.", "vi": "Dạ được. Em đánh dấu luôn một chỗ nghỉ chân cho anh." }
+    ]
+  },
+  {
+    "id": "wrong-size",
+    "domain": "client",
+    "level": "medium",
+    "title": "Đổi áo không vừa",
+    "titleEn": "Exchanging a shirt",
+    "turns": [
+      { "speaker": "An", "en": "The shirt I ordered is a bit too tight.", "vi": "Chiếc áo chị đặt hơi chật em ạ." },
+      { "speaker": "Linh", "en": "Would you like to exchange it for a larger size?", "vi": "Chị có muốn đổi sang cỡ lớn hơn không ạ?" },
+      { "speaker": "An", "en": "Yes, if you still have it in green.", "vi": "Có, nếu bên em vẫn còn màu xanh lá." },
+      { "speaker": "Linh", "en": "Let me check. We have one left in large.", "vi": "Để em kiểm tra. Bên em còn một chiếc cỡ lớn." },
+      { "speaker": "An", "en": "Could you put it aside until tomorrow?", "vi": "Em để dành cho chị đến mai được không?" },
+      { "speaker": "Linh", "en": "Certainly. Do you still have the receipt?", "vi": "Dạ được. Chị còn giữ hóa đơn không ạ?" },
+      { "speaker": "An", "en": "I have a copy on my phone.", "vi": "Chị có bản điện tử trên điện thoại." },
+      { "speaker": "Linh", "en": "That's fine. Please leave the tags on the shirt.", "vi": "Như vậy là được rồi. Chị giữ nguyên nhãn áo nhé." },
+      { "speaker": "An", "en": "Can I try the new one on before I decide?", "vi": "Chị thử áo mới trước khi quyết định được không?" },
+      { "speaker": "Linh", "en": "Absolutely. I'll have it ready for you.", "vi": "Tất nhiên rồi. Em sẽ chuẩn bị sẵn cho chị." }
+    ]
+  },
+  {
+    "id": "quote",
+    "domain": "client",
+    "level": "medium",
+    "title": "Báo giá in tờ rơi",
+    "titleEn": "A quote for flyers",
+    "turns": [
+      { "speaker": "Huy", "en": "Could you quote me for five hundred flyers?", "vi": "Em báo giá cho anh năm trăm tờ rơi được không?" },
+      { "speaker": "Nam", "en": "Sure. Would you like both sides in color?", "vi": "Dạ được. Anh muốn in màu cả hai mặt ạ?" },
+      { "speaker": "Huy", "en": "Just the front. The back can be blank.", "vi": "Chỉ mặt trước thôi. Mặt sau để trống cũng được." },
+      { "speaker": "Nam", "en": "That comes to sixty dollars, including delivery.", "vi": "Tổng cộng là sáu mươi đô, gồm cả phí giao hàng anh nhé." },
+      { "speaker": "Huy", "en": "How long would it take to print them?", "vi": "In số đó mất bao lâu em?" },
+      { "speaker": "Nam", "en": "We need two days after you approve the design.", "vi": "Bên em cần hai ngày sau khi anh duyệt thiết kế." },
+      { "speaker": "Huy", "en": "Can I see a sample before you start?", "vi": "Anh xem bản mẫu trước khi bên em in được không?" },
+      { "speaker": "Nam", "en": "Yes, I'll send you a digital proof this afternoon.", "vi": "Dạ được, chiều nay em sẽ gửi anh bản in thử dạng điện tử." },
+      { "speaker": "Huy", "en": "Great. Please include the quote in the same email.", "vi": "Tốt quá. Em gửi kèm báo giá trong cùng email nhé." },
+      { "speaker": "Nam", "en": "Will do. I'll wait for your approval before printing.", "vi": "Vâng. Em sẽ đợi anh duyệt rồi mới in." }
+    ]
+  },
+  {
+    "id": "delivery-window",
+    "domain": "client",
+    "level": "medium",
+    "title": "Hẹn lại giờ giao hàng",
+    "titleEn": "Rescheduling a delivery",
+    "turns": [
+      { "speaker": "Mio", "en": "Our driver tried to reach you this morning.", "vi": "Sáng nay tài xế bên em đã cố liên lạc với anh." },
+      { "speaker": "Trung", "en": "Sorry, I was in a meeting. Did I miss the delivery?", "vi": "Anh xin lỗi, lúc đó anh đang họp. Anh lỡ chuyến giao hàng rồi à?" },
+      { "speaker": "Mio", "en": "Yes, but we can try again tomorrow.", "vi": "Dạ rồi, nhưng bên em có thể giao lại vào ngày mai." },
+      { "speaker": "Trung", "en": "Could you deliver it after I get home from work?", "vi": "Bên em giao sau khi anh đi làm về được không?" },
+      { "speaker": "Mio", "en": "Our last delivery window is from six to eight.", "vi": "Khung giờ giao cuối của bên em là từ sáu đến tám giờ tối." },
+      { "speaker": "Trung", "en": "That should work if the driver calls first.", "vi": "Giờ đó được đấy nếu tài xế gọi cho anh trước." },
+      { "speaker": "Mio", "en": "Is this still the best number to reach you on?", "vi": "Bên em vẫn nên liên hệ với anh qua số này đúng không ạ?" },
+      { "speaker": "Trung", "en": "Yes. Please ask the driver to use the side entrance.", "vi": "Đúng rồi. Em nhờ tài xế đi lối vào bên hông nhé." },
+      { "speaker": "Mio", "en": "I've added that to the delivery notes.", "vi": "Em đã thêm vào ghi chú giao hàng rồi ạ." },
+      { "speaker": "Trung", "en": "Thanks for arranging another visit so quickly.", "vi": "Cảm ơn em đã sắp xếp giao lại nhanh như vậy." }
+    ]
+  },
+  {
+    "id": "slow-page",
+    "domain": "it_interview",
+    "level": "medium",
+    "title": "Trang tải chậm",
+    "titleEn": "A slow page",
+    "turns": [
+      { "speaker": "Huy", "en": "Tell me about a performance problem you fixed.", "vi": "Em kể cho anh nghe về một vấn đề hiệu năng em từng xử lý nhé." },
+      { "speaker": "Nam", "en": "Our product page took six seconds to load.", "vi": "Trang sản phẩm bên em từng mất sáu giây để tải." },
+      { "speaker": "Huy", "en": "How did you find the cause?", "vi": "Em đã tìm nguyên nhân bằng cách nào?" },
+      { "speaker": "Nam", "en": "I checked the network panel in the browser.", "vi": "Em kiểm tra bảng theo dõi mạng trong trình duyệt." },
+      { "speaker": "Huy", "en": "What stood out when you looked at the requests?", "vi": "Khi xem các yêu cầu, em thấy điểm gì đáng chú ý?" },
+      { "speaker": "Nam", "en": "We were loading full-size images for every product.", "vi": "Bên em đang tải ảnh kích thước gốc cho từng sản phẩm." },
+      { "speaker": "Huy", "en": "What did you change to fix that?", "vi": "Em đã thay đổi gì để khắc phục?" },
+      { "speaker": "Nam", "en": "I replaced those images with smaller previews.", "vi": "Em thay các ảnh đó bằng ảnh xem trước nhỏ hơn." },
+      { "speaker": "Huy", "en": "How did you know the change worked?", "vi": "Làm sao em biết thay đổi đó có hiệu quả?" },
+      { "speaker": "Nam", "en": "I ran the same test again. It took two seconds.", "vi": "Em chạy lại cùng bài kiểm tra. Lần này chỉ mất hai giây." }
+    ]
+  },
+  {
+    "id": "code-review",
+    "domain": "it_interview",
+    "level": "medium",
+    "title": "Nhận góp ý khi duyệt mã",
+    "titleEn": "Handling code review feedback",
+    "turns": [
+      { "speaker": "An", "en": "How do you react to feedback on your code?", "vi": "Em phản ứng thế nào khi nhận góp ý về mã của mình?" },
+      { "speaker": "Linh", "en": "I try to understand the reason behind each comment.", "vi": "Em cố hiểu lý do đằng sau từng nhận xét." },
+      { "speaker": "An", "en": "Can you give me a recent example?", "vi": "Em cho chị một ví dụ gần đây được không?" },
+      { "speaker": "Linh", "en": "A teammate asked me to split a long function.", "vi": "Một đồng đội đề nghị em tách một hàm dài." },
+      { "speaker": "An", "en": "Did you agree with that suggestion?", "vi": "Em có đồng ý với đề xuất đó không?" },
+      { "speaker": "Linh", "en": "At first, I thought it would add extra work.", "vi": "Lúc đầu em nghĩ làm vậy sẽ tốn thêm công." },
+      { "speaker": "An", "en": "What made you change your mind?", "vi": "Điều gì khiến em đổi ý?" },
+      { "speaker": "Linh", "en": "We tried both versions and compared the tests.", "vi": "Bọn em thử cả hai phiên bản rồi so sánh các bài kiểm thử." },
+      { "speaker": "An", "en": "Which version was easier to test?", "vi": "Phiên bản nào dễ kiểm thử hơn vậy em?" },
+      { "speaker": "Linh", "en": "The shorter functions were much easier to test separately.", "vi": "Các hàm ngắn dễ kiểm thử riêng lẻ hơn nhiều chị ạ." }
+    ]
+  },
+  {
+    "id": "first-week",
+    "domain": "it_interview",
+    "level": "medium",
+    "title": "Tuần đầu ở nhóm mới",
+    "titleEn": "Joining a new team",
+    "turns": [
+      { "speaker": "Trung", "en": "How would you spend your first week on our team?", "vi": "Em sẽ làm gì trong tuần đầu vào nhóm của anh?" },
+      { "speaker": "Mio", "en": "I'd start by setting up the project locally.", "vi": "Em sẽ bắt đầu bằng việc thiết lập dự án trên máy." },
+      { "speaker": "Trung", "en": "What would you do if the setup guide was unclear?", "vi": "Nếu tài liệu hướng dẫn chưa rõ thì em làm gì?" },
+      { "speaker": "Mio", "en": "I'd ask a teammate to walk me through it.", "vi": "Em sẽ nhờ một đồng đội hướng dẫn từng bước." },
+      { "speaker": "Trung", "en": "How would you help the next person who joins?", "vi": "Em sẽ giúp người vào sau như thế nào?" },
+      { "speaker": "Mio", "en": "I'd update the guide with the steps I missed.", "vi": "Em sẽ bổ sung vào tài liệu những bước em đã bỏ sót." },
+      { "speaker": "Trung", "en": "What kind of task would you take on first?", "vi": "Đầu tiên em sẽ nhận loại nhiệm vụ nào?" },
+      { "speaker": "Mio", "en": "I'd pick a small bug that affects real users.", "vi": "Em sẽ chọn một lỗi nhỏ ảnh hưởng đến người dùng thực tế." },
+      { "speaker": "Trung", "en": "Why start with a bug instead of a new feature?", "vi": "Vì sao em bắt đầu với một lỗi thay vì tính năng mới?" },
+      { "speaker": "Mio", "en": "It helps me follow the code from start to finish.", "vi": "Việc đó giúp em lần theo mã từ đầu đến cuối." }
+    ]
+  }
+]

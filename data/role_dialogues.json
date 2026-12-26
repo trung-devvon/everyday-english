@@ -2,71 +2,256 @@
   {
     "id": "time-for-work",
     "domain": "daily",
+    "level": "easy",
     "title": "Tới giờ đi làm",
+    "titleEn": "Time for work",
     "turns": [
       { "speaker": "Mio", "en": "Are you going to work today?", "vi": "Hôm nay anh có đi làm không?" },
       { "speaker": "Trung", "en": "Yeah, I overslept.", "vi": "Có, anh ngủ quên mất." },
       { "speaker": "Mio", "en": "It's already nine. Text your boss and ask if you can come in late.", "vi": "Chín giờ rồi. Anh nhắn cho sếp xin đi trễ đi." },
       { "speaker": "Trung", "en": "I know. I'll text them now.", "vi": "Anh biết rồi. Để anh nhắn ngay." },
       { "speaker": "Mio", "en": "Don't skip breakfast, okay?", "vi": "Anh nhớ ăn sáng, đừng nhịn nhé." },
-      { "speaker": "Trung", "en": "I won't. I'll get ready now. I'll text you when I get to work.", "vi": "Anh nhớ rồi. Anh đi chuẩn bị đây. Tới công ty anh nhắn cho em nhé." }
+      { "speaker": "Trung", "en": "I won't. I'll get ready now. I'll text you when I get to work.", "vi": "Anh nhớ rồi. Anh đi chuẩn bị đây. Tới công ty anh nhắn cho em nhé." },
+      { "speaker": "Mio", "en": "I left a sandwich in your bag.", "vi": "Em để bánh mì trong túi của anh rồi đấy." },
+      { "speaker": "Trung", "en": "Thanks! That saves me a lot of time.", "vi": "Cảm ơn em! Thế là anh tiết kiệm được bao nhiêu thời gian." }
     ]
   },
   {
     "id": "dinner",
     "domain": "daily",
+    "level": "easy",
     "title": "Tối nay ăn gì?",
+    "titleEn": "What's for dinner?",
     "turns": [
       { "speaker": "Trung", "en": "What do you want for dinner?", "vi": "Tối nay em muốn ăn gì?" },
-      { "speaker": "Mio", "en": "How about fried rice?", "vi": "Cơm chiên thì sao anh?" },
-      { "speaker": "Trung", "en": "Sounds good. Do we have any eggs?", "vi": "Nghe được đấy. Nhà mình còn trứng không?" },
-      { "speaker": "Mio", "en": "Just one. Can you pick up some more?", "vi": "Còn một quả thôi. Anh mua thêm giúp em nhé?" }
+      { "speaker": "Mio", "en": "How about fried rice?", "vi": "Cơm chiên nhé anh?" },
+      { "speaker": "Trung", "en": "Sounds good. Do we have any eggs?", "vi": "Được đấy. Nhà mình còn trứng không em?" },
+      { "speaker": "Mio", "en": "Just one. Can you pick up some more?", "vi": "Còn một quả thôi. Anh mua thêm được không?" },
+      { "speaker": "Trung", "en": "Sure. Do we need anything else?", "vi": "Được chứ. Em cần gì nữa không?" },
+      { "speaker": "Mio", "en": "A few carrots, please.", "vi": "Anh mua thêm mấy củ cà rốt nhé." },
+      { "speaker": "Trung", "en": "I'll be home in ten minutes.", "vi": "Mười phút nữa anh về đến nhà." },
+      { "speaker": "Mio", "en": "Great! I'll start the rice now.", "vi": "Tốt quá! Em đi nấu cơm đây." }
+    ]
+  },
+  {
+    "id": "lost-keys",
+    "domain": "daily",
+    "level": "easy",
+    "title": "Tìm chìa khóa",
+    "titleEn": "Looking for the keys",
+    "turns": [
+      { "speaker": "Linh", "en": "Have you seen my keys?", "vi": "Chị có thấy chìa khóa của em không?" },
+      { "speaker": "An", "en": "Did you check your coat?", "vi": "Em tìm trong áo khoác chưa?" },
+      { "speaker": "Linh", "en": "Yes, the pockets are empty.", "vi": "Rồi chị ạ, các túi đều trống trơn." },
+      { "speaker": "An", "en": "What about the kitchen table?", "vi": "Thế còn trên bàn bếp thì sao em?" },
+      { "speaker": "Linh", "en": "I only see your phone there.", "vi": "Em chỉ thấy điện thoại của chị thôi." },
+      { "speaker": "An", "en": "Look under the newspaper.", "vi": "Em thử nhìn dưới tờ báo xem." },
+      { "speaker": "Linh", "en": "Here they are! Thanks!", "vi": "Đây rồi! Em cảm ơn chị!" },
+      { "speaker": "An", "en": "Let's go. The bus is here.", "vi": "Đi thôi em. Xe buýt đến rồi." }
     ]
   },
   {
     "id": "meeting-room",
     "domain": "company",
+    "level": "easy",
     "title": "Đổi phòng họp",
+    "titleEn": "Switching meeting rooms",
     "turns": [
-      { "speaker": "Mio", "en": "Are we still meeting in Room A?", "vi": "Mình vẫn họp ở phòng A à anh?" },
-      { "speaker": "Trung", "en": "No, we moved to Room B.", "vi": "Không, mình chuyển sang phòng B rồi." },
+      { "speaker": "Mio", "en": "Are we still meeting in Room A?", "vi": "Mình vẫn họp ở phòng A hả anh?" },
+      { "speaker": "Trung", "en": "No, we moved to Room B.", "vi": "Không, mình chuyển sang phòng B rồi em." },
       { "speaker": "Mio", "en": "Does everyone know?", "vi": "Mọi người biết hết chưa anh?" },
-      { "speaker": "Trung", "en": "Yes, I just told the team.", "vi": "Rồi, anh vừa báo cho cả nhóm." }
+      { "speaker": "Trung", "en": "Yes, I just told the team.", "vi": "Rồi, anh vừa báo cho cả nhóm." },
+      { "speaker": "Mio", "en": "Is the new room upstairs?", "vi": "Phòng mới ở trên lầu hả anh?" },
+      { "speaker": "Trung", "en": "Yes, next to the kitchen.", "vi": "Ừ, ngay cạnh bếp đó em." },
+      { "speaker": "Mio", "en": "I'll bring my laptop.", "vi": "Em sẽ mang máy tính theo." },
+      { "speaker": "Trung", "en": "Good. I'll set up the screen.", "vi": "Tốt rồi. Anh sẽ chuẩn bị màn hình." }
     ]
   },
   {
     "id": "check-report",
     "domain": "company",
+    "level": "easy",
     "title": "Nhờ xem báo cáo",
+    "titleEn": "Checking a report",
     "turns": [
-      { "speaker": "Trung", "en": "Do you have a minute?", "vi": "Em rảnh một chút không?" },
-      { "speaker": "Mio", "en": "Sure. What's up?", "vi": "Có ạ. Chuyện gì thế anh?" },
-      { "speaker": "Trung", "en": "Can you check these numbers for me?", "vi": "Em kiểm tra giúp anh mấy con số này nhé?" },
-      { "speaker": "Mio", "en": "Of course. Send me the report.", "vi": "Được chứ. Anh gửi báo cáo cho em đi." }
+      { "speaker": "Trung", "en": "Do you have a minute?", "vi": "Em có rảnh một chút không?" },
+      { "speaker": "Mio", "en": "Sure. What's up?", "vi": "Có anh. Có chuyện gì vậy?" },
+      { "speaker": "Trung", "en": "Can you check these numbers for me?", "vi": "Em kiểm tra giúp anh mấy con số này được không?" },
+      { "speaker": "Mio", "en": "Of course. Send me the report.", "vi": "Được chứ. Anh gửi báo cáo cho em đi." },
+      { "speaker": "Trung", "en": "I just sent it by email.", "vi": "Anh vừa gửi qua email rồi." },
+      { "speaker": "Mio", "en": "Which page should I check?", "vi": "Em cần kiểm tra trang nào?" },
+      { "speaker": "Trung", "en": "Page five, under sales.", "vi": "Trang năm, ở mục doanh số em nhé." },
+      { "speaker": "Mio", "en": "I'll check it before lunch.", "vi": "Em sẽ kiểm tra trước giờ ăn trưa." }
+    ]
+  },
+  {
+    "id": "printer",
+    "domain": "company",
+    "level": "easy",
+    "title": "Máy in hết giấy",
+    "titleEn": "Out of paper",
+    "turns": [
+      { "speaker": "Nam", "en": "The printer isn't working.", "vi": "Máy in không chạy anh ạ." },
+      { "speaker": "Huy", "en": "Is there any paper left?", "vi": "Trong máy còn giấy không em?" },
+      { "speaker": "Nam", "en": "No, the tray is empty.", "vi": "Không anh ạ, khay giấy trống rồi." },
+      { "speaker": "Huy", "en": "There's a box by my desk.", "vi": "Có một hộp giấy cạnh bàn anh đấy." },
+      { "speaker": "Nam", "en": "Can I use this white paper?", "vi": "Em dùng giấy trắng này được không?" },
+      { "speaker": "Huy", "en": "Yes. Put it in the bottom tray.", "vi": "Được. Em cho vào khay dưới nhé." },
+      { "speaker": "Nam", "en": "It's working now!", "vi": "Máy chạy rồi anh ơi!" },
+      { "speaker": "Huy", "en": "Great. Can you print a copy for me too?", "vi": "Tốt quá. Em in giúp anh một bản nữa nhé?" }
     ]
   },
   {
     "id": "train-platform",
     "domain": "travel",
+    "level": "easy",
     "title": "Tìm sân ga",
+    "titleEn": "Finding the platform",
     "turns": [
-      { "speaker": "Mio", "en": "Which platform do we need?", "vi": "Mình ra sân ga số mấy anh?" },
-      { "speaker": "Trung", "en": "Platform three. It's over there.", "vi": "Sân ga số ba. Ở đằng kia kìa." },
-      { "speaker": "Mio", "en": "Do we have time for coffee?", "vi": "Mình có kịp uống cà phê không?" },
-      { "speaker": "Trung", "en": "Sure, we've got twenty minutes.", "vi": "Kịp chứ, mình còn hai mươi phút." }
+      { "speaker": "Mio", "en": "Which platform do we need?", "vi": "Mình cần đến sân ga nào vậy anh?" },
+      { "speaker": "Trung", "en": "Platform three. It's over there.", "vi": "Sân ga số ba. Ở đằng kia kìa em." },
+      { "speaker": "Mio", "en": "Do we have time for coffee?", "vi": "Mình còn thời gian uống cà phê không anh?" },
+      { "speaker": "Trung", "en": "Sure, we've got twenty minutes.", "vi": "Có chứ, mình còn hai mươi phút mà em." },
+      { "speaker": "Mio", "en": "I'll get two coffees.", "vi": "Để em đi mua hai ly cà phê." },
+      { "speaker": "Trung", "en": "I'll wait here with the bags.", "vi": "Anh sẽ trông hành lý ở đây." },
+      { "speaker": "Mio", "en": "Do you want milk in yours?", "vi": "Anh có muốn thêm sữa không?" },
+      { "speaker": "Trung", "en": "Just a little, please.", "vi": "Cho anh một chút thôi nhé." }
     ]
   },
   {
     "id": "take-photo",
     "domain": "travel",
+    "level": "easy",
     "title": "Chụp ảnh bên biển",
+    "titleEn": "A photo by the sea",
     "turns": [
-      { "speaker": "Trung", "en": "Want a photo by the water?", "vi": "Em muốn chụp ảnh sát mép nước không?" },
-      { "speaker": "Mio", "en": "Yes! Can you get the sunset in the shot?", "vi": "Có, anh lấy cả cảnh hoàng hôn vào ảnh nhé?" },
-      { "speaker": "Trung", "en": "Sure. Take a step to your left.", "vi": "Được. Em bước sang trái một bước đi." },
-      { "speaker": "Mio", "en": "Like this?", "vi": "Như thế này à anh?" },
-      { "speaker": "Trung", "en": "Perfect. Smile!", "vi": "Chuẩn rồi. Cười nào!" },
-      { "speaker": "Mio", "en": "Let me see!", "vi": "Cho em xem với!" }
+      { "speaker": "Trung", "en": "Want a photo by the water?", "vi": "Em muốn chụp một tấm sát mép nước không?" },
+      { "speaker": "Mio", "en": "Yes! Can you get the sunset in the shot?", "vi": "Có chứ! Anh chụp sao cho thấy cả hoàng hôn nhé?" },
+      { "speaker": "Trung", "en": "Sure. Take a step to your left.", "vi": "Được. Em bước sang trái một bước nhé." },
+      { "speaker": "Mio", "en": "Like this?", "vi": "Thế này hả anh?" },
+      { "speaker": "Trung", "en": "Perfect. Smile!", "vi": "Đẹp rồi. Em cười lên nào!" },
+      { "speaker": "Mio", "en": "Let me see!", "vi": "Cho em xem với!" },
+      { "speaker": "Trung", "en": "Here you go. Do you like it?", "vi": "Đây này. Em thích không?" },
+      { "speaker": "Mio", "en": "I love it! Now it's your turn.", "vi": "Em thích lắm! Giờ đến lượt anh đấy." }
+    ]
+  },
+  {
+    "id": "hotel-bags",
+    "domain": "travel",
+    "level": "easy",
+    "title": "Gửi hành lý ở khách sạn",
+    "titleEn": "Leaving bags at the hotel",
+    "turns": [
+      { "speaker": "An", "en": "Can I leave my bags here?", "vi": "Chị gửi hành lý ở đây được không em?" },
+      { "speaker": "Linh", "en": "Of course. How many bags do you have?", "vi": "Dạ được. Chị có mấy túi ạ?" },
+      { "speaker": "An", "en": "Two bags and a small suitcase.", "vi": "Chị có hai túi và một va li nhỏ." },
+      { "speaker": "Linh", "en": "When will you be back?", "vi": "Khi nào chị quay lại ạ?" },
+      { "speaker": "An", "en": "Around four this afternoon.", "vi": "Khoảng bốn giờ chiều nay em nhé." },
+      { "speaker": "Linh", "en": "Here's your ticket. Please keep it safe.", "vi": "Em gửi chị phiếu nhận đồ. Chị giữ kỹ nhé." },
+      { "speaker": "An", "en": "Do I need to show my passport too?", "vi": "Chị có cần đưa cả hộ chiếu không?" },
+      { "speaker": "Linh", "en": "No, just bring this ticket.", "vi": "Dạ không, chị chỉ cần mang phiếu này thôi." }
+    ]
+  },
+  {
+    "id": "sample-colors",
+    "domain": "client",
+    "level": "easy",
+    "title": "Chọn màu mẫu",
+    "titleEn": "Choosing a color",
+    "turns": [
+      { "speaker": "An", "en": "Do you have this bag in blue?", "vi": "Bên em có túi này màu xanh dương không?" },
+      { "speaker": "Linh", "en": "Yes. Would you like to see it?", "vi": "Dạ có. Chị muốn xem không ạ?" },
+      { "speaker": "An", "en": "Yes, please. Is it the same size?", "vi": "Cho chị xem nhé. Có cùng kích cỡ không em?" },
+      { "speaker": "Linh", "en": "Yes, but it has an extra pocket.", "vi": "Dạ cùng cỡ, nhưng có thêm một ngăn ạ." },
+      { "speaker": "An", "en": "How much is it?", "vi": "Túi này giá bao nhiêu em?" },
+      { "speaker": "Linh", "en": "It's twenty dollars.", "vi": "Dạ hai mươi đô ạ." },
+      { "speaker": "An", "en": "I'll take the blue one.", "vi": "Chị lấy chiếc màu xanh nhé." },
+      { "speaker": "Linh", "en": "I'll wrap it for you.", "vi": "Để em gói lại cho chị." }
+    ]
+  },
+  {
+    "id": "order-status",
+    "domain": "client",
+    "level": "easy",
+    "title": "Hỏi về đơn hàng",
+    "titleEn": "Checking an order",
+    "turns": [
+      { "speaker": "Huy", "en": "Has my order left the store?", "vi": "Đơn của anh đã rời cửa hàng chưa em?" },
+      { "speaker": "Nam", "en": "May I have your order number?", "vi": "Anh cho em xin mã đơn hàng nhé?" },
+      { "speaker": "Huy", "en": "It's number forty.", "vi": "Mã đơn của anh là số bốn mươi." },
+      { "speaker": "Nam", "en": "Thanks. It's on the way.", "vi": "Em cảm ơn anh. Đơn đang được giao rồi ạ." },
+      { "speaker": "Huy", "en": "Will it arrive today?", "vi": "Hôm nay hàng có tới không em?" },
+      { "speaker": "Nam", "en": "Yes, before six this evening.", "vi": "Dạ có, trước sáu giờ chiều nay." },
+      { "speaker": "Huy", "en": "Can the driver call me first?", "vi": "Tài xế gọi cho anh trước được không?" },
+      { "speaker": "Nam", "en": "Sure. I'll leave a note.", "vi": "Dạ được. Em sẽ ghi chú lại." }
+    ]
+  },
+  {
+    "id": "book-call",
+    "domain": "client",
+    "level": "easy",
+    "title": "Hẹn cuộc gọi",
+    "titleEn": "Scheduling a call",
+    "turns": [
+      { "speaker": "Mio", "en": "Can we call you tomorrow?", "vi": "Ngày mai bên em gọi cho anh được không?" },
+      { "speaker": "Trung", "en": "Sure. What time?", "vi": "Được chứ. Mấy giờ vậy em?" },
+      { "speaker": "Mio", "en": "Is ten in the morning okay?", "vi": "Mười giờ sáng được không anh?" },
+      { "speaker": "Trung", "en": "I have a meeting at ten.", "vi": "Mười giờ anh có cuộc họp." },
+      { "speaker": "Mio", "en": "How about two in the afternoon?", "vi": "Vậy hai giờ chiều thì sao anh?" },
+      { "speaker": "Trung", "en": "That works for me.", "vi": "Giờ đó anh rảnh." },
+      { "speaker": "Mio", "en": "I'll send you a reminder.", "vi": "Em sẽ gửi lời nhắc cho anh." },
+      { "speaker": "Trung", "en": "Thanks. Talk to you tomorrow.", "vi": "Cảm ơn em. Mai mình nói chuyện nhé." }
+    ]
+  },
+  {
+    "id": "first-app",
+    "domain": "it_interview",
+    "level": "easy",
+    "title": "Ứng dụng đầu tay",
+    "titleEn": "Your first app",
+    "turns": [
+      { "speaker": "Huy", "en": "What was your first app?", "vi": "Ứng dụng đầu tiên em làm là gì?" },
+      { "speaker": "Nam", "en": "I made a simple shopping list.", "vi": "Em làm một danh sách mua sắm đơn giản." },
+      { "speaker": "Huy", "en": "Who used it?", "vi": "Ai đã dùng ứng dụng đó vậy em?" },
+      { "speaker": "Nam", "en": "My family used it every week.", "vi": "Gia đình em dùng hằng tuần." },
+      { "speaker": "Huy", "en": "Could you share a list?", "vi": "Em có thể chia sẻ danh sách không?" },
+      { "speaker": "Nam", "en": "Yes, by email.", "vi": "Dạ được, qua email ạ." },
+      { "speaker": "Huy", "en": "What did you learn?", "vi": "Em đã học được gì?" },
+      { "speaker": "Nam", "en": "I learned how to save data.", "vi": "Em học được cách lưu dữ liệu." }
+    ]
+  },
+  {
+    "id": "team-tools",
+    "domain": "it_interview",
+    "level": "easy",
+    "title": "Công cụ làm việc nhóm",
+    "titleEn": "Team tools",
+    "turns": [
+      { "speaker": "An", "en": "Do you use Git at work?", "vi": "Em có dùng Git khi đi làm không?" },
+      { "speaker": "Linh", "en": "Yes, I use it every day.", "vi": "Dạ có, em dùng hằng ngày." },
+      { "speaker": "An", "en": "How big is your team?", "vi": "Nhóm của em có bao nhiêu người?" },
+      { "speaker": "Linh", "en": "There are five of us.", "vi": "Nhóm em có năm người." },
+      { "speaker": "An", "en": "Who checks your code?", "vi": "Ai xem lại mã của em?" },
+      { "speaker": "Linh", "en": "Another developer on my team.", "vi": "Một lập trình viên khác trong nhóm em ạ." },
+      { "speaker": "An", "en": "Do you check their work too?", "vi": "Em cũng xem lại mã của họ chứ?" },
+      { "speaker": "Linh", "en": "Yes, we take turns.", "vi": "Dạ có, bọn em thay phiên nhau." }
+    ]
+  },
+  {
+    "id": "study-code",
+    "domain": "it_interview",
+    "level": "easy",
+    "title": "Học lập trình",
+    "titleEn": "Learning to code",
+    "turns": [
+      { "speaker": "Mio", "en": "Which language did you learn first?", "vi": "Anh học ngôn ngữ lập trình nào đầu tiên?" },
+      { "speaker": "Trung", "en": "I started with Python.", "vi": "Anh bắt đầu với Python." },
+      { "speaker": "Mio", "en": "Why did you choose it?", "vi": "Vì sao anh chọn ngôn ngữ đó?" },
+      { "speaker": "Trung", "en": "The code was easy to read.", "vi": "Vì anh thấy mã dễ đọc." },
+      { "speaker": "Mio", "en": "Did you take a class?", "vi": "Anh có đi học lớp nào không?" },
+      { "speaker": "Trung", "en": "No, I watched videos at home.", "vi": "Không, anh xem video ở nhà." },
+      { "speaker": "Mio", "en": "How did you practice?", "vi": "Anh luyện tập bằng cách nào?" },
+      { "speaker": "Trung", "en": "I wrote a small game.", "vi": "Anh viết một trò chơi nhỏ." }
     ]
   }
 ]

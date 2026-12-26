@@ -21,7 +21,7 @@ function AppRoutes() {
       : pathname.startsWith('/luyen-viet')
         ? 'Từ ý đến lời · Everyday English'
         : pathname.startsWith('/hoi-thoai')
-          ? 'Hội thoại theo vai · Everyday English'
+          ? 'Luyện hội thoại · Everyday English'
           : 'Everyday English'
     window.scrollTo(0, 0)
   }, [pathname])

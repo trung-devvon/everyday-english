@@ -7,8 +7,9 @@ import { useFlashcardProgress } from './progress-store'
 import { useSpeech } from '@/features/audio/speech'
 import { DictionaryButton } from '@/features/dictionary/dictionary'
 import { BookmarkButton } from '@/features/notebook/bookmark'
+import { cardGoal } from '@/features/today/plan'
 import { FlipCard } from './flip-card'
-import { applyRating, dayMs, getReviewQueue, reviewIntervals } from './review-schedule'
+import { applyRating, dayMs, getDailyReviewSession, getReviewQueue, reviewIntervals } from './review-schedule'
 
 const controlClass = 'cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm motion-reduce:transition-none disabled:pointer-events-auto disabled:cursor-not-allowed disabled:shadow-none'
 
@@ -106,16 +107,21 @@ export function RatingButtons({ intervals, rateCard, busy = false }) {
   )
 }
 
-function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, onReviewed }) {
+function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, dailyPlan, onReviewed }) {
   const updateProgress = useFlashcardProgress(state => state.update)
   const [showAnswer, setShowAnswer] = useState(false)
   const [mode, setMode] = useState('smart')
-  const [session, setSession] = useState(() => getReviewQueue(deck, progress, now).session)
+  const [session, setSession] = useState(() => dailyPlan
+    ? getDailyReviewSession(deck, progress, now, dailyPlan.cards, cardGoal)
+    : getReviewQueue(deck, progress, now).session)
   const [completed, setCompleted] = useState(0)
   const [feedback, setFeedback] = useState('')
   const flipButton = useRef(null)
   const summaryHeading = useRef(null)
-  const activeId = mode === 'smart' ? session[0] : (progress.positions?.[kind] ?? progress.currentId)
+  const remaining = dailyPlan
+    ? session.filter(id => !dailyPlan.cards.includes(id)).slice(0, cardGoal - dailyPlan.cards.length)
+    : session
+  const activeId = mode === 'smart' ? remaining[0] : (progress.positions?.[kind] ?? progress.currentId)
   const position = Math.max(0, deck.findIndex(({ card }) => card.id === activeId))
   const { card, example } = deck[position]
   const rememberedCount = deck.filter(({ card }) => progress.rememberedIds.includes(card.id)).length
@@ -143,8 +149,11 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, o
     })
     setNow(time)
     if (mode === 'smart') {
-      setSession(current => rating === 'again' ? [...current.slice(1), id] : current.slice(1))
-      if (rating !== 'again') setCompleted(count => count + 1)
+      setSession(current => {
+        const rest = current.filter(item => item !== id)
+        return rating === 'again' ? [...rest, id] : rest
+      })
+      if (!dailyPlan && rating !== 'again') setCompleted(count => count + 1)
     }
     setShowAnswer(false)
     setFeedback(rating === 'again'
@@ -162,14 +171,22 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, o
 
   return (
     <>
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    {dailyPlan ? (
+      <p className="mb-4 text-sm font-bold tabular-nums" aria-live="polite">Đã ôn {dailyPlan.cards.length}/{cardGoal} thẻ hôm nay</p>
+    ) : <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Chế độ ôn tập">
         <Button type="button" variant="outline" aria-pressed={mode === 'smart'} className={`${controlClass} aria-pressed:bg-primary`} onClick={() => { if (mode !== 'smart') beginSession() }}>Theo lịch</Button>
         <Button type="button" variant="outline" aria-pressed={mode === 'browse'} className={`${controlClass} aria-pressed:bg-secondary`} onClick={() => { setMode('browse'); setShowAnswer(false); setFeedback('') }}>Duyệt bộ thẻ</Button>
       </div>
       {mode === 'smart' && <span className="text-sm font-semibold" aria-live="polite">{completed} thẻ đã xếp lịch trong lượt này</span>}
-    </div>
-    {mode === 'smart' && session.length === 0 ? (
+    </div>}
+    {dailyPlan && remaining.length === 0 ? (
+      <div className="rounded-sm border-2 border-border bg-primary p-6 shadow-hard-sm">
+        <h3 ref={summaryHeading} tabIndex={-1} className="text-xl font-black">
+          {dailyPlan.cards.length >= cardGoal ? 'Đã hoàn thành mục tiêu ôn thẻ hôm nay' : 'Chặng này đã hết thẻ chưa ôn hôm nay'}
+        </h3>
+      </div>
+    ) : mode === 'smart' && remaining.length === 0 ? (
       <div className="rounded-sm border-2 border-border bg-primary p-6 shadow-hard-sm">
         <h3 ref={summaryHeading} tabIndex={-1} className="text-xl font-black">{queue.count ? 'Sẵn sàng cho lượt tiếp theo' : 'Bạn đã theo kịp lịch ôn'}</h3>
         <p className="mt-2 text-sm">{queue.count ? `Còn ${queue.count} thẻ sẵn sàng để ôn.` : Number.isFinite(queue.nextDueAt) ? `Thẻ tiếp theo đến hạn lúc ${reviewDate.format(queue.nextDueAt)}.` : 'Bạn có thể mở bộ thẻ để ôn thêm.'}</p>
@@ -187,7 +204,7 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, o
               <Badge variant="outline" className="rounded-sm border-border bg-card">{card.word ? 'Từ vựng' : 'Cụm từ'}</Badge>
               <BookmarkButton id={card.id} label={card.word ?? card.phrase} />
             </div>
-            <span className="text-sm font-bold tabular-nums" aria-live="polite">{mode === 'smart' ? `Còn ${session.length} thẻ trong lượt` : `Thẻ ${position + 1} / ${deck.length}`}</span>
+            <span className="text-sm font-bold tabular-nums" aria-live="polite">{mode === 'smart' ? `Còn ${remaining.length} thẻ trong lượt` : `Thẻ ${position + 1} / ${deck.length}`}</span>
           </div>
           <FlipCard buttonRef={flipButton} flipped={showAnswer} onFlip={() => setShowAnswer(value => !value)}
             term={card.word ?? card.phrase} meaning={card.meaning_vi} ipa={card.ipa} example={example} />
@@ -223,7 +240,7 @@ function FlashcardDeck({ deck, kind, storageKey, progress, now, setNow, queue, o
   )
 }
 
-export function Flashcards({ week, day, situations, initialKind = 'word', scheduledOnly = false, onReviewed }) {
+export function Flashcards({ week, day, situations, initialKind = 'word', scheduledOnly = false, dailyPlan, onReviewed }) {
   const [kind, setKind] = useState(initialKind)
   const [now, setNow] = useState(Date.now)
   const storageKey = `everyday-english:flashcards:${week}:${day}`
@@ -239,6 +256,7 @@ export function Flashcards({ week, day, situations, initialKind = 'word', schedu
     phrase: getReviewQueue(groups.phrase, progress, now),
   }
   const nextDueAt = queues ? Math.min(queues.word.nextDueAt, queues.phrase.nextDueAt) : Infinity
+  const selectedDeck = dailyPlan ? deck : groups[kind]
 
   useEffect(() => {
     void loadProgress(storageKey)
@@ -255,15 +273,15 @@ export function Flashcards({ week, day, situations, initialKind = 'word', schedu
   return (
     <section id="flashcards" aria-labelledby="flashcard-heading" tabIndex={-1} className="mt-8 scroll-mt-4">
       <h2 id="flashcard-heading" className="text-xl font-bold tracking-tight sm:text-2xl">Ôn thẻ</h2>
-      <div role="group" aria-label="Bộ thẻ" className="mt-3 mb-5 grid max-w-md grid-cols-2 gap-2 rounded-sm border-2 border-border bg-muted p-1.5">
+      {!dailyPlan && <div role="group" aria-label="Bộ thẻ" className="mt-3 mb-5 grid max-w-md grid-cols-2 gap-2 rounded-sm border-2 border-border bg-muted p-1.5">
         {[['word', 'Từ vựng'], ['phrase', 'Cụm từ']].filter(([id]) => !scheduledOnly || groups[id].length).map(([id, label]) => (
           <Button key={id} type="button" variant="ghost" aria-pressed={kind === id} className="h-auto min-h-12 cursor-pointer flex-col gap-0.5 rounded-sm border-2 border-transparent font-bold aria-pressed:border-border aria-pressed:bg-primary" onClick={() => setKind(id)}>
             <span>{label}</span>
             {queues && <span className="text-xs font-medium text-muted-foreground">{queues[id].count} thẻ sẵn sàng</span>}
           </Button>
         ))}
-      </div>
-      {progress ? groups[kind].length ? <FlashcardDeck key={kind} deck={groups[kind]} kind={kind} storageKey={storageKey} progress={progress} now={now} setNow={setNow} queue={queues[kind]} onReviewed={onReviewed} /> : (
+      </div>}
+      {progress ? selectedDeck.length ? <FlashcardDeck key={dailyPlan?.date ?? kind} deck={selectedDeck} kind={kind} storageKey={storageKey} progress={progress} now={now} setNow={setNow} queue={dailyPlan ? { nextDueAt } : queues[kind]} dailyPlan={dailyPlan} onReviewed={onReviewed} /> : (
         <p className="rounded-sm border-2 border-border bg-card p-4">Chặng này chưa có thẻ trong bộ đã chọn.</p>
       ) : (
         <p role="status" className="min-h-52 rounded-sm border-2 border-border bg-card p-4">Đang mở tiến độ ôn tập…</p>

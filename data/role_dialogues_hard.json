@@ -1,0 +1,317 @@
+[
+  {
+    "id": "repair-visit",
+    "domain": "daily",
+    "level": "hard",
+    "title": "Hẹn thợ khi cả hai đều bận",
+    "titleEn": "Fitting in a repair visit",
+    "turns": [
+      { "speaker": "Mio", "en": "The plumber can come tomorrow, but only between ten and two.", "vi": "Mai thợ sửa ống nước đến được, nhưng chỉ trong khoảng mười giờ đến hai giờ anh ạ." },
+      { "speaker": "Trung", "en": "That's awkward. I'm supposed to be at the office all day.", "vi": "Khó nhỉ. Theo lịch thì mai anh phải ở văn phòng cả ngày." },
+      { "speaker": "Mio", "en": "I could work from home unless they move my presentation again.", "vi": "Em có thể làm ở nhà, trừ khi họ lại dời buổi thuyết trình của em." },
+      { "speaker": "Trung", "en": "Would it be easier if I took the morning off instead?", "vi": "Nếu anh xin nghỉ buổi sáng thì có tiện hơn không?" },
+      { "speaker": "Mio", "en": "Only if he can narrow it down to a two-hour window.", "vi": "Chỉ tiện nếu bác thợ có thể thu hẹp khung giờ xuống còn hai tiếng thôi anh." },
+      { "speaker": "Trung", "en": "I'll call and see whether he can make us his first stop.", "vi": "Để anh gọi xem bác ấy có thể ghé nhà mình đầu tiên không." },
+      { "speaker": "Mio", "en": "While you're at it, could you mention the dripping tap as well?", "vi": "Tiện thể anh nói luôn về cái vòi nước bị rỉ nhé?" },
+      { "speaker": "Trung", "en": "Sure. Do you remember when it started leaking?", "vi": "Ừ. Em nhớ vòi bắt đầu rỉ từ khi nào không?" },
+      { "speaker": "Mio", "en": "Right after we had the washing machine installed, oddly enough.", "vi": "Lạ là ngay sau khi mình lắp máy giặt đấy anh." },
+      { "speaker": "Trung", "en": "He's just confirmed he'll be here by half past ten.", "vi": "Bác ấy vừa xác nhận muộn nhất là mười giờ rưỡi sẽ đến em ạ." },
+      { "speaker": "Mio", "en": "Then I can take over at noon if he hasn't finished by then.", "vi": "Vậy đến trưa em sẽ trông nhà thay anh nếu lúc đó bác ấy chưa xong." },
+      { "speaker": "Trung", "en": "Perfect. I'll leave a note with everything he needs to check.", "vi": "Tốt rồi. Anh sẽ ghi lại hết những chỗ bác ấy cần kiểm tra." }
+    ]
+  },
+  {
+    "id": "shared-budget",
+    "domain": "daily",
+    "level": "hard",
+    "title": "Góp tiền đi chơi chung",
+    "titleEn": "Splitting the cost of a trip",
+    "turns": [
+      { "speaker": "An", "en": "Before we book anything, can we agree on a budget for the weekend?", "vi": "Trước khi đặt gì, mình thống nhất ngân sách cuối tuần được không em?" },
+      { "speaker": "Linh", "en": "I'd rather keep it under a hundred dollars each, including meals.", "vi": "Em muốn giới hạn dưới một trăm đô mỗi người, tính cả tiền ăn." },
+      { "speaker": "An", "en": "That rules out the hotel we looked at yesterday, then.", "vi": "Vậy là mình phải loại khách sạn xem hôm qua rồi em." },
+      { "speaker": "Linh", "en": "Unless we share a room and take the early bus instead of the train.", "vi": "Trừ khi mình ở chung phòng và đi xe buýt sớm thay vì đi tàu chị ạ." },
+      { "speaker": "An", "en": "Would you be comfortable sharing a room with two separate beds?", "vi": "Em có thấy thoải mái khi ở chung phòng có hai giường riêng không?" },
+      { "speaker": "Linh", "en": "Absolutely. I'd sooner spend the difference on a good dinner.", "vi": "Thoải mái chứ chị. Em thích dùng khoản chênh lệch để ăn một bữa ngon hơn." },
+      { "speaker": "An", "en": "The hotel wants a deposit, which I can cover for now.", "vi": "Khách sạn yêu cầu đặt cọc, chị có thể ứng trước khoản đó." },
+      { "speaker": "Linh", "en": "If you do that, I'll pay for both bus tickets up front.", "vi": "Nếu chị ứng tiền cọc thì em sẽ trả trước tiền vé xe cho cả hai." },
+      { "speaker": "An", "en": "Let's keep the receipts so we can settle up on Sunday.", "vi": "Mình giữ hóa đơn để Chủ nhật tính lại với nhau nhé em." },
+      { "speaker": "Linh", "en": "Should we set a little aside in case the weather turns bad?", "vi": "Mình có nên để riêng một ít phòng khi trời trở xấu không chị?" },
+      { "speaker": "An", "en": "Good thinking. A taxi back could easily cost us another twenty.", "vi": "Em tính thế hay đấy. Đi taxi về có khi tốn thêm hai mươi đô." },
+      { "speaker": "Linh", "en": "I'll put that in the budget before I buy the tickets.", "vi": "Em sẽ tính khoản đó vào ngân sách trước khi mua vé." }
+    ]
+  },
+  {
+    "id": "lend-bike",
+    "domain": "daily",
+    "level": "hard",
+    "title": "Mượn xe lâu hơn dự kiến",
+    "titleEn": "Keeping a borrowed bike longer",
+    "turns": [
+      { "speaker": "Nam", "en": "Would you mind if I held on to your bike for another couple of days?", "vi": "Anh có phiền nếu em giữ xe đạp của anh thêm vài hôm không?" },
+      { "speaker": "Huy", "en": "I was counting on having it back for my ride on Saturday.", "vi": "Anh đang tính lấy lại xe để đạp vào thứ Bảy." },
+      { "speaker": "Nam", "en": "The shop said mine would be ready today, but a part hasn't arrived.", "vi": "Cửa hàng bảo hôm nay sửa xong xe em, nhưng có một linh kiện chưa về." },
+      { "speaker": "Huy", "en": "Could you get by without it on Saturday morning at least?", "vi": "Ít nhất sáng thứ Bảy em xoay xở mà không có xe được không?" },
+      { "speaker": "Nam", "en": "I could take the bus to work if you picked it up on Friday night.", "vi": "Em có thể đi xe buýt đến chỗ làm nếu tối thứ Sáu anh qua lấy xe." },
+      { "speaker": "Huy", "en": "That works, provided you don't mind me coming by after nine.", "vi": "Được đấy, miễn là em không ngại anh ghé sau chín giờ." },
+      { "speaker": "Nam", "en": "That's fine. I owe you a new light, by the way.", "vi": "Không sao anh. À, em còn nợ anh một cái đèn mới." },
+      { "speaker": "Huy", "en": "What happened to the one that was on the handlebars?", "vi": "Cái đèn gắn trên ghi đông bị sao vậy em?" },
+      { "speaker": "Nam", "en": "The clip snapped when I was trying to adjust the angle.", "vi": "Cái kẹp bị gãy khi em đang chỉnh góc chiếu." },
+      { "speaker": "Huy", "en": "Don't worry about replacing the whole thing. I've got a spare clip.", "vi": "Em khỏi phải thay cả bộ. Anh có sẵn một cái kẹp dự phòng." },
+      { "speaker": "Nam", "en": "In that case, let me at least clean the bike before you come over.", "vi": "Vậy ít nhất cũng để em rửa xe trước khi anh đến nhé." },
+      { "speaker": "Huy", "en": "I'd appreciate that. You're welcome to borrow it again on Sunday.", "vi": "Anh cảm ơn em nhé. Chủ nhật em cứ mượn xe tiếp nếu cần." }
+    ]
+  },
+  {
+    "id": "scope-cut",
+    "domain": "company",
+    "level": "hard",
+    "title": "Chốt phạm vi ra mắt",
+    "titleEn": "Deciding what makes the launch",
+    "turns": [
+      { "speaker": "Trung", "en": "We're running out of time. Which features could we hold back?", "vi": "Mình sắp hết thời gian rồi. Theo em mình có thể hoãn những tính năng nào?" },
+      { "speaker": "Mio", "en": "I'd keep the search tool and postpone the personalized recommendations.", "vi": "Em sẽ giữ công cụ tìm kiếm và hoãn phần gợi ý cá nhân hóa." },
+      { "speaker": "Trung", "en": "Would that undermine the promise we made to our first customers?", "vi": "Như thế có ảnh hưởng tới cam kết của mình với nhóm khách đầu tiên không em?" },
+      { "speaker": "Mio", "en": "We promised better search results, but we never committed to a delivery date for recommendations.", "vi": "Mình đã hứa cải thiện kết quả tìm kiếm, nhưng chưa cam kết ngày bàn giao phần gợi ý anh ạ." },
+      { "speaker": "Trung", "en": "How much time would that buy us for testing?", "vi": "Làm vậy thì mình có thêm bao nhiêu thời gian kiểm thử em nhỉ?" },
+      { "speaker": "Mio", "en": "Roughly three days, assuming we stop making changes this afternoon.", "vi": "Khoảng ba ngày, với điều kiện chiều nay mình ngừng chỉnh sửa anh ạ." },
+      { "speaker": "Trung", "en": "Let's use one of those days to test the mobile experience thoroughly.", "vi": "Mình dành một ngày kiểm tra kỹ trải nghiệm trên điện thoại nhé em." },
+      { "speaker": "Mio", "en": "Agreed. That's where most of the complaints have been coming from.", "vi": "Em đồng ý. Phần lớn phản ánh gần đây đều liên quan đến điện thoại." },
+      { "speaker": "Trung", "en": "Could you put together a short explanation for the sales team?", "vi": "Em soạn một lời giải thích ngắn cho đội kinh doanh được không?" },
+      { "speaker": "Mio", "en": "I'll outline what's included and what we're saving for the next release.", "vi": "Em sẽ nêu rõ phần có trong đợt này và phần để dành cho bản sau." },
+      { "speaker": "Trung", "en": "Please avoid giving a date until we've reviewed the remaining work.", "vi": "Em nhớ chưa hẹn ngày cụ thể cho đến khi mình rà soát phần việc còn lại nhé." },
+      { "speaker": "Mio", "en": "Understood. I'll send you a draft before I share it with anyone else.", "vi": "Em hiểu rồi. Em sẽ gửi anh bản nháp trước khi chia sẻ với người khác." }
+    ]
+  },
+  {
+    "id": "pushback",
+    "domain": "company",
+    "level": "hard",
+    "title": "Góp ý về lịch họp dày đặc",
+    "titleEn": "Rethinking recurring meetings",
+    "turns": [
+      { "speaker": "Linh", "en": "Could we revisit how often we hold our project meetings?", "vi": "Chị ơi, mình xem lại tần suất họp dự án được không?" },
+      { "speaker": "An", "en": "Are the daily check-ins getting in the way of your other work?", "vi": "Các buổi họp cập nhật hằng ngày đang cản trở công việc khác của em à?" },
+      { "speaker": "Linh", "en": "It's the timing more than the frequency. They break up my most productive hours.", "vi": "Vấn đề nằm ở giờ họp nhiều hơn tần suất. Các cuộc họp làm gián đoạn lúc em làm việc hiệu quả nhất." },
+      { "speaker": "An", "en": "I'd be reluctant to drop them entirely while the team is still growing.", "vi": "Chị chưa muốn bỏ hẳn các buổi họp khi nhóm vẫn đang mở rộng." },
+      { "speaker": "Linh", "en": "What if we posted written updates and only met to discuss blockers?", "vi": "Hay mình đăng cập nhật bằng văn bản và chỉ họp để gỡ vướng thôi chị?" },
+      { "speaker": "An", "en": "That could leave new colleagues without enough chances to ask questions.", "vi": "Như thế đồng nghiệp mới có thể không có đủ cơ hội đặt câu hỏi em ạ." },
+      { "speaker": "Linh", "en": "We could keep a short session after lunch for anyone who needs help.", "vi": "Mình có thể dành một buổi ngắn sau giờ trưa cho những ai cần hỗ trợ chị ạ." },
+      { "speaker": "An", "en": "How would we make sure urgent issues don't sit there until then?", "vi": "Mình làm sao để việc khẩn không bị bỏ đó đến lúc ấy hả em?" },
+      { "speaker": "Linh", "en": "Whoever spots an urgent issue can flag it in the team chat right away.", "vi": "Ai phát hiện việc khẩn thì báo ngay trong nhóm trò chuyện chung chị ạ." },
+      { "speaker": "An", "en": "Let's try that for a fortnight and see if we miss anything important.", "vi": "Mình thử trong hai tuần rồi xem có bỏ sót gì quan trọng không nhé em." },
+      { "speaker": "Linh", "en": "I'll draft the update format and ask everyone for feedback on Friday.", "vi": "Em sẽ soạn mẫu cập nhật và xin ý kiến mọi người vào thứ Sáu." },
+      { "speaker": "An", "en": "Thanks. I'll explain the trial at tomorrow's meeting.", "vi": "Cảm ơn em. Chị sẽ giải thích kế hoạch thử nghiệm trong cuộc họp ngày mai." }
+    ]
+  },
+  {
+    "id": "handover",
+    "domain": "company",
+    "level": "hard",
+    "title": "Bàn giao trước kỳ nghỉ",
+    "titleEn": "Handing over before a break",
+    "turns": [
+      { "speaker": "Huy", "en": "Before I go on leave, can we run through the accounts you'll be covering?", "vi": "Trước khi anh nghỉ phép, mình xem qua các khách hàng em sẽ phụ trách thay nhé?" },
+      { "speaker": "Nam", "en": "Of course. Which one is most likely to need a quick response?", "vi": "Vâng. Khách hàng nào dễ cần phản hồi gấp nhất hả anh?" },
+      { "speaker": "Huy", "en": "The bookstore is waiting for a revised estimate by Wednesday afternoon.", "vi": "Bên nhà sách đang đợi bản dự toán điều chỉnh, hạn là chiều thứ Tư em ạ." },
+      { "speaker": "Nam", "en": "Has the finance team signed off on the discount we discussed?", "vi": "Phòng tài chính đã duyệt mức chiết khấu mình bàn chưa anh?" },
+      { "speaker": "Huy", "en": "Not yet. If they haven't replied by Tuesday, give them a call.", "vi": "Chưa. Nếu đến thứ Ba họ vẫn chưa trả lời thì em gọi cho họ nhé." },
+      { "speaker": "Nam", "en": "What should I tell the client if we can't meet the deadline?", "vi": "Nếu mình không kịp hạn thì em nên báo với khách thế nào?" },
+      { "speaker": "Huy", "en": "Send the standard estimate and explain that the discount is still under review.", "vi": "Em gửi dự toán tiêu chuẩn và giải thích rằng mức chiết khấu vẫn đang được xem xét." },
+      { "speaker": "Nam", "en": "Is there anyone else I should keep in the loop?", "vi": "Em cần cập nhật tình hình cho ai nữa không?" },
+      { "speaker": "Huy", "en": "Copy our manager on anything that involves a change in price.", "vi": "Email nào liên quan đến thay đổi giá thì em gửi kèm cho quản lý nhé." },
+      { "speaker": "Nam", "en": "I'll keep a record of each decision so you can catch up easily.", "vi": "Em sẽ ghi lại từng quyết định để khi về anh dễ nắm tình hình." },
+      { "speaker": "Huy", "en": "That's a relief. I've put the latest figures in the shared folder.", "vi": "Thế thì anh yên tâm rồi. Anh đã để số liệu mới nhất trong thư mục chung." },
+      { "speaker": "Nam", "en": "I'll check that I can open everything before you head out.", "vi": "Em sẽ kiểm tra xem có mở được hết không trước khi anh đi." }
+    ]
+  },
+  {
+    "id": "missed-connection",
+    "domain": "travel",
+    "level": "hard",
+    "title": "Lỡ chuyến bay nối chuyến",
+    "titleEn": "Missing a connecting flight",
+    "turns": [
+      { "speaker": "An", "en": "My flight landed late, and the gate for my connection has already closed.", "vi": "Chuyến bay của chị hạ cánh muộn và cửa ra máy bay nối chuyến đã đóng rồi em ạ." },
+      { "speaker": "Linh", "en": "Let me check whether we can get you on another flight this evening.", "vi": "Để em kiểm tra xem có thể xếp chị sang chuyến khác tối nay không." },
+      { "speaker": "An", "en": "I'd really appreciate it. I have to be there by tomorrow morning.", "vi": "Được thế thì tốt quá. Sáng mai chị phải có mặt ở đó rồi." },
+      { "speaker": "Linh", "en": "The direct flight is full, but there's a seat on a flight via Seoul.", "vi": "Chuyến bay thẳng đã đầy, nhưng còn một chỗ trên chuyến quá cảnh ở Seoul chị ạ." },
+      { "speaker": "An", "en": "How much time would I have to change planes in Seoul?", "vi": "Chị sẽ có bao nhiêu thời gian để chuyển máy bay ở Seoul?" },
+      { "speaker": "Linh", "en": "Just over two hours, and both flights use the same terminal.", "vi": "Hơn hai tiếng một chút ạ. Cả hai chuyến đều ở cùng nhà ga." },
+      { "speaker": "An", "en": "Would I need to collect my luggage and check it in again?", "vi": "Chị có cần lấy hành lý rồi làm thủ tục ký gửi lại không?" },
+      { "speaker": "Linh", "en": "No, we'll transfer it for you once you confirm the new route.", "vi": "Dạ không, bên em sẽ chuyển hành lý giúp chị khi chị xác nhận hành trình mới." },
+      { "speaker": "An", "en": "In that case, please go ahead and book the seat for me.", "vi": "Vậy em đặt luôn chỗ đó cho chị nhé." },
+      { "speaker": "Linh", "en": "You're all set. I've printed both boarding passes for you.", "vi": "Xong rồi ạ. Em đã in cả hai thẻ lên máy bay cho chị." },
+      { "speaker": "An", "en": "Could you point me in the direction of the departure gate?", "vi": "Em chỉ giúp chị đường đến cửa ra máy bay được không?" },
+      { "speaker": "Linh", "en": "Go past the coffee shop and take the lift down one floor.", "vi": "Chị đi qua quán cà phê rồi đi thang máy xuống một tầng nhé." }
+    ]
+  },
+  {
+    "id": "rental-dispute",
+    "domain": "travel",
+    "level": "hard",
+    "title": "Đối chiếu vết xước xe thuê",
+    "titleEn": "A scratch on a rental car",
+    "turns": [
+      { "speaker": "Nam", "en": "I noticed a charge for a scratch that was there when I picked up the car.", "vi": "Em thấy có khoản phí cho một vết xước đã có từ lúc em nhận xe." },
+      { "speaker": "Huy", "en": "Do you remember whether it was noted on the inspection form?", "vi": "Em có nhớ vết đó đã được ghi vào biên bản kiểm tra chưa?" },
+      { "speaker": "Nam", "en": "I don't think so, but I took photos before I left the car park.", "vi": "Em nghĩ là chưa, nhưng em đã chụp ảnh trước khi rời bãi xe." },
+      { "speaker": "Huy", "en": "Could you show me the one that includes the rear passenger door?", "vi": "Em cho anh xem tấm có cửa sau bên ghế phụ được không?" },
+      { "speaker": "Nam", "en": "Here it is. You can see the scratch just below the handle.", "vi": "Đây ạ. Anh có thể thấy vết xước ngay dưới tay nắm." },
+      { "speaker": "Huy", "en": "The time on the photo matches the start of your rental.", "vi": "Giờ chụp ảnh trùng với thời điểm em bắt đầu thuê xe." },
+      { "speaker": "Nam", "en": "Would that be enough to have the charge removed from my bill?", "vi": "Như vậy đã đủ để bỏ khoản phí đó khỏi hóa đơn của em chưa?" },
+      { "speaker": "Huy", "en": "Yes, though I'll need a copy of the photo for our records.", "vi": "Đủ rồi, nhưng anh cần một bản ảnh để lưu hồ sơ." },
+      { "speaker": "Nam", "en": "I'll send it now. When should I expect the deposit back?", "vi": "Em gửi ngay đây. Khi nào em được nhận lại tiền cọc ạ?" },
+      { "speaker": "Huy", "en": "It usually takes a few working days once we release the hold.", "vi": "Thường mất vài ngày làm việc sau khi bên anh gỡ phong tỏa khoản tiền." },
+      { "speaker": "Nam", "en": "Could I get a revised receipt before I leave?", "vi": "Anh cho em xin biên lai đã điều chỉnh trước khi em đi nhé?" },
+      { "speaker": "Huy", "en": "Certainly. I'll print it as soon as the charge is removed.", "vi": "Được chứ. Anh sẽ in ngay khi khoản phí được gỡ." }
+    ]
+  },
+  {
+    "id": "detour",
+    "domain": "travel",
+    "level": "hard",
+    "title": "Đổi lộ trình vì đường đóng",
+    "titleEn": "A road closure on the coast",
+    "turns": [
+      { "speaker": "Trung", "en": "The coastal road is closed, so we'll need to rethink our route.", "vi": "Đường ven biển bị đóng rồi, mình phải tính lại lộ trình thôi em." },
+      { "speaker": "Mio", "en": "Does that mean we'll miss the last ferry to the island?", "vi": "Thế là mình sẽ lỡ chuyến phà cuối ra đảo hả anh?" },
+      { "speaker": "Trung", "en": "Not necessarily. There's a detour through the hills that might work.", "vi": "Chưa chắc đâu em. Có một đường vòng qua đồi có thể đi được." },
+      { "speaker": "Mio", "en": "How much longer would it take if we went that way?", "vi": "Nếu đi đường ấy thì mình mất thêm bao lâu anh?" },
+      { "speaker": "Trung", "en": "About forty minutes, provided we don't get stuck behind a truck.", "vi": "Khoảng bốn mươi phút, miễn là mình không mắc kẹt sau xe tải em ạ." },
+      { "speaker": "Mio", "en": "I'd rather skip our lunch stop than risk missing the ferry.", "vi": "Em thà bỏ điểm dừng ăn trưa còn hơn có nguy cơ lỡ phà." },
+      { "speaker": "Trung", "en": "We could pick up sandwiches when we stop for fuel.", "vi": "Mình có thể mua bánh mì lúc dừng đổ xăng em ạ." },
+      { "speaker": "Mio", "en": "I'll call the ferry company to check when boarding closes.", "vi": "Để em gọi cho hãng phà hỏi lúc nào họ ngừng nhận khách." },
+      { "speaker": "Trung", "en": "Ask whether they'll honor our tickets tomorrow if we arrive late.", "vi": "Em hỏi xem nếu mình đến trễ thì mai còn dùng vé được không nhé." },
+      { "speaker": "Mio", "en": "They said we can switch to the morning crossing at no extra cost.", "vi": "Họ bảo mình có thể đổi sang chuyến sáng mai mà không mất thêm phí anh ạ." },
+      { "speaker": "Trung", "en": "That's good to know. Let's take the detour and see how we go.", "vi": "Biết vậy cũng yên tâm. Mình đi đường vòng rồi xem tình hình nhé em." },
+      { "speaker": "Mio", "en": "Agreed. I'll keep an eye on the arrival time while you drive.", "vi": "Vâng. Anh cứ lái xe, em sẽ theo dõi giờ đến dự kiến." }
+    ]
+  },
+  {
+    "id": "refund-offer",
+    "domain": "client",
+    "level": "hard",
+    "title": "Thương lượng hoàn tiền",
+    "titleEn": "Negotiating a refund",
+    "turns": [
+      { "speaker": "Huy", "en": "Half the glasses in our shipment arrived broken despite the extra packaging.", "vi": "Dù đã đóng gói thêm, một nửa số ly bên anh nhận được vẫn bị vỡ." },
+      { "speaker": "Nam", "en": "I'm sorry to hear that. Would a replacement shipment solve the problem?", "vi": "Em rất tiếc về việc này. Bên em gửi hàng thay thế thì có giải quyết được không ạ?" },
+      { "speaker": "Huy", "en": "Normally it would, but the event we ordered them for is tomorrow.", "vi": "Bình thường thì được, nhưng sự kiện bên anh đặt ly cho lại diễn ra ngày mai." },
+      { "speaker": "Nam", "en": "We could arrange a local pickup if you're able to collect them tonight.", "vi": "Bên em có thể sắp xếp điểm nhận gần đây nếu tối nay anh đến lấy được." },
+      { "speaker": "Huy", "en": "Unfortunately, everyone on my team is tied up with preparations.", "vi": "Tiếc là cả nhóm anh đều đang bận chuẩn bị." },
+      { "speaker": "Nam", "en": "In that case, would you prefer a refund for the damaged items?", "vi": "Vậy anh có muốn được hoàn tiền cho số ly bị hỏng không ạ?" },
+      { "speaker": "Huy", "en": "Yes, and I'd like the extra packing fee refunded as well.", "vi": "Có, anh cũng muốn được hoàn cả phí đóng gói bổ sung." },
+      { "speaker": "Nam", "en": "I can authorize both refunds if you send a photo of the damage.", "vi": "Em có thể duyệt cả hai khoản nếu anh gửi ảnh chụp phần hàng bị hỏng." },
+      { "speaker": "Huy", "en": "I've attached two photos to the email I just sent you.", "vi": "Anh đã đính kèm hai ảnh trong email vừa gửi em." },
+      { "speaker": "Nam", "en": "I've received them. I'll process the refund against your original payment.", "vi": "Em nhận được rồi. Em sẽ hoàn tiền theo phương thức thanh toán ban đầu của anh." },
+      { "speaker": "Huy", "en": "Could you send written confirmation for our accounts team?", "vi": "Em gửi văn bản xác nhận cho bộ phận kế toán bên anh được không?" },
+      { "speaker": "Nam", "en": "Of course. I'll list the two amounts separately so they're easy to track.", "vi": "Dạ được. Em sẽ ghi riêng hai khoản để bên anh dễ đối chiếu." }
+    ]
+  },
+  {
+    "id": "proposal",
+    "domain": "client",
+    "level": "hard",
+    "title": "Điều chỉnh đề xuất dịch vụ",
+    "titleEn": "Revising a service proposal",
+    "turns": [
+      { "speaker": "Linh", "en": "Have you had a chance to look over the proposal I sent last week?", "vi": "Chị đã có dịp xem qua bản đề xuất em gửi tuần trước chưa ạ?" },
+      { "speaker": "An", "en": "Yes, and the training package looks more extensive than we need.", "vi": "Chị xem rồi, có vẻ gói đào tạo rộng hơn nhu cầu bên chị." },
+      { "speaker": "Linh", "en": "Which parts would you be comfortable handling in-house?", "vi": "Bên chị thấy có thể tự lo được những phần nào ạ?" },
+      { "speaker": "An", "en": "Our team can teach the basics, but we'd still need help with reporting.", "vi": "Nhóm chị dạy được phần cơ bản, nhưng vẫn cần hỗ trợ về phần báo cáo." },
+      { "speaker": "Linh", "en": "We could replace the full course with two workshops on reporting.", "vi": "Bên em có thể thay cả khóa bằng hai buổi thực hành về báo cáo." },
+      { "speaker": "An", "en": "Would those workshops cover the custom templates we use each quarter?", "vi": "Hai buổi đó có hướng dẫn về các mẫu riêng bên chị dùng mỗi quý không?" },
+      { "speaker": "Linh", "en": "They could, as long as we receive sample templates a week in advance.", "vi": "Dạ được, miễn là bên em nhận được mẫu minh họa trước một tuần." },
+      { "speaker": "An", "en": "I'll arrange that. How would the change affect the overall price?", "vi": "Chị sẽ thu xếp. Thay đổi này ảnh hưởng thế nào đến tổng giá?" },
+      { "speaker": "Linh", "en": "It would bring the total down by roughly a third.", "vi": "Tổng chi phí sẽ giảm khoảng một phần ba chị ạ." },
+      { "speaker": "An", "en": "Please reflect that in a revised proposal we can share with management.", "vi": "Em cập nhật mức đó vào bản đề xuất mới để bên chị trình ban lãnh đạo nhé." },
+      { "speaker": "Linh", "en": "Would the end of the day tomorrow give you enough time to review it?", "vi": "Nếu cuối ngày mai em gửi thì chị có đủ thời gian xem lại không?" },
+      { "speaker": "An", "en": "Yes, that leaves us two days before the budget meeting.", "vi": "Có, như vậy bên chị còn hai ngày trước cuộc họp ngân sách." }
+    ]
+  },
+  {
+    "id": "late-milestone",
+    "domain": "client",
+    "level": "hard",
+    "title": "Xử lý mốc bàn giao trễ",
+    "titleEn": "A missed delivery milestone",
+    "turns": [
+      { "speaker": "Trung", "en": "We were expecting a working demo yesterday. What's holding it up?", "vi": "Bên anh dự kiến nhận bản chạy thử từ hôm qua. Có gì làm chậm tiến độ vậy em?" },
+      { "speaker": "Mio", "en": "We found a problem with the checkout flow during the final review.", "vi": "Bên em phát hiện lỗi trong quy trình thanh toán khi rà soát lần cuối." },
+      { "speaker": "Trung", "en": "Why weren't we told as soon as the deadline was at risk?", "vi": "Sao bên anh không được báo ngay khi có nguy cơ trễ hạn?" },
+      { "speaker": "Mio", "en": "We thought we could fix it in time, but I should have flagged it sooner.", "vi": "Bên em nghĩ có thể sửa kịp, nhưng lẽ ra em nên báo anh sớm hơn." },
+      { "speaker": "Trung", "en": "Is there anything we can show our directors in the meantime?", "vi": "Trong lúc chờ, bên anh có gì để trình bày với ban giám đốc không?" },
+      { "speaker": "Mio", "en": "I can give you a live walkthrough of everything up to checkout.", "vi": "Em có thể trình diễn trực tiếp cho anh toàn bộ các bước trước phần thanh toán." },
+      { "speaker": "Trung", "en": "That might work if you can also explain what's left to resolve.", "vi": "Như vậy có thể được nếu em giải thích luôn những gì còn cần xử lý." },
+      { "speaker": "Mio", "en": "I'll include a short summary of the issue and our testing plan.", "vi": "Em sẽ trình bày ngắn gọn về lỗi và kế hoạch kiểm thử của bên em." },
+      { "speaker": "Trung", "en": "When will you be able to commit to a new delivery date?", "vi": "Khi nào bên em có thể chốt ngày bàn giao mới?" },
+      { "speaker": "Mio", "en": "Once the next round of tests is complete, which should be tomorrow morning.", "vi": "Ngay khi kiểm thử xong đợt tiếp theo, dự kiến là sáng mai anh ạ." },
+      { "speaker": "Trung", "en": "Please send an update by noon even if the results are inconclusive.", "vi": "Em gửi cập nhật trước buổi trưa nhé, kể cả khi kết quả chưa rõ ràng." },
+      { "speaker": "Mio", "en": "You have my word. I'll contact you directly either way.", "vi": "Em hứa với anh. Dù kết quả thế nào em cũng sẽ liên hệ trực tiếp." }
+    ]
+  },
+  {
+    "id": "stale-cache",
+    "domain": "it_interview",
+    "level": "hard",
+    "title": "Dữ liệu cũ trong bộ nhớ đệm",
+    "titleEn": "Stale data in a cache",
+    "turns": [
+      { "speaker": "An", "en": "How would you investigate a price that stays outdated after an update?", "vi": "Em sẽ điều tra thế nào nếu giá vẫn hiển thị giá trị cũ sau khi cập nhật?" },
+      { "speaker": "Linh", "en": "I'd compare the stored price with the response the browser receives.", "vi": "Em sẽ so sánh giá đã lưu với phản hồi trình duyệt nhận được." },
+      { "speaker": "An", "en": "Suppose the database is correct but some users still see the old price.", "vi": "Giả sử dữ liệu trong cơ sở dữ liệu đúng nhưng một số người vẫn thấy giá cũ." },
+      { "speaker": "Linh", "en": "I'd check which cache served each response and when it was last refreshed.", "vi": "Em sẽ kiểm tra bộ nhớ đệm nào trả về từng phản hồi và lần làm mới gần nhất." },
+      { "speaker": "An", "en": "What if the stale responses all come from a single region?", "vi": "Nếu tất cả phản hồi cũ đều đến từ một khu vực thì sao em?" },
+      { "speaker": "Linh", "en": "That would suggest the region missed a cache invalidation event.", "vi": "Khi đó em nghi khu vực ấy đã bỏ lỡ một sự kiện vô hiệu hóa bộ nhớ đệm." },
+      { "speaker": "An", "en": "How would you restore the correct price without clearing the entire cache?", "vi": "Em làm sao để khôi phục giá đúng mà không xóa toàn bộ bộ nhớ đệm?" },
+      { "speaker": "Linh", "en": "I'd evict the affected product entry and fetch it again from the source.", "vi": "Em sẽ loại bỏ mục của sản phẩm bị ảnh hưởng rồi lấy lại dữ liệu từ nguồn." },
+      { "speaker": "An", "en": "How would you limit the impact if the same thing happened again?", "vi": "Em sẽ hạn chế tác động thế nào nếu tình huống này lặp lại?" },
+      { "speaker": "Linh", "en": "I'd set an expiry time so stale entries can't persist indefinitely.", "vi": "Em sẽ đặt thời hạn để các mục cũ không tồn tại mãi." },
+      { "speaker": "An", "en": "What trade-off would you consider when choosing that expiry time?", "vi": "Khi chọn thời hạn đó, em sẽ cân nhắc đánh đổi điều gì?" },
+      { "speaker": "Linh", "en": "A shorter lifetime improves freshness but puts more load on the database.", "vi": "Thời hạn ngắn hơn giúp dữ liệu mới hơn nhưng làm tăng tải cho cơ sở dữ liệu chị ạ." }
+    ]
+  },
+  {
+    "id": "duplicate-jobs",
+    "domain": "it_interview",
+    "level": "hard",
+    "title": "Xử lý tác vụ bị trùng",
+    "titleEn": "Handling duplicate jobs",
+    "turns": [
+      { "speaker": "Huy", "en": "Imagine a worker sends the same receipt twice. Where would you start?", "vi": "Giả sử một tiến trình xử lý gửi cùng biên lai hai lần. Em sẽ bắt đầu từ đâu?" },
+      { "speaker": "Nam", "en": "I'd trace the job identifier through the queue and the delivery logs.", "vi": "Em sẽ lần theo mã tác vụ trong hàng đợi và nhật ký gửi." },
+      { "speaker": "Huy", "en": "What could cause a job to reappear after the email was sent?", "vi": "Điều gì có thể khiến tác vụ xuất hiện lại sau khi email đã được gửi?" },
+      { "speaker": "Nam", "en": "The worker might have stopped before it acknowledged the message.", "vi": "Tiến trình có thể đã dừng trước khi xác nhận xử lý thông điệp anh ạ." },
+      { "speaker": "Huy", "en": "Would checking a local flag before sending be enough to prevent duplicates?", "vi": "Theo em, kiểm tra một cờ cục bộ trước khi gửi có đủ để ngăn gửi trùng không?" },
+      { "speaker": "Nam", "en": "No, another worker could pick up the same job on a different machine.", "vi": "Không ạ, một tiến trình khác có thể nhận cùng tác vụ trên máy khác." },
+      { "speaker": "Huy", "en": "How would you make repeated attempts safe in that case?", "vi": "Trong trường hợp đó em sẽ làm gì để có thể thử lại an toàn?" },
+      { "speaker": "Nam", "en": "I'd reuse a stable request identifier that the email provider can deduplicate.", "vi": "Em sẽ dùng lại một mã yêu cầu cố định để nhà cung cấp email có thể loại yêu cầu trùng." },
+      { "speaker": "Huy", "en": "What if the provider only remembers those identifiers for a day?", "vi": "Nếu nhà cung cấp chỉ lưu các mã đó trong một ngày thì sao em?" },
+      { "speaker": "Nam", "en": "I'd limit automatic retries to that window and flag older jobs for review.", "vi": "Em sẽ giới hạn việc tự động thử lại trong thời gian đó và đánh dấu tác vụ cũ để kiểm tra." },
+      { "speaker": "Huy", "en": "How would you verify that your design handles a sudden shutdown?", "vi": "Em sẽ xác minh thiết kế xử lý được việc dừng đột ngột bằng cách nào?" },
+      { "speaker": "Nam", "en": "I'd stop a test worker right after delivery and check what happens on retry.", "vi": "Em sẽ dừng tiến trình thử nghiệm ngay sau khi gửi rồi kiểm tra điều xảy ra khi thử lại." }
+    ]
+  },
+  {
+    "id": "release-risk",
+    "domain": "it_interview",
+    "level": "hard",
+    "title": "Đánh giá rủi ro khi phát hành",
+    "titleEn": "Assessing release risk",
+    "turns": [
+      { "speaker": "Mio", "en": "Tell me about a time you decided to roll back a release.", "vi": "Anh kể cho em nghe về một lần anh quyết định quay lại phiên bản trước nhé." },
+      { "speaker": "Trung", "en": "We rolled back a search update after the error rate doubled within minutes.", "vi": "Nhóm anh đã hoàn tác bản cập nhật tìm kiếm sau khi tỷ lệ lỗi tăng gấp đôi chỉ trong vài phút." },
+      { "speaker": "Mio", "en": "How did you distinguish a real issue from a temporary spike?", "vi": "Anh phân biệt sự cố thực sự với một đợt tăng nhất thời bằng cách nào?" },
+      { "speaker": "Trung", "en": "We compared users on the new version with those still on the previous one.", "vi": "Nhóm anh so sánh người dùng phiên bản mới với người vẫn dùng phiên bản trước." },
+      { "speaker": "Mio", "en": "Was there any reason to hesitate before reverting the change?", "vi": "Có điều gì khiến anh do dự trước khi hoàn tác thay đổi không?" },
+      { "speaker": "Trung", "en": "Yes, we had to confirm the older version could still read the updated data.", "vi": "Có, nhóm anh phải xác nhận bản cũ vẫn đọc được dữ liệu đã cập nhật." },
+      { "speaker": "Mio", "en": "Who was responsible for making the final decision?", "vi": "Ai chịu trách nhiệm đưa ra quyết định cuối cùng vậy anh?" },
+      { "speaker": "Trung", "en": "I was leading the response, so I made the call after consulting the team.", "vi": "Anh phụ trách xử lý sự cố nên anh quyết định sau khi tham khảo ý kiến cả nhóm." },
+      { "speaker": "Mio", "en": "What evidence showed that the rollback had actually resolved the issue?", "vi": "Dấu hiệu nào cho thấy việc quay lại bản cũ thực sự giải quyết được sự cố?" },
+      { "speaker": "Trung", "en": "The error rate returned to normal, and the failed searches succeeded on retry.", "vi": "Tỷ lệ lỗi trở về bình thường và các lượt tìm kiếm từng thất bại đều thành công khi thử lại." },
+      { "speaker": "Mio", "en": "What did your team change before attempting another release?", "vi": "Nhóm anh đã thay đổi gì trước khi thử phát hành lần nữa?" },
+      { "speaker": "Trung", "en": "We added a test for the failing case and released to a smaller group first.", "vi": "Nhóm anh bổ sung kiểm thử cho trường hợp gặp lỗi và phát hành trước cho một nhóm nhỏ hơn." }
+    ]
+  }
+]

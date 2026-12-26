@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { cardGoal, findRetry, localDate, record, restorePlan } from '../src/features/today/plan.ts'
+import { applyRating, dayMs, getDailyReviewSession, getReviewQueue } from '../src/features/flashcards/review-schedule.js'
 import { retryCount, retryRound, startRound, restoreRound } from '../src/features/practice/questions.ts'
 
 test('today rolls over at local midnight, including year changes', () => {
@@ -24,6 +25,31 @@ test('daily goals count distinct cards and ignore malformed saved progress', () 
   for (let n = 1; n <= 10; n++) plan = record(plan, { kind: 'card', id: String(n) })
   assert.equal(plan.cards.length, cardGoal)
   assert.equal(record(record(plan, { kind: 'lesson', number: 4 }), { kind: 'lesson', number: 5 }).lesson, 4)
+})
+
+test('daily flashcards fill the goal beyond the single due card and resume from saved progress', () => {
+  const now = dayMs
+  const deck = ['new-word', 'new-phrase', 'future-word', 'due-phrase', 'legacy-word', 'new-word-2']
+    .map(id => ({ card: { id } }))
+  let progress = {
+    rememberedIds: ['legacy-word'],
+    reviews: { 'due-phrase': { interval: 1, dueAt: now }, 'future-word': { interval: 4, dueAt: now + dayMs } },
+  }
+  let plan = restorePlan(null, 'today')
+  assert.deepEqual(getReviewQueue(deck.filter(({ card }) => progress.reviews[card.id]), progress, now).session, ['due-phrase'])
+
+  const session = getDailyReviewSession(deck, progress, now, plan.cards, cardGoal)
+  assert.deepEqual(session, ['due-phrase', 'new-word', 'new-phrase', 'new-word-2', 'future-word'])
+
+  progress = applyRating(progress, session[0], 'good', now)
+  plan = record(plan, { kind: 'card', id: session[0] })
+  const saved = restorePlan(JSON.parse(JSON.stringify(plan)), 'today')
+  assert.equal(saved.cards.length, 1)
+  assert.deepEqual(getDailyReviewSession(deck, progress, now, saved.cards, cardGoal), session.slice(1))
+
+  for (const id of session.slice(1)) plan = record(plan, { kind: 'card', id })
+  assert.equal(plan.cards.length, cardGoal)
+  assert.deepEqual(getDailyReviewSession(deck, progress, now, plan.cards, cardGoal), [])
 })
 
 test('review targets a finished round or unfinished retry without discarding normal drafts', () => {

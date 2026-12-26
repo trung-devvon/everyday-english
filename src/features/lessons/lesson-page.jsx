@@ -10,6 +10,7 @@ import { buildPath, complete, nextStage, pathStorageKey, resolvePath, sessionPat
 import { writingKey, savedCount } from '@/features/writing/practice'
 import { Flashcards } from '@/features/flashcards/flashcards'
 import { dueDecks, useFlashcardProgress } from '@/features/flashcards/progress-store'
+import { cardGoal } from '@/features/today/plan'
 import { SiteHeader } from '@/app/site-header'
 import { topics } from '@/lib/topics'
 import study from 'virtual:first-day'
@@ -167,7 +168,11 @@ function DayContent({ data, stage, next, done, finish, goNext, due, openReview, 
       <main className="mx-auto max-w-6xl px-4 pt-5 pb-12 sm:px-8 sm:pt-6">
         <DailyPlan today={today} stage={stage} due={due} picker={picker} scene={first} position={sceneIndex + 1} count={data.situations.length}
           openLesson={() => { setExpanded(first.id); openMode(mode === 'review' ? 'words' : mode) }}
-          openCards={() => due ? openReview(due) : openMode('review')}
+          openCards={() => {
+            if (today.plan.cards.length < cardGoal) openReview({ ...due, stage: due?.stage ?? stage, daily: true })
+            else if (due) openReview(due)
+            else openMode('review')
+          }}
           practice={event => {
             setPlanned({ retry: today.retry })
             launch(today.retry?.kind ?? 'challenge', event)
@@ -368,10 +373,11 @@ export function StudyTrack({ topic, changeTopic, stages = generalStages, content
       {saveError && <p role="alert" className="mx-auto max-w-6xl px-4 py-2 text-sm">Trình duyệt chưa lưu được lộ trình. Bạn vẫn có thể học trong phiên này.</p>}
       {data?.situations.length && review ? (
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
-          <h1 className="text-3xl font-black">Thẻ đến hạn</h1>
+          <h1 className="text-3xl font-black">{review.daily ? 'Ôn thẻ hôm nay' : 'Thẻ đến hạn'}</h1>
           <Flashcards week={data.week} day={data.day} situations={data.situations}
             onReviewed={id => today.track({ kind: 'card', id })}
-            initialKind={data.situations.some(scene => scene.phrase.id === review.id) ? 'phrase' : 'word'} scheduledOnly />
+            initialKind={data.situations.some(scene => scene.phrase.id === review.id) ? 'phrase' : 'word'}
+            scheduledOnly={!review.daily} dailyPlan={review.daily ? today.plan : undefined} />
           <Button variant="secondary" className="mt-4 cursor-pointer rounded-sm border-2 border-border font-bold shadow-hard-sm"
             onClick={() => choose(stages.find(stage => stage.id === path.active))}>
             Quay lại bài đang học <ArrowRight aria-hidden="true" />
